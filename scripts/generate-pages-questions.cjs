@@ -84,6 +84,16 @@ const existe = (slug) => generees.has(slug) || fs.existsSync(path.join(root, "sr
 for (const p of Q.PAGES_NOTAIRE) ecrire(path.join("src/pages", `${p.slug}.html`), finaliser(Q.pageNotaire(p, existe)));
 ecrire(path.join("src/pages", `${Q.SLUG_PAGE_GLOBALE}.html`), finaliser(Q.pageGlobaleNotaire(existe)));
 
+// Simulateur notaire : bloc de liens vers les pages départementales, entre ses marqueurs
+{
+  const [debut, fin] = Q.MARQUEURS_BLOC_DEPARTEMENTS;
+  const simulateur = fs.readFileSync(path.join(root, "src/pages/notaire.html"), "utf8").replace(/\r\n/g, "\n");
+  const i = simulateur.indexOf(debut);
+  const j = simulateur.indexOf(fin);
+  if (i < 0 || j < i) throw new Error(`Marqueurs ${debut} … ${fin} introuvables dans src/pages/notaire.html`);
+  ecrire("src/pages/notaire.html", simulateur.slice(0, i) + Q.blocDepartementsNotaire() + simulateur.slice(j + fin.length));
+}
+
 // Aides d'une mère célibataire selon le nombre d'enfants : pages et sommaire
 for (const p of Q.PAGES_AIDES_FOYER) ecrire(path.join("src/pages", p.slug, "index.html"), finaliser(Q.pageAidesFoyer(p)));
 for (const s of Q.SOMMAIRES_AIDES_FOYER) ecrire(path.join("src/pages", s.slug, "index.html"), finaliser(Q.sommaireAidesFoyer(s)));

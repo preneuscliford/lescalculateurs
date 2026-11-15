@@ -79,4 +79,11 @@ describe("pages frais de notaire par département", () => {
     expect(paramsPageQuestion("blog/departements/frais-notaire-02")).toEqual({ departement: "02" });
     expect(paramsPageQuestion("blog/departements/frais-notaire-corse")).toEqual({});
   });
+
+  test("simulateur notaire : un lien vers chaque page départementale, dans <main>", () => {
+    const html = lire("src/pages/notaire.html");
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    for (const p of PAGES_NOTAIRE) expect(main).toContain(`href="/pages/${p.slug}"`);
+    expect(main).toContain(`href="/pages/${SLUG_PAGE_GLOBALE}"`);
+  });
 });

@@ -332,3 +332,28 @@ ${PIED}
 
 /** Chemins (relatifs à src/pages) des pages générées, pour le sitemap */
 export const SLUGS_NOTAIRE = [...PAGES_NOTAIRE.map((p) => p.slug), SLUG_PAGE_GLOBALE];
+
+/** Marqueurs du bloc de liens vers les pages départementales, sur le simulateur notaire */
+export const MARQUEURS_BLOC_DEPARTEMENTS = ["<!-- lc:departements-notaire -->", "<!-- /lc:departements-notaire -->"] as const;
+
+/**
+ * Bloc « Frais de notaire dans votre département » inséré entre les marqueurs dans
+ * src/pages/notaire.html : un lien par page départementale (ordre des codes), puis la page globale.
+ */
+export function blocDepartementsNotaire(pages = PAGES_NOTAIRE): string {
+  const ordre = (code: string) => (code === "corse" ? "020" : code.padStart(3, "0"));
+  const liens = [...pages]
+    .sort((a, b) => ordre(a.code).localeCompare(ordre(b.code)))
+    .map((p) => `          <li><a class="text-blue-700 hover:underline" href="/pages/${p.slug}">${echapper(p.departement)}${p.code === "corse" ? "" : ` (${p.code})`}</a></li>`)
+    .join("\n");
+  return `${MARQUEURS_BLOC_DEPARTEMENTS[0]}
+      <section class="max-w-4xl mx-auto mt-12" aria-labelledby="lc-departements-notaire">
+        <h2 id="lc-departements-notaire" class="text-2xl font-bold text-gray-900 mb-2">Frais de notaire dans votre département</h2>
+        <p class="text-gray-700 mb-4">Taux des droits de mutation, montants pour un achat ancien ou neuf et particularités locales :</p>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-1 text-sm">
+${liens}
+        </ul>
+        <p class="mt-4 text-sm"><a class="text-blue-700 hover:underline font-semibold" href="/pages/${SLUG_PAGE_GLOBALE}">Tous les départements : tableau comparatif</a></p>
+      </section>
+      ${MARQUEURS_BLOC_DEPARTEMENTS[1]}`;
+}
