@@ -240,6 +240,23 @@ export const socialBaremes = {
       ageExemptionAvantReforme: 57,
       dateReformeAge: "2025-04-01",
     },
+    // Retenues sociales sur l'ARE (Unédic, fiche « Retenues sociales sur les allocations » mise à
+    // jour le 13/10/2026) : participation au financement des retraites complémentaires de 3 % du
+    // SJR, sans faire descendre l'allocation journalière sous 32,13 € ; CSG 6,2 % et CRDS 0,5 % sur
+    // 98,25 % de l'allocation (après la participation retraite, exemple de la fiche : SJR 120 €,
+    // ARE 70,40 €, net 62,41 €), prélevées si l'allocation brute atteint 61 € (au 01/01/2026) et
+    // sans faire descendre l'allocation sous ce seuil. Les personnes non imposables sous un revenu
+    // fiscal de référence plafond ne paient ni CSG ni CRDS : non modélisé (taux plein retenu).
+    retenues: {
+      sourceUrl: "https://www.unedic.org/la-reglementation/fiches-thematiques/retenues-sociales-sur-les-allocations",
+      tauxRetraiteComplementaireSjr: 0.03,
+      seuilRetraiteComplementaire: 32.13,
+      tauxCsg: 0.062,
+      tauxCrds: 0.005,
+      assietteCsgCrds: 0.9825,
+      seuilCsgCrds: 61,
+      dateSeuilCsgCrds: "2026-01-01",
+    },
     // Report de la fin des droits (Unédic, pages lues le 25/10/2026) :
     // - arrêt maladie : le versement de l'ARE cesse et « la période où vous ne percevez pas votre
     //   allocation chômage est reportée et vient prolonger votre période d'indemnisation » ;

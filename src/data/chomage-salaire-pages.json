@@ -1,0 +1,26 @@
+{
+  "description": "Pages « combien de chômage pour un salaire de … net » : allocation chômage (ARE) brute et nette selon le salaire mensuel net, calculée par calculerChomageSelonSalaire (src/utils/areCalculEngine.ts). Générées par scripts/generate-pages-questions.cjs.",
+  "sourceDemande": "Autocomplétion Google du 15/11/2026 : « combien de chômage pour 1400 / 1500 / 1600 / 1700 / 1800 / 2000 / 2200 net », « … pour le smic », « … pour un salaire de 2500 net », « chômage pour un salaire de 1900 net », « … de 3000 euros net », « … de 900 € ». Search Console (90 jours) : « salaire 2200 net combien au chômage » 38 impressions (position 37). Anciennes pages are-salaire-1500/1800/2000/2500 : 0 impression sur 90 jours.",
+  "validation": "Lancé par Cliff le 15/11/2026 (« vasy »), avec les redirections 301 des anciennes pages are-salaire-*.",
+  "sommaire": {
+    "slug": "are/chomage-selon-salaire",
+    "titre": "Combien de chômage selon votre salaire net en 2026 ? Le tableau",
+    "ariane": "Chômage selon le salaire",
+    "miseAJour": "2026-11-15",
+    "statut": "valide"
+  },
+  "pages": [
+    { "salaire": 1200, "slug": "are/chomage-salaire-1200-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 1400, "slug": "are/chomage-salaire-1400-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": "smic", "slug": "are/chomage-salaire-smic", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 1500, "slug": "are/chomage-salaire-1500-net", "miseAJour": "2026-11-15", "statut": "valide", "remplace": ["are/are-salaire-1500"] },
+    { "salaire": 1600, "slug": "are/chomage-salaire-1600-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 1700, "slug": "are/chomage-salaire-1700-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 1800, "slug": "are/chomage-salaire-1800-net", "miseAJour": "2026-11-15", "statut": "valide", "remplace": ["are/are-salaire-1800"] },
+    { "salaire": 1900, "slug": "are/chomage-salaire-1900-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 2000, "slug": "are/chomage-salaire-2000-net", "miseAJour": "2026-11-15", "statut": "valide", "remplace": ["are/are-salaire-2000"] },
+    { "salaire": 2200, "slug": "are/chomage-salaire-2200-net", "miseAJour": "2026-11-15", "statut": "valide" },
+    { "salaire": 2500, "slug": "are/chomage-salaire-2500-net", "miseAJour": "2026-11-15", "statut": "valide", "remplace": ["are/are-salaire-2500"] },
+    { "salaire": 3000, "slug": "are/chomage-salaire-3000-net", "miseAJour": "2026-11-15", "statut": "valide" }
+  ]
+}

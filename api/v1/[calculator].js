@@ -827,6 +827,23 @@ var socialBaremes = {
       ageExemptionAvantReforme: 57,
       dateReformeAge: "2025-04-01"
     },
+    // Retenues sociales sur l'ARE (Unédic, fiche « Retenues sociales sur les allocations » mise à
+    // jour le 13/10/2026) : participation au financement des retraites complémentaires de 3 % du
+    // SJR, sans faire descendre l'allocation journalière sous 32,13 € ; CSG 6,2 % et CRDS 0,5 % sur
+    // 98,25 % de l'allocation (après la participation retraite, exemple de la fiche : SJR 120 €,
+    // ARE 70,40 €, net 62,41 €), prélevées si l'allocation brute atteint 61 € (au 01/01/2026) et
+    // sans faire descendre l'allocation sous ce seuil. Les personnes non imposables sous un revenu
+    // fiscal de référence plafond ne paient ni CSG ni CRDS : non modélisé (taux plein retenu).
+    retenues: {
+      sourceUrl: "https://www.unedic.org/la-reglementation/fiches-thematiques/retenues-sociales-sur-les-allocations",
+      tauxRetraiteComplementaireSjr: 0.03,
+      seuilRetraiteComplementaire: 32.13,
+      tauxCsg: 0.062,
+      tauxCrds: 5e-3,
+      assietteCsgCrds: 0.9825,
+      seuilCsgCrds: 61,
+      dateSeuilCsgCrds: "2026-01-01"
+    },
     // Report de la fin des droits (Unédic, pages lues le 25/10/2026) :
     // - arrêt maladie : le versement de l'ARE cesse et « la période où vous ne percevez pas votre
     //   allocation chômage est reportée et vient prolonger votre période d'indemnisation » ;
@@ -1455,7 +1472,36 @@ async function handler3(req, res) {
   }
 }
 
+// src/utils/salaireCalculEngine.ts
+var TAUX_SALARIAL = { non_cadre: 0.2084, cadre: 0.2101 };
+function calculerSalaire(input) {
+  const brut = Number(input.brutMensuel);
+  const statut = input.statut;
+  const tauxPAS = Number(input.tauxPAS ?? 0) || 0;
+  if (!isFinite(brut) || brut <= 0) throw new Error("Brut invalide");
+  if (statut !== "cadre" && statut !== "non_cadre") throw new Error("Statut invalide");
+  if (!isFinite(tauxPAS) || tauxPAS < 0 || tauxPAS > 100) throw new Error("Taux PAS invalide");
+  const tauxSalarial = TAUX_SALARIAL[statut];
+  const netAvantImpot = brut * (1 - tauxSalarial);
+  const pasMensuel = netAvantImpot * (tauxPAS / 100);
+  const netApresImpot = netAvantImpot - pasMensuel;
+  return {
+    brut,
+    statut,
+    tauxSalarial,
+    netAvantImpot,
+    pasMensuel,
+    netApresImpot,
+    brutAnnuel: brut * 12,
+    netAvantImpotAnnuel: netAvantImpot * 12,
+    pasAnnuel: pasMensuel * 12,
+    netApresImpotAnnuel: netApresImpot * 12,
+    tauxPAS
+  };
+}
+
 // src/utils/areCalculEngine.ts
+var TAUX_COTISATIONS_NON_CADRE = TAUX_SALARIAL.non_cadre;
 var areBaremes = socialBaremes.are;
 function getReferenceWindow(agePersonne) {
   return agePersonne >= 55 ? areBaremes.reglesEligibilite.fenetreReference55AnsEtPlusMois : areBaremes.reglesEligibilite.fenetreReferenceMoins55AnsMois;
@@ -2640,34 +2686,6 @@ async function handler14(req, res) {
     console.error("API /v1/rsa error:", err.message);
     return res.status(500).json({ error: "Erreur interne du serveur." });
   }
-}
-
-// src/utils/salaireCalculEngine.ts
-var TAUX_SALARIAL = { non_cadre: 0.2084, cadre: 0.2101 };
-function calculerSalaire(input) {
-  const brut = Number(input.brutMensuel);
-  const statut = input.statut;
-  const tauxPAS = Number(input.tauxPAS ?? 0) || 0;
-  if (!isFinite(brut) || brut <= 0) throw new Error("Brut invalide");
-  if (statut !== "cadre" && statut !== "non_cadre") throw new Error("Statut invalide");
-  if (!isFinite(tauxPAS) || tauxPAS < 0 || tauxPAS > 100) throw new Error("Taux PAS invalide");
-  const tauxSalarial = TAUX_SALARIAL[statut];
-  const netAvantImpot = brut * (1 - tauxSalarial);
-  const pasMensuel = netAvantImpot * (tauxPAS / 100);
-  const netApresImpot = netAvantImpot - pasMensuel;
-  return {
-    brut,
-    statut,
-    tauxSalarial,
-    netAvantImpot,
-    pasMensuel,
-    netApresImpot,
-    brutAnnuel: brut * 12,
-    netAvantImpotAnnuel: netAvantImpot * 12,
-    pasAnnuel: pasMensuel * 12,
-    netApresImpotAnnuel: netApresImpot * 12,
-    tauxPAS
-  };
 }
 
 // api-src/v1/salaire.ts

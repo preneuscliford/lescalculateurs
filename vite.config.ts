@@ -758,6 +758,17 @@ function collectAidesFoyerInputs() {
   return inputs;
 }
 
+function collectChomageSalaireInputs() {
+  const liste = JSON.parse(fs.readFileSync(resolve(__dirname, "src/data/chomage-salaire-pages.json"), "utf8"));
+  const inputs: Record<string, string> = {};
+  for (const p of [liste.sommaire, ...liste.pages]) {
+    if (p.statut !== "valide") continue;
+    const indexPath = resolve(__dirname, "src/pages", p.slug, "index.html");
+    if (fs.existsSync(indexPath)) inputs[`pages/${p.slug}/index`] = indexPath;
+  }
+  return inputs;
+}
+
 function collectAideInputs() {
   const aideDir = resolve(__dirname, "src/pages/aide");
   if (!fs.existsSync(aideDir)) return {};
@@ -939,6 +950,7 @@ export default defineConfig(() => {
   const salairePilotInputsResult = collectSalairePilotInputs();
   const aideInputs = collectAideInputs();
   const aidesFoyerInputs = collectAidesFoyerInputs();
+  const chomageSalaireInputs = collectChomageSalaireInputs();
   const outilsInputs = collectOutilsInputs();
   const taxeFonciereInputs = collectTaxeFonciereInputs();
 
@@ -1044,6 +1056,7 @@ export default defineConfig(() => {
 
           // Pages « aides du foyer » (mère célibataire selon le nombre d'enfants)
           ...aidesFoyerInputs,
+          ...chomageSalaireInputs,
 
           // Pages outils presentes sous src/pages/outils/*.html
           ...outilsInputs,

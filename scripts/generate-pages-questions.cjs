@@ -7,6 +7,8 @@
  *   (src/pages/<slug>.html) et la page globale par département ;
  * montants calculés par les moteurs (data-exemple) et FAQ JSON-LD régénérée depuis la FAQ visible ;
  * - le sitemap (public/sitemap.xml) : pages ajoutées, pages redirigées et URL /r/ retirées ;
+ * - src/data/aides-foyer-pages.json et chomage-salaire-pages.json : pages « combien touche… » et
+ *   « combien de chômage pour … net » avec leurs sommaires (src/pages/<slug>/index.html) ;
  * - les redirections 301 des pages remplacées (vercel.json).
  *
  * Lancé au build avant sync-exemples. --check : échoue si un fichier n'est pas à jour, sans écrire.
@@ -27,6 +29,7 @@ fs.writeFileSync(
   `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesQuestions.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesNotaire.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesAidesFoyer.ts"))};\n` +
+    `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesChomageSalaire.ts"))};\n` +
     `export { synchroniserExemples, synchroniserFaqJsonLd } from ${JSON.stringify(path.join(root, "src/utils/exemplesChiffres.ts"))};\n`,
 );
 esbuild.buildSync({ entryPoints: [entree], bundle: true, platform: "node", format: "cjs", outfile: bundle, logLevel: "error" });
@@ -98,15 +101,30 @@ ecrire(path.join("src/pages", `${Q.SLUG_PAGE_GLOBALE}.html`), finaliser(Q.pageGl
 for (const p of Q.PAGES_AIDES_FOYER) ecrire(path.join("src/pages", p.slug, "index.html"), finaliser(Q.pageAidesFoyer(p)));
 for (const s of Q.SOMMAIRES_AIDES_FOYER) ecrire(path.join("src/pages", s.slug, "index.html"), finaliser(Q.sommaireAidesFoyer(s)));
 
+// Chômage selon le salaire net : pages et sommaire
+for (const p of Q.PAGES_CHOMAGE_SALAIRE) ecrire(path.join("src/pages", p.slug, "index.html"), finaliser(Q.pageChomageSalaire(p)));
+if (Q.SOMMAIRE_CHOMAGE_SALAIRE) ecrire(path.join("src/pages", Q.SOMMAIRE_CHOMAGE_SALAIRE.slug, "index.html"), finaliser(Q.sommaireChomageSalaire(Q.SOMMAIRE_CHOMAGE_SALAIRE)));
+
+// Simulateur chômage : liens vers les pages de salaire, entre leurs marqueurs
+{
+  const [debut, fin] = Q.MARQUEURS_BLOC_SALAIRES;
+  const simulateur = fs.readFileSync(path.join(root, "src/pages/are.html"), "utf8").replace(/\r\n/g, "\n");
+  const i = simulateur.indexOf(debut);
+  const j = simulateur.indexOf(fin);
+  if (i < 0 || j < i) throw new Error(`Marqueurs ${debut} … ${fin} introuvables dans src/pages/are.html`);
+  ecrire("src/pages/are.html", simulateur.slice(0, i) + Q.blocSalairesChomage() + simulateur.slice(j + fin.length));
+}
+
 // Sitemap
 const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
-const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER];
-const redirigees = [...Q.REDIRECTIONS, ...Q.REDIRECTIONS_NOTAIRE, ...Q.REDIRECTIONS_AIDES_FOYER];
+const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER, ...Q.SLUGS_CHOMAGE_SALAIRE];
+const redirigees = [...Q.REDIRECTIONS, ...Q.REDIRECTIONS_NOTAIRE, ...Q.REDIRECTIONS_AIDES_FOYER, ...Q.REDIRECTIONS_CHOMAGE_SALAIRE];
 // Date de dernière modification du contenu de chaque page générée (lastmod)
 const datesSitemap = Object.fromEntries([
   ...[...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug)].map((slug) => [slug, Q.MISE_A_JOUR_QUESTIONS]),
   ...Q.SLUGS_NOTAIRE.map((slug) => [slug, Q.MISE_A_JOUR_NOTAIRE]),
   ...Object.entries(Q.DATES_AIDES_FOYER),
+  ...Object.entries(Q.DATES_CHOMAGE_SALAIRE),
 ]);
 ecrire("public/sitemap.xml", Q.majSitemap(sitemap.replace(/\r\n/g, "\n"), siteUpdate.lastVerified, pagesSitemap, redirigees.map((r) => r.de), datesSitemap));
 
@@ -127,5 +145,5 @@ if (check && aMettreAJour.length) {
 console.log(
   check
     ? "Pages de questions à jour."
-    : `${Q.QUESTIONS.length} page(s) de questions, ${Q.SOMMAIRES.length} sommaire(s), ${Q.PAGES_NOTAIRE.length} page(s) notaire, ${Q.PAGES_AIDES_FOYER.length} page(s) aides du foyer ; ${aMettreAJour.length} fichier(s) mis à jour${aMettreAJour.length ? ` : ${aMettreAJour.join(", ")}` : ""}.`,
+    : `${Q.QUESTIONS.length} page(s) de questions, ${Q.SOMMAIRES.length} sommaire(s), ${Q.PAGES_NOTAIRE.length} page(s) notaire, ${Q.PAGES_AIDES_FOYER.length} page(s) aides du foyer, ${Q.PAGES_CHOMAGE_SALAIRE.length} page(s) chômage selon le salaire ; ${aMettreAJour.length} fichier(s) mis à jour${aMettreAJour.length ? ` : ${aMettreAJour.join(", ")}` : ""}.`,
 );

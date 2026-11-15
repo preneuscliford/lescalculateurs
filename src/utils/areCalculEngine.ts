@@ -1,4 +1,7 @@
 import { socialBaremes } from "../data/social-baremes";
+import { TAUX_SALARIAL } from "./salaireCalculEngine";
+
+const TAUX_COTISATIONS_NON_CADRE = TAUX_SALARIAL.non_cadre;
 
 export interface AREData {
   situation: "seul" | "couple" | "parent";
@@ -99,6 +102,88 @@ export function calculerAllocationJournaliere(salaireMensuelBrut: number): { sjr
   const formule = Math.max(sjr * C.tauxOption1 + C.partFixe, sjr * C.tauxOption2);
   const allocationJournaliere = Math.min(Math.max(formule, C.minimumJournalier), sjr * C.plafondPourcentageSjr);
   return { sjr, allocationJournaliere };
+}
+
+const centimes = (n: number) => Math.round(n * 100) / 100;
+
+export interface RetenuesARE {
+  retraiteComplementaire: number;
+  csg: number;
+  crds: number;
+  allocationJournaliereNette: number;
+}
+
+/**
+ * Allocation journalière nette (Unédic, « Retenues sociales sur les allocations ») : 3 % du SJR
+ * pour la retraite complémentaire sans descendre sous 32,13 €, puis CSG 6,2 % et CRDS 0,5 % sur
+ * 98,25 % du montant restant, à partir de 61 € brut et sans descendre sous ce seuil.
+ * CSG au taux plein (personne imposable), métropole hors Alsace-Moselle.
+ */
+export function calculerRetenuesARE(allocationJournaliere: number, sjr: number): RetenuesARE {
+  const R = areBaremes.retenues;
+  const brute = centimes(allocationJournaliere);
+  const retraiteComplementaire = centimes(Math.min(sjr * R.tauxRetraiteComplementaireSjr, Math.max(0, brute - R.seuilRetraiteComplementaire)));
+  let reste = centimes(brute - retraiteComplementaire);
+  let csg = 0;
+  let crds = 0;
+  if (brute >= R.seuilCsgCrds) {
+    const assiette = centimes(reste * R.assietteCsgCrds);
+    csg = centimes(Math.min(assiette * R.tauxCsg, Math.max(0, reste - R.seuilCsgCrds)));
+    reste = centimes(reste - csg);
+    crds = centimes(Math.min(assiette * R.tauxCrds, Math.max(0, reste - R.seuilCsgCrds)));
+    reste = centimes(reste - crds);
+  }
+  return { retraiteComplementaire, csg, crds, allocationJournaliereNette: reste };
+}
+
+export interface ChomageSelonSalaireData {
+  /** Salaire mensuel net avant impôt (salarié non cadre, temps plein ou partiel, sans interruption) */
+  salaireNet: number;
+}
+
+export interface ChomageSelonSalaireResult {
+  salaireBrut: number;
+  sjr: number;
+  allocationJournaliereBrute: number;
+  retraiteComplementaire: number;
+  csg: number;
+  crds: number;
+  allocationJournaliereNette: number;
+  /** Mois moyen de 30,42 jours */
+  mensuelBrut: number;
+  mensuelNet: number;
+  /** Allocation nette ÷ salaire net, en % */
+  tauxRemplacementNet: number;
+}
+
+/**
+ * ARE brute et nette pour un salaire mensuel net constant sur toute la période de référence :
+ * brut = net ÷ (1 − 20,84 %) (cotisations salariales non cadre, comme le simulateur de salaire),
+ * SJR = brut × 12 ÷ 365, formule France Travail puis retenues sociales.
+ */
+export function calculerChomageSelonSalaire(data: ChomageSelonSalaireData): ChomageSelonSalaireResult {
+  const salaireNet = Math.max(0, Number(data.salaireNet) || 0);
+  const salaireBrut = centimes(salaireNet / (1 - TAUX_COTISATIONS_NON_CADRE));
+  const { sjr, allocationJournaliere } = calculerAllocationJournaliere(salaireBrut);
+  const brute = centimes(allocationJournaliere);
+  const r = calculerRetenuesARE(brute, sjr);
+  const mois = areBaremes.calculJournalier.coefficientMensuel;
+  const mensuelNet = centimes(r.allocationJournaliereNette * mois);
+  return {
+    salaireBrut,
+    sjr: centimes(sjr),
+    allocationJournaliereBrute: brute,
+    ...r,
+    mensuelBrut: centimes(brute * mois),
+    mensuelNet,
+    tauxRemplacementNet: salaireNet > 0 ? Math.round((mensuelNet / salaireNet) * 1000) / 10 : 0,
+  };
+}
+
+/** Salaire mensuel brut au-delà duquel l'allocation est soumise à la dégressivité (moins de 55 ans) */
+export function salaireBrutSeuilDegressivite(): number {
+  const C = areBaremes.calculJournalier;
+  return (areBaremes.degressivite.seuilAllocationJournaliere / C.tauxOption2) * (365 / 12);
 }
 
 export function calculerARE(data: AREData): AREResult {

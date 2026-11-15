@@ -62,7 +62,7 @@
       "permanent": true
     },
     {
-      "source": "/pages/are/(are-chomage-2026|are-fin-de-droits-rsa-ou-apl|are-reprise-emploi-temps-partiel|are-salaire-1800|are-salaire-reference-calcul-2026|montant-are-2026)",
+      "source": "/pages/are/(are-chomage-2026|are-fin-de-droits-rsa-ou-apl|are-reprise-emploi-temps-partiel|are-salaire-reference-calcul-2026|montant-are-2026)",
       "destination": "/pages/are",
       "permanent": true
     },
@@ -405,6 +405,46 @@
     {
       "source": "/pages/rsa/rsa-couple-sans-revenu-avec-enfant/",
       "destination": "/pages/aides/combien-touche-couple-rsa",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-1500",
+      "destination": "/pages/are/chomage-salaire-1500-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-1500/",
+      "destination": "/pages/are/chomage-salaire-1500-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-1800",
+      "destination": "/pages/are/chomage-salaire-1800-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-1800/",
+      "destination": "/pages/are/chomage-salaire-1800-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-2000",
+      "destination": "/pages/are/chomage-salaire-2000-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-2000/",
+      "destination": "/pages/are/chomage-salaire-2000-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-2500",
+      "destination": "/pages/are/chomage-salaire-2500-net",
+      "permanent": true
+    },
+    {
+      "source": "/pages/are/are-salaire-2500/",
+      "destination": "/pages/are/chomage-salaire-2500-net",
       "permanent": true
     }
   ]

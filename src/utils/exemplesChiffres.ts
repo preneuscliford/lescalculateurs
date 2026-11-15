@@ -22,6 +22,7 @@ import { calculerNotaire, type NotaireCalculData } from "./notaireCalculEngine";
 import { calculerFinDroits, formaterDateLongue, type FinDroitsData } from "./finDroitsChomageCalculEngine";
 import { calculerDepotGarantie, type DepotGarantieData } from "./depotGarantieCalculEngine";
 import { calculerDpeLocation, type DpeLocationData } from "./dpeLocationCalculEngine";
+import { calculerChomageSelonSalaire, type ChomageSelonSalaireData, type ChomageSelonSalaireResult } from "./areCalculEngine";
 
 /** Un calcul renvoie un montant (formaté à la française) ou un texte affiché tel quel (date…) */
 type Calcul = (params: any, champ?: string) => number | string;
@@ -52,6 +53,12 @@ export const CALCULS_EXEMPLES: Record<string, Calcul> = {
     const r = calculerAidesFoyer(p);
     if (!(champ in r)) throw new Error(`Champ aides-foyer inconnu : ${champ}`);
     return r[champ as keyof AidesFoyerResult];
+  },
+  /** Allocation chômage selon le salaire net ; champ = "mensuelNet" (défaut), "mensuelBrut", "allocationJournaliereNette"… */
+  "chomage-salaire": (p: ChomageSelonSalaireData, champ = "mensuelNet") => {
+    const r = calculerChomageSelonSalaire(p);
+    if (!(champ in r)) throw new Error(`Champ chomage-salaire inconnu : ${champ}`);
+    return r[champ as keyof ChomageSelonSalaireResult];
   },
   /** Frais de notaire ; champ = "total" (défaut), "droitsEnregistrement", "emoluments"… */
   /** Taux des droits de mutation appliqué, en texte : « 6,32 % » */
