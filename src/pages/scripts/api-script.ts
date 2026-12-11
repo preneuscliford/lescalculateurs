@@ -118,7 +118,7 @@ const ENDPOINTS: ApiEndpointDoc[] = [
         explication:
           "Cette estimation applique la formule officielle France Travail sur votre salaire journalier de reference, avec une duree maximale d'environ 18 mois selon votre anciennete et votre age.",
         details: { tauxRemplacement: 0.5862, montantMinimum: 977, montantMaximum: 1540 },
-        meta: { calculator: "are", version: "1.0.0", rulesVersion: "2025.07", effectiveDate: "2025-07-01", source: "https://www.francetravail.fr/faq/candidat/mes-allocations---mes-aides/lallocation-chomage-lessentiel-a/montant-allocation-france-travai.html" },
+        meta: { calculator: "are", version: "1.0.0", rulesVersion: "2025.07", effectiveDate: "2025-07-01", source: "https://www.francetravail.fr/faq/candidat/mes-allocations---mes-aides/lallocation-chomage-lessentiel-a/comment-est-calcule-le-montant-d.html" },
       },
       null,
       2,
