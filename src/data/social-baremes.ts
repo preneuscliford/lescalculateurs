@@ -152,7 +152,7 @@ export const socialBaremes = {
     version: "2026.07",
     dateEffet: "2025-07-01",
     sourceUrl:
-      "https://www.francetravail.fr/faq/candidat/mes-allocations---mes-aides/lallocation-chomage-lessentiel-a/montant-allocation-france-travai.html",
+      "https://www.francetravail.fr/faq/candidat/mes-allocations---mes-aides/lallocation-chomage-lessentiel-a/comment-est-calcule-le-montant-d.html",
     sourceUrls: [
       "https://www.service-public.gouv.fr/particuliers/vosdroits/F38881",
       "https://www.service-public.gouv.fr/particuliers/actualites/A15787",
