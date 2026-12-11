@@ -40,3 +40,11 @@ reports/keyword-scan/cache/
 reports/keyword-scan/input/*
 !reports/keyword-scan/20*/*.csv
 !reports/keyword-scan/input/serp-*.json
+
+# Configuration locale de Claude Code (serveurs MCP)
+.mcp.json
+
+# Rapports générés par les scripts d'analyse (régénérés à chaque exécution)
+reports/*-latest.json
+reports/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
+reports/*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
