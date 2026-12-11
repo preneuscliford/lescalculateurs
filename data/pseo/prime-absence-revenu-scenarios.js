@@ -148,7 +148,7 @@ export const primeAbsenceRevenuScenarios = [
     },
     checklist: [
       "Verifier les revenus d'activite du foyer entier.",
-      "Comparer avec un scenario couple sans enfant pour mesurer l'ecart.",
+      "Comparer avec un scenario couple sans enfant pour mesurer l'écart.",
       "Tester aussi l'APL si le loyer pèse sur le budget mensuel.",
     ],
     faq: [
@@ -354,7 +354,7 @@ export const primeAbsenceRevenuScenarios = [
     },
     checklist: [
       "Verifier les revenus d'activite et la composition exacte du foyer.",
-      "Comparer avec un scenario couple avec 3 enfants pour mesurer l'ecart.",
+      "Comparer avec un scenario couple avec 3 enfants pour mesurer l'écart.",
       "Croiser avec APL et allocations familiales selon le budget logement.",
     ],
     faq: [

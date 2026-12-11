@@ -1576,7 +1576,7 @@ export const aplPilotScenarios = [
     },
     checklist: [
       "Verifier si les deux enfants sont bien pris en compte dans le foyer.",
-      "Comparer avec le cas parent isole avec un enfant pour mesurer l'ecart.",
+      "Comparer avec le cas parent isole avec un enfant pour mesurer l'écart.",
       "Tester aussi une version logement social si vous changez de parc locatif.",
     ],
     faq: [
@@ -1685,7 +1685,7 @@ export const aplPilotScenarios = [
     checklist: [
       "Comparer avec un loyer de 600 EUR puis 800 EUR.",
       "Verifier si votre logement depasse le plafond de loyer retenu.",
-      "Tester aussi une version couple si vous partagez bientot le logement.",
+      "Tester aussi une version couple si vous partagez bientôt le logement.",
     ],
     faq: [
       {
@@ -1830,8 +1830,8 @@ export const aplPilotScenarios = [
       economie: 0,
     },
     checklist: [
-      "Verifier si l'enfant est bien comptabilise a charge.",
-      "Comparer avec une reprise d'emploi si votre situation evolue bientot.",
+      "Vérifier si l'enfant est bien comptabilisé à charge.",
+      "Comparer avec une reprise d'emploi si votre situation évolue bientôt.",
       "Tester aussi une version sans revenu si la baisse de ressources se poursuit.",
     ],
     faq: [
@@ -1906,7 +1906,7 @@ export const aplPilotScenarios = [
     checklist: [
       "Comparer avec le cas loyer eleve deja en ligne.",
       "Verifier si vos revenus de reprise sont deja stabilises.",
-      "Tester aussi une version personne seule au chomage pour mesurer l'ecart.",
+      "Tester aussi une version personne seule au chomage pour mesurer l'écart.",
     ],
     faq: [
       {
@@ -2120,8 +2120,8 @@ export const aplPilotScenarios = [
       economie: 0,
     },
     checklist: [
-      "Verifier si tous les enfants sont bien declares a charge.",
-      "Comparer avec un scenario parent isole sans activite pour mesurer l'ecart.",
+      "Vérifier si tous les enfants sont bien déclarés à charge.",
+      "Comparer avec un scenario parent isole sans activite pour mesurer l'écart.",
       "Tester aussi une version logement social.",
     ],
     faq: [
@@ -2133,7 +2133,7 @@ export const aplPilotScenarios = [
       {
         question: "Le type de logement change-t-il fortement le resultat ?",
         answer:
-          "Oui, car le niveau de loyer retenu et la categorie de logement peuvent modifier l'ordre de grandeur.",
+          "Oui, car le niveau de loyer retenu et la catégorie de logement peuvent modifier l'ordre de grandeur.",
       },
     ],
   },
@@ -2398,8 +2398,8 @@ export const aplPilotScenarios = [
       economie: 0,
     },
     checklist: [
-      "Verifier les enfants declares a charge.",
-      "Comparer avec un cas un enfant pour evaluer l'ecart.",
+      "Vérifier les enfants déclarés à charge.",
+      "Comparer avec un cas un enfant pour évaluer l'écart.",
       "Tester un scenario logement social.",
     ],
     faq: [
