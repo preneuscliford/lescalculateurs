@@ -588,10 +588,10 @@ var baremes_default = {
   },
   smic: {
     annee: 2026,
-    horaire_brut: 12.31,
-    mensuel_brut_35h: 1867.02,
-    note: "Deuxi\xE8me revalorisation 2026 au 1er juin (+2,41%, apr\xE8s +1,18% au 1er janvier)",
-    checked_at: "2026-08-11T00:00:00.000Z"
+    horaire_brut: 12.51,
+    mensuel_brut_35h: 1897.35,
+    note: "Troisi\xE8me revalorisation 2026 au 1er d\xE9cembre (+1,6 %, d\xE9cret n\xB0 2026-1082 du 25 novembre 2026), apr\xE8s +1,18 % au 1er janvier et +2,41 % au 1er juin",
+    checked_at: "2026-12-11T00:00:00.000Z"
   },
   apl: {
     version: "2026.10",

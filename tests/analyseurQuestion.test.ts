@@ -102,7 +102,7 @@ describe("analyseur de questions : RSA, prime d'activité, salaire", () => {
   test("prime d'activité au SMIC", () => {
     const r = analyser("prime d'activité au smic, célibataire sans enfant, propriétaire");
     expect(r.simulateur).toBe("prime-activite");
-    expect(r.validation?.params).toMatchObject({ salaire: 1477.93, situation: "seul", enfants: 0, logement: "proprio", activite: "salarie" });
+    expect(r.validation?.params).toMatchObject({ salaire: 1501.94, situation: "seul", enfants: 0, logement: "proprio", activite: "salarie" });
     expect(r.validation?.manquants).toEqual([]);
   });
 
@@ -119,7 +119,7 @@ describe("analyseur de questions : RSA, prime d'activité, salaire", () => {
 
   test("net en brut, SMIC seul, auto-entrepreneur", () => {
     expect(analyser("2000 net c'est combien en brut").validation?.params.brut).toBeCloseTo(2000 / (1 - 0.2084), 1);
-    expect(analyser("smic net 2026").validation?.params).toMatchObject({ brut: 1867.02 });
+    expect(analyser("smic net 2026").validation?.params).toMatchObject({ brut: 1897.35 });
     expect(analyser("ppa auto-entrepreneur 800€ par mois").validation?.params).toMatchObject({ salaire: 800, activite: "independant" });
   });
 

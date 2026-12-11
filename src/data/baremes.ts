@@ -172,18 +172,20 @@ export const baremes = {
       { date: "2027-12-25", nom: "Noël", fixe: true },
     ],
   },
-  // SMIC : deux revalorisations en 2026 - 1,18% au 1er janvier, +2,41%
-  // supplementaire au 1er juin (revalorisation automatique liee a
-  // l'inflation). Verifie le 11/08/2026 (legisocial.fr, info.gouv.fr).
+  // SMIC : trois revalorisations en 2026 - 1,18% au 1er janvier, +2,41% au
+  // 1er juin (revalorisation automatique liee a l'inflation), +1,6% au
+  // 1er decembre (decret n° 2026-1082 du 25 novembre 2026, JO du 26/11).
+  // Net mensuel 35h : 1 501,94 EUR (service-public.gouv.fr). Verifie le 11/12/2026.
   smic: {
     annee: 2026,
-    horaire_brut: 12.31,
-    mensuel_brut_35h: 1867.02,
-    mensuel_net_35h_estimation: 1477.93,
-    dateEffet: "2026-06-01",
+    horaire_brut: 12.51,
+    mensuel_brut_35h: 1897.35,
+    mensuel_net_35h_estimation: 1501.94,
+    dateEffet: "2026-12-01",
     historique: [
       { dateEffet: "2026-01-01", horaire_brut: 12.02, mensuel_brut_35h: 1823.03 },
       { dateEffet: "2026-06-01", horaire_brut: 12.31, mensuel_brut_35h: 1867.02 },
+      { dateEffet: "2026-12-01", horaire_brut: 12.51, mensuel_brut_35h: 1897.35 },
     ],
   },
   duree_travail: {
