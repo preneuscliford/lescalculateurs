@@ -432,7 +432,7 @@ export const aplPilotScenarios = [
     checklist: [
       "Vérifier quelles indemnités sont retenues comme ressources.",
       "Comparer avec un scénario RSA si les revenus chutent davantage.",
-      "Tester un scénario avec hhébergement gratuit si la situation change.",
+      "Tester un scénario avec hébergement gratuit si la situation change.",
     ],
     faq: [
       {
