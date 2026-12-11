@@ -55,6 +55,18 @@ export const PARAMETRES_IR_2026 = {
   seuilRecouvrement: 61,
 };
 
+/** Paramètres du calcul (hors barème) : plafonds du quotient familial, décote, seuil de recouvrement */
+export interface ParametresIR {
+  plafondDemiPart: number;
+  plafondParentIsolePremierEnfant: number;
+  decote: {
+    seul: { forfait: number; seuil: number };
+    couple: { forfait: number; seuil: number };
+    taux: number;
+  };
+  seuilRecouvrement: number;
+}
+
 /** Impôt du barème pour un revenu et un nombre de parts donnés */
 function impotBareme(revenu: number, parts: number, bareme: BaremeTranche[]): number {
   const qf = revenu / parts;
@@ -74,7 +86,12 @@ function impotBareme(revenu: number, parts: number, bareme: BaremeTranche[]): nu
  * général par demi-part et plafond parent isolé ; sans les cas invalidité ou ancien
  * combattant), décote et seuil de recouvrement. Hors réductions et crédits d'impôt.
  */
-export function calculerIR(input: IRInput, bareme: BaremeTranche[] = baremeIR2026): IRResult {
+export function calculerIR(
+  input: IRInput,
+  bareme: BaremeTranche[] = baremeIR2026,
+  /** Autres paramètres : ceux de 2026 par défaut ; un projet (src/data/projets.ts) passe les siens */
+  parametres: ParametresIR = PARAMETRES_IR_2026,
+): IRResult {
   const revenu = Number(input.revenu);
   const parts = Number(input.parts);
   if (!isFinite(revenu) || revenu < 0 || !isFinite(parts) || parts <= 0) {
@@ -82,7 +99,7 @@ export function calculerIR(input: IRInput, bareme: BaremeTranche[] = baremeIR202
   }
 
   const qf = revenu / parts;
-  const P = PARAMETRES_IR_2026;
+  const P = parametres;
   const couple = input.couple ?? parts >= 2;
   const partsBase = couple ? 2 : 1;
 

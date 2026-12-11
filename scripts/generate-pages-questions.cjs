@@ -30,6 +30,8 @@ fs.writeFileSync(
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesNotaire.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesAidesFoyer.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesChomageSalaire.ts"))};\n` +
+    `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesProjets.ts"))};\n` +
+    `export { PROJETS } from ${JSON.stringify(path.join(root, "src/data/projets.ts"))};\n` +
     `export { synchroniserExemples, synchroniserFaqJsonLd } from ${JSON.stringify(path.join(root, "src/utils/exemplesChiffres.ts"))};\n`,
 );
 esbuild.buildSync({ entryPoints: [entree], bundle: true, platform: "node", format: "cjs", outfile: bundle, logLevel: "error" });
@@ -115,9 +117,25 @@ if (Q.SOMMAIRE_CHOMAGE_SALAIRE) ecrire(path.join("src/pages", Q.SOMMAIRE_CHOMAGE
   ecrire("src/pages/are.html", simulateur.slice(0, i) + Q.blocSalairesChomage() + simulateur.slice(j + fin.length));
 }
 
+// Changements à venir : une page par mesure, le sommaire et l'encadré des simulateurs concernés
+// (date du jour à Paris : une mesure abandonnée passe en noindex 30 jours après son abandon)
+const aujourdhui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+for (const p of Q.PROJETS) ecrire(path.join("src/pages", p.slug, "index.html"), finaliser(Q.pageProjet(p, aujourdhui)));
+ecrire(path.join("src/pages", Q.SLUG_INDEX_PROJETS, "index.html"), Q.indexProjets());
+for (const calculateur of Q.CALCULATEURS_PROJETS) {
+  const [debut, fin] = Q.MARQUEURS_ENCADRE_PROJETS;
+  const relatif = path.join("src", `${calculateur}.html`);
+  const page = fs.readFileSync(path.join(root, relatif), "utf8").replace(/\r\n/g, "\n");
+  const i = page.indexOf(debut);
+  const j = page.indexOf(fin);
+  if (i < 0 || j < i) throw new Error(`Marqueurs ${debut} … ${fin} introuvables dans ${relatif}`);
+  ecrire(relatif, page.slice(0, i) + Q.encadreCalculateur(calculateur) + page.slice(j + fin.length));
+}
+const datesProjets = Q.pagesSitemapProjets(aujourdhui);
+
 // Sitemap
 const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
-const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER, ...Q.SLUGS_CHOMAGE_SALAIRE];
+const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER, ...Q.SLUGS_CHOMAGE_SALAIRE, ...Object.keys(datesProjets)];
 const redirigees = [...Q.REDIRECTIONS, ...Q.REDIRECTIONS_NOTAIRE, ...Q.REDIRECTIONS_AIDES_FOYER, ...Q.REDIRECTIONS_CHOMAGE_SALAIRE];
 // Date de dernière modification du contenu de chaque page générée (lastmod)
 const datesSitemap = Object.fromEntries([
@@ -125,6 +143,7 @@ const datesSitemap = Object.fromEntries([
   ...Q.SLUGS_NOTAIRE.map((slug) => [slug, Q.MISE_A_JOUR_NOTAIRE]),
   ...Object.entries(Q.DATES_AIDES_FOYER),
   ...Object.entries(Q.DATES_CHOMAGE_SALAIRE),
+  ...Object.entries(datesProjets),
 ]);
 ecrire("public/sitemap.xml", Q.majSitemap(sitemap.replace(/\r\n/g, "\n"), siteUpdate.lastVerified, pagesSitemap, redirigees.map((r) => r.de), datesSitemap));
 
@@ -145,5 +164,5 @@ if (check && aMettreAJour.length) {
 console.log(
   check
     ? "Pages de questions à jour."
-    : `${Q.QUESTIONS.length} page(s) de questions, ${Q.SOMMAIRES.length} sommaire(s), ${Q.PAGES_NOTAIRE.length} page(s) notaire, ${Q.PAGES_AIDES_FOYER.length} page(s) aides du foyer, ${Q.PAGES_CHOMAGE_SALAIRE.length} page(s) chômage selon le salaire ; ${aMettreAJour.length} fichier(s) mis à jour${aMettreAJour.length ? ` : ${aMettreAJour.join(", ")}` : ""}.`,
+    : `${Q.QUESTIONS.length} page(s) de questions, ${Q.SOMMAIRES.length} sommaire(s), ${Q.PAGES_NOTAIRE.length} page(s) notaire, ${Q.PAGES_AIDES_FOYER.length} page(s) aides du foyer, ${Q.PAGES_CHOMAGE_SALAIRE.length} page(s) chômage selon le salaire, ${Q.PROJETS.length} changement(s) à venir ; ${aMettreAJour.length} fichier(s) mis à jour${aMettreAJour.length ? ` : ${aMettreAJour.join(", ")}` : ""}.`,
 );

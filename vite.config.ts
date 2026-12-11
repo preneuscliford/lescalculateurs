@@ -769,6 +769,21 @@ function collectChomageSalaireInputs() {
   return inputs;
 }
 
+// Changements à venir : sommaire src/pages/projets/index.html et une page par mesure
+function collectProjetsInputs() {
+  const dir = resolve(__dirname, "src/pages/projets");
+  if (!fs.existsSync(dir)) return {};
+
+  const inputs: Record<string, string> = {};
+  if (fs.existsSync(path.join(dir, "index.html"))) inputs["pages/projets/index"] = path.join(dir, "index.html");
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const indexPath = path.join(dir, entry.name, "index.html");
+    if (fs.existsSync(indexPath)) inputs[`pages/projets/${entry.name}/index`] = indexPath;
+  }
+  return inputs;
+}
+
 function collectAideInputs() {
   const aideDir = resolve(__dirname, "src/pages/aide");
   if (!fs.existsSync(aideDir)) return {};
@@ -951,6 +966,7 @@ export default defineConfig(() => {
   const aideInputs = collectAideInputs();
   const aidesFoyerInputs = collectAidesFoyerInputs();
   const chomageSalaireInputs = collectChomageSalaireInputs();
+  const projetsInputs = collectProjetsInputs();
   const outilsInputs = collectOutilsInputs();
   const taxeFonciereInputs = collectTaxeFonciereInputs();
 
@@ -1057,6 +1073,7 @@ export default defineConfig(() => {
           // Pages « aides du foyer » (mère célibataire selon le nombre d'enfants)
           ...aidesFoyerInputs,
           ...chomageSalaireInputs,
+          ...projetsInputs,
 
           // Pages outils presentes sous src/pages/outils/*.html
           ...outilsInputs,
