@@ -1813,14 +1813,14 @@ function impotBareme(revenu, parts, bareme) {
   }
   return impotsParPart * parts;
 }
-function calculerIR(input, bareme = baremeIR2026) {
+function calculerIR(input, bareme = baremeIR2026, parametres = PARAMETRES_IR_2026) {
   const revenu = Number(input.revenu);
   const parts = Number(input.parts);
   if (!isFinite(revenu) || revenu < 0 || !isFinite(parts) || parts <= 0) {
     throw new Error("Entr\xE9es invalides");
   }
   const qf = revenu / parts;
-  const P = PARAMETRES_IR_2026;
+  const P = parametres;
   const couple = input.couple ?? parts >= 2;
   const partsBase = couple ? 2 : 1;
   const irSansPlafonnement = impotBareme(revenu, parts, bareme);
