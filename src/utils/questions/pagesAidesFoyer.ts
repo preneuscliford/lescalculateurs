@@ -59,8 +59,8 @@ const sommaireDe = (situation: Situation) => SOMMAIRES_AIDES_FOYER.find((s) => s
 /** Formulations propres à chaque situation */
 const TEXTES = {
   "parent-isole": {
-    sujet: (n: number) => `Une mère (ou un père) seule avec ${enfantsTexte(n)}`,
-    meta: (n: number) => `Mère ou père célibataire avec ${enfantsTexte(n)}`,
+    sujet: (n: number) => `Une mère célibataire ou femme seule (ou un père seul) avec ${enfantsTexte(n)}`,
+    meta: (n: number) => `Femme seule ou mère célibataire avec ${enfantsTexte(n)}`,
     foyer: (n: number) => `un parent isolé avec ${enfantsTexte(n)}`,
     hypothese: "sans pension alimentaire",
     lienAutre: (n: number) => `Mère célibataire avec ${enfantsTexte(n)}`,
