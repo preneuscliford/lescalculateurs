@@ -1,7 +1,9 @@
-import { PROJETS, LIBELLES_STADE, encadreActif, estNoindex, type Projet, type StadeProjet } from "../src/data/projets";
+import { PROJETS, LIBELLES_STADE, encadreActif, estNoindex, type ParametresProjetIR, type Projet, type StadeProjet } from "../src/data/projets";
 import { baremeIR2026, calculerIR, PARAMETRES_IR_2026 } from "../src/utils/irCalculEngine";
-import { comparerIR, partsFiscales } from "../src/utils/projetsSimulation";
-import { bandeauProjet, encadreCalculateur, indexProjets, pageProjet, MARQUEURS_ENCADRE_PROJETS } from "../src/utils/questions/pagesProjets";
+import { calculerPrimeActivite, REGLES_PRIME_ACTIVITE_EN_VIGUEUR, type PrimeActiviteCalculData } from "../src/utils/primeActiviteCalculEngine";
+import { socialBaremes } from "../src/data/social-baremes";
+import { comparerIR, comparerPrimeActivite, partsFiscales } from "../src/utils/projetsSimulation";
+import { bandeauProjet, encadreCalculateur, indexProjets, pageProjet, CAS_TYPES_PRIME_ACTIVITE, MARQUEURS_ENCADRE_PROJETS } from "../src/utils/questions/pagesProjets";
 
 const projetIR = PROJETS.find((p) => p.id === "ir-bareme-2027")!;
 const STADES = Object.keys(LIBELLES_STADE) as StadeProjet[];
@@ -21,8 +23,9 @@ describe("registre des projets", () => {
   });
 
   it("les valeurs actuelles d'un projet sont celles des barèmes en vigueur", () => {
-    expect(projetIR.parametres.actuel.bareme).toBe(baremeIR2026);
-    expect(projetIR.parametres.actuel.parametres).toBe(PARAMETRES_IR_2026);
+    const parametres = projetIR.parametres as ParametresProjetIR;
+    expect(parametres.actuel.bareme).toBe(baremeIR2026);
+    expect(parametres.actuel.parametres).toBe(PARAMETRES_IR_2026);
   });
 });
 
@@ -83,7 +86,7 @@ describe("bandeau du stade", () => {
       const html = bandeauProjet(avecStade(stade));
       expect(html).toContain("bg-yellow-50");
       expect(html).toContain("ces montants ne sont PAS en vigueur");
-      expect(html).toContain("Vérifié le 11 décembre 2026");
+      expect(html).toContain("Dernière vérification : 11 décembre 2026");
     }
   });
 
@@ -120,5 +123,70 @@ describe("encadré du simulateur et fin de vie", () => {
     expect(html).toContain("<h2 class=\"text-2xl font-bold text-gray-900 mb-3\">Projet de loi en discussion</h2>");
     expect(html).toContain(">Abandonné</h2>");
     expect(html).not.toContain(">En vigueur</h2>");
+  });
+});
+
+describe("prime d'activité : part employeur des garanties collectives (décret n° 2026-1129)", () => {
+  const projetPA = PROJETS.find((p) => p.id === "prime-activite-part-employeur-2027")!;
+  const avecStadePA = (stade: StadeProjet, extra: Partial<Projet> = {}): Projet => ({ ...projetPA, stade, ...extra });
+  const entrees: PrimeActiviteCalculData[] = [
+    { situation: "seul", enfants: 0, revenusProf: 900, autresRevenus: 0, logement: "loue", typeActivite: "salarie" },
+    { situation: "seul", enfants: 0, revenusProf: 1200, autresRevenus: 0, logement: "aide-logement", typeActivite: "salarie" },
+    { situation: "monoparental", enfants: 1, revenusProf: 1300, autresRevenus: 0, logement: "loue", typeActivite: "salarie", majorationIsolement: true },
+    { situation: "couple", enfants: 2, revenusProf: 1500, revenusProfConjoint: 1000, autresRevenus: 0, logement: "loue", typeActivite: "salarie" },
+  ];
+
+  it("les règles « actuelles » de la mesure sont celles du moteur en vigueur", () => {
+    expect(projetPA.parametres.simulateur).toBe("prime-activite");
+    if (projetPA.parametres.simulateur !== "prime-activite") return;
+    expect(projetPA.parametres.actuel.regles).toBe(REGLES_PRIME_ACTIVITE_EN_VIGUEUR);
+    expect(REGLES_PRIME_ACTIVITE_EN_VIGUEUR.partEmployeurGarantiesComptee).toBe(false);
+  });
+
+  it("le calcul actuel est identique : règles par défaut, part employeur ignorée, barème intact", () => {
+    const avant = JSON.stringify(socialBaremes.primeActivite);
+    const references = entrees.map((e) => calculerPrimeActivite(e));
+    for (const c of CAS_TYPES_PRIME_ACTIVITE) comparerPrimeActivite(projetPA, c.situation);
+    entrees.forEach((e, i) => {
+      expect(calculerPrimeActivite(e, REGLES_PRIME_ACTIVITE_EN_VIGUEUR)).toEqual(references[i]);
+      expect(calculerPrimeActivite({ ...e, partEmployeurGaranties: 40, partEmployeurGarantiesConjoint: 30 })).toEqual(references[i]);
+    });
+    expect(JSON.stringify(socialBaremes.primeActivite)).toBe(avant);
+  });
+
+  it("au-delà de la zone de bonification, la prime baisse de (1 − 59,85 %) par euro payé par l'employeur", () => {
+    const r = comparerPrimeActivite(projetPA, { revenus: 1800, partEmployeur: 40, couple: false, enfants: 0, aideLogement: false });
+    const taux = socialBaremes.primeActivite.revenusProfessionnelsPrisEnCompte;
+    expect(r.ecart).toBeCloseTo(-40 * (1 - taux), 2);
+    expect(r.actuel.montantEstime).toBe(calculerPrimeActivite({ situation: "seul", enfants: 0, revenusProf: 1800, revenusProfConjoint: 0, autresRevenus: 0, logement: "loue", typeActivite: "salarie" }).montantEstime);
+  });
+
+  it("dans la zone de bonification la baisse est plus faible ; sans part employeur rien ne change", () => {
+    const r = comparerPrimeActivite(projetPA, { revenus: 1200, partEmployeur: 40, couple: false, enfants: 0, aideLogement: false });
+    expect(r.ecart).toBeLessThan(0);
+    expect(r.ecart).toBeGreaterThan(-40 * (1 - socialBaremes.primeActivite.revenusProfessionnelsPrisEnCompte));
+    const zero = comparerPrimeActivite(projetPA, { revenus: 1200, partEmployeur: 0, couple: true, enfants: 1, revenusConjoint: 800, aideLogement: true });
+    expect(zero.ecart).toBe(0);
+  });
+
+  it.each(STADES)("le bandeau s'affiche pour le stade %s", (stade) => {
+    const html = bandeauProjet(avecStadePA(stade, { dateStade: "2027-01-01" }));
+    expect(html).toContain('role="note"');
+    expect(html).toContain(`data-stade="${stade}"`);
+    expect(html).toContain("https://www.legifrance.gouv.fr/");
+  });
+
+  it("publié : bandeau vert avec la date d'application, encadré sur le simulateur de prime d'activité", () => {
+    expect(bandeauProjet(projetPA)).toContain("Adopté et publié au Journal officiel : s'applique à partir du 1er janvier 2027");
+    expect(encadreCalculateur("/pages/prime-activite")).toContain('href="/pages/projets/prime-activite-mutuelle-employeur-2027"');
+    expect(encadreCalculateur("/pages/impot")).not.toContain("prime-activite-mutuelle-employeur-2027");
+  });
+
+  it("la page contient le formulaire et des montants calculés", () => {
+    const html = pageProjet(projetPA, "2026-12-14");
+    expect(html).toContain('data-projet="prime-activite-part-employeur-2027"');
+    expect(html).toContain('name="partEmployeur"');
+    expect(html).not.toMatch(/NaN|undefined/);
+    expect(html).toContain("non en vigueur");
   });
 });

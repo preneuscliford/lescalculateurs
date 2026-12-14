@@ -2112,6 +2112,9 @@ async function handler9(req, res) {
 }
 
 // src/utils/primeActiviteCalculEngine.ts
+var REGLES_PRIME_ACTIVITE_EN_VIGUEUR = Object.freeze({
+  partEmployeurGarantiesComptee: false
+});
 var primeBaremes = socialBaremes.primeActivite;
 function getPrimeForfait(situation, enfants, majorationIsolement) {
   const nbEnfants = Math.max(0, Math.floor(enfants || 0));
@@ -2159,7 +2162,7 @@ function getBonification(revenusProf) {
   const ratio = (revenus - seuilDebut) / (seuilMaximum - seuilDebut);
   return Math.round(montantMaximum * ratio * 100) / 100;
 }
-function calculerPrimeActivite(data) {
+function calculerPrimeActivite(data, regles = REGLES_PRIME_ACTIVITE_EN_VIGUEUR) {
   if (!data.situation || !data.logement || !data.typeActivite) {
     return {
       success: false,
@@ -2203,8 +2206,9 @@ function calculerPrimeActivite(data) {
     data.enfants,
     data.majorationIsolement === true
   );
-  const revenusDemandeur = Math.max(0, data.revenusProf || 0);
-  const revenusConjoint = data.situation === "couple" ? Math.max(0, data.revenusProfConjoint || 0) : 0;
+  const partEmployeur = (montant) => regles.partEmployeurGarantiesComptee ? Math.max(0, montant || 0) : 0;
+  const revenusDemandeur = Math.max(0, data.revenusProf || 0) + partEmployeur(data.partEmployeurGaranties);
+  const revenusConjoint = data.situation === "couple" ? Math.max(0, data.revenusProfConjoint || 0) + partEmployeur(data.partEmployeurGarantiesConjoint) : 0;
   const revenusProfFoyer = revenusDemandeur + revenusConjoint;
   const bonification = Math.round((getBonification(revenusDemandeur) + getBonification(revenusConjoint)) * 100) / 100;
   const forfaitLogement = getHousingForfait(data.logement, data.situation, data.enfants);

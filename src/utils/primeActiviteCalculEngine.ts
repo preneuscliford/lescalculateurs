@@ -17,7 +17,25 @@ export interface PrimeActiviteCalculData {
   majorationIsolement?: boolean;
   /** Ajoute les allocations familiales (taux plein) aux ressources, par défaut oui */
   inclureAllocationsFamiliales?: boolean;
+  /**
+   * Part payée chaque mois par l'employeur pour les garanties collectives (complémentaire santé,
+   * prévoyance) du demandeur et de son conjoint. Ignorée par les règles en vigueur (R. 844-1 du
+   * code de la sécurité sociale) ; utilisée seulement par une simulation de projet.
+   */
+  partEmployeurGaranties?: number;
+  partEmployeurGarantiesConjoint?: number;
 }
+
+/** Règles de calcul pouvant être changées par un texte à venir (simulation src/data/projets.ts) */
+export interface ReglesPrimeActivite {
+  /** La part employeur des garanties collectives compte dans les revenus professionnels */
+  partEmployeurGarantiesComptee: boolean;
+}
+
+/** Règles en vigueur : la part employeur des garanties collectives est exclue (R. 844-1, II, 1°) */
+export const REGLES_PRIME_ACTIVITE_EN_VIGUEUR: Readonly<ReglesPrimeActivite> = Object.freeze({
+  partEmployeurGarantiesComptee: false,
+});
 
 export interface PrimeActiviteResult {
   success: boolean;
@@ -110,7 +128,10 @@ function getBonification(revenusProf: number): number {
   return Math.round(montantMaximum * ratio * 100) / 100;
 }
 
-export function calculerPrimeActivite(data: PrimeActiviteCalculData): PrimeActiviteResult {
+export function calculerPrimeActivite(
+  data: PrimeActiviteCalculData,
+  regles: Readonly<ReglesPrimeActivite> = REGLES_PRIME_ACTIVITE_EN_VIGUEUR,
+): PrimeActiviteResult {
   if (!data.situation || !data.logement || !data.typeActivite) {
     return {
       success: false,
@@ -157,8 +178,13 @@ export function calculerPrimeActivite(data: PrimeActiviteCalculData): PrimeActiv
     data.enfants,
     data.majorationIsolement === true,
   );
-  const revenusDemandeur = Math.max(0, data.revenusProf || 0);
-  const revenusConjoint = data.situation === "couple" ? Math.max(0, data.revenusProfConjoint || 0) : 0;
+  const partEmployeur = (montant?: number) =>
+    regles.partEmployeurGarantiesComptee ? Math.max(0, montant || 0) : 0;
+  const revenusDemandeur = Math.max(0, data.revenusProf || 0) + partEmployeur(data.partEmployeurGaranties);
+  const revenusConjoint =
+    data.situation === "couple"
+      ? Math.max(0, data.revenusProfConjoint || 0) + partEmployeur(data.partEmployeurGarantiesConjoint)
+      : 0;
   const revenusProfFoyer = revenusDemandeur + revenusConjoint;
   // Bonification individuelle : une par membre du foyer qui travaille (F2882)
   const bonification =
