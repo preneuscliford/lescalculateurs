@@ -35,7 +35,8 @@ function calculPrimeActivite(form: HTMLFormElement, projet: Projet): () => void 
   return () => {
     const donnees = new FormData(form);
     const couple = donnees.get("situation") === "couple";
-    champsConjoint.forEach((c) => (c.hidden = !couple));
+    // style.display plutôt que l'attribut hidden : la classe « block » des libellés l'emporterait
+    champsConjoint.forEach((c) => (c.style.display = couple ? "" : "none"));
     const r = comparerPrimeActivite(projet, {
       revenus: nombre(donnees, "revenus"),
       partEmployeur: nombre(donnees, "partEmployeur"),
