@@ -22,11 +22,14 @@ import {
   paramsPageQuestion,
   paramsScenarioApl,
 } from "./src/utils/questions/injectionBarre";
-
-// Date du dernier audit des barèmes, affichée en haut de chaque page au build.
-const siteUpdate = JSON.parse(
-  fs.readFileSync(resolve(__dirname, "src/data/site-update.json"), "utf8"),
-) as { lastVerified: string; label: string };
+import {
+  PAGES_DATES_PROPRES,
+  baremesDePage,
+  dateModifieePage,
+  ligneDate,
+  retirerDatesManuelles,
+  texteLigneDate,
+} from "./src/utils/datesPages";
 
 // Liens officiels par famille de pages : source unique, injectée au build en bas de page.
 type SourceOfficielle = { label: string; url: string };
@@ -58,7 +61,7 @@ function sourcesBlock(sources: SourceOfficielle[]): string {
         `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline">${escapeHtml(s.label)}</a></li>`,
     )
     .join("");
-  return `<section data-lc-sources aria-labelledby="lc-sources-titre" style="max-width:56rem;margin:2.5rem auto;padding:1rem 1.25rem;border:1px solid #cfe3ff;border-radius:.5rem;background:#f5f9ff;color:#1e3a5f;font-size:14px;line-height:1.6"><h2 id="lc-sources-titre" style="font-size:16px;font-weight:700;margin:0 0 .5rem">📚 Sources officielles</h2><ul style="margin:0;padding-left:1.1rem;list-style:disc">${items}</ul><p style="margin:.5rem 0 0;font-size:12px;color:#475569">Liens vérifiés le <time datetime="${siteUpdate.lastVerified}">${siteUpdate.label}</time>. Estimation indicative : seul l'organisme concerné fixe le montant définitif. Contenu rédigé et maintenu par LesCalculateurs.fr, outil indépendant non affilié aux organismes cités.</p></section>`;
+  return `<section data-lc-sources aria-labelledby="lc-sources-titre" style="max-width:56rem;margin:2.5rem auto;padding:1rem 1.25rem;border:1px solid #cfe3ff;border-radius:.5rem;background:#f5f9ff;color:#1e3a5f;font-size:14px;line-height:1.6"><h2 id="lc-sources-titre" style="font-size:16px;font-weight:700;margin:0 0 .5rem">📚 Sources officielles</h2><ul style="margin:0;padding-left:1.1rem;list-style:disc">${items}</ul><p style="margin:.5rem 0 0;font-size:12px;color:#475569">Estimation indicative : seul l'organisme concerné fixe le montant définitif. Contenu rédigé et maintenu par LesCalculateurs.fr, outil indépendant non affilié aux organismes cités.</p></section>`;
 }
 
 function addSources(html: string, filename: string): string {
@@ -70,20 +73,16 @@ function addSources(html: string, filename: string): string {
   return html.replace(/<\/body>/i, `${block}\n  </body>`);
 }
 
-// Pages juridiques : elles gardent leur propre date de révision, pas de bandeau.
-const PAGES_SANS_BANDEAU = /(mentions-legales|politique-|contact|404)/;
-
-function lastUpdatedBanner(): string {
-  const historique =
-    '<a href="/pages/historique-mises-a-jour" style="color:#1d4ed8;text-decoration:underline">Historique</a>';
-  return `<div class="lc-maj" data-lc-maj style="background:#eef6ff;border-bottom:1px solid #cfe3ff;color:#1e3a5f;font-size:13px;line-height:1.4;padding:6px 16px;text-align:center">📅 Mis à jour le <time datetime="${siteUpdate.lastVerified}">${siteUpdate.label}</time> · Barèmes et chiffres vérifiés sur les sources officielles · ${historique}</div>`;
+/** Chemin d'une page relatif à src/pages (ou au dossier de build pour /scenarios) */
+function cheminPage(filename: string, outDir = ""): string {
+  const f = filename.replace(/\\/g, "/");
+  const src = f.split("/src/pages/")[1];
+  if (src) return src;
+  const out = outDir.replace(/\\/g, "/");
+  return out && f.startsWith(out) ? f.slice(out.length).replace(/^\/+/, "") : f.split("/").pop() || "";
 }
 
-const MOIS_FR =
-  "janvier|f(?:é|&eacute;|&#233;)vrier|mars|avril|mai|juin|juillet|ao(?:û|&ucirc;|&#251;)t|septembre|octobre|novembre|d(?:é|&eacute;|&#233;)cembre";
-const DATE_FR = `\\d{1,2}(?:er)?\\s+(?:${MOIS_FR})\\s+20\\d{2}`;
-
-// Types schema.org dont la date de modification doit suivre le dernier audit.
+// Types schema.org dont la date de modification suit la date de vérification de la page.
 const TYPES_DATE_MODIFIEE = new Set([
   "Article",
   "BlogPosting",
@@ -98,121 +97,85 @@ const TYPES_DATE_MODIFIEE = new Set([
   "WebApplication",
 ]);
 
-function majDatesJsonLd(node: unknown): void {
+function majDatesJsonLd(node: unknown, date: string): void {
   if (Array.isArray(node)) {
-    node.forEach(majDatesJsonLd);
+    node.forEach((n) => majDatesJsonLd(n, date));
     return;
   }
   if (!node || typeof node !== "object") return;
   const obj = node as Record<string, unknown>;
   const types = ([] as unknown[]).concat(obj["@type"] ?? []);
   if (types.some((t) => TYPES_DATE_MODIFIEE.has(String(t))) || "dateModified" in obj) {
-    obj.dateModified = siteUpdate.lastVerified;
+    obj.dateModified = date;
   }
-  Object.values(obj).forEach(majDatesJsonLd);
+  Object.values(obj).forEach((n) => majDatesJsonLd(n, date));
 }
 
 /**
- * Dates SEO alignées sur site-update.json : JSON-LD (dateModified ajouté ou remplacé),
- * balises meta de modification, et dates <time> affichées dans les pages.
+ * Dates SEO alignées sur la date de vérification de la page (la plus récente de ses barèmes) :
+ * JSON-LD (dateModified), balises meta de modification et dates <time> affichées.
+ * Sans date connue, les dates SEO de la page sont laissées telles quelles.
  * La date de publication (datePublished, article:published_time) est conservée.
  */
-function alignSeoDates(html: string): string {
-  let out = html.replace(
-    /(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
-    (bloc, open: string, json: string, close: string) => {
-      try {
-        const data = JSON.parse(json);
-        majDatesJsonLd(data);
-        return `${open}${JSON.stringify(data)}${close}`;
-      } catch {
-        return bloc;
-      }
-    },
-  );
-  // Dates <time> visibles : une date précédée d'un libellé (« Dernière mise à jour… »)
-  // est alignée sur le dernier audit ; une date seule (ligne d'auteur d'article) est
-  // retirée, le bandeau du haut de page étant la seule date affichée.
-  out = out.replace(
-    /(<time\b[^>]*datetime=")[^"]*("[^>]*>)[^<]*(<\/time>)(\s*<span>\s*•\s*<\/span>)?/gi,
-    (_m, a: string, b: string, c: string, sep: string | undefined, offset: number, str: string) => {
-      const avant = str
-        .slice(Math.max(0, offset - 120), offset)
-        .replace(/<[^>]*>/g, " ")
-        .trim();
-      if (/(jour|revue|effectu\S*|v(?:é|&eacute;)rifi\S*|le)\s*:?$/i.test(avant)) {
-        return `${a}${siteUpdate.lastVerified}${b}${siteUpdate.label}${c}${sep ?? ""}`;
-      }
-      return "";
-    },
-  );
-  const meta = (prop: string) =>
-    `<meta property="${prop}" content="${siteUpdate.lastVerified}" />`;
-  for (const prop of ["article:modified_time", "og:updated_time"]) {
-    if (!new RegExp(`property="${prop}"`).test(out)) {
-      out = out.replace(/<\/head>/i, `  ${meta(prop)}\n  </head>`);
+function alignSeoDates(html: string, date: string | null): string {
+  let out = html;
+  if (date) {
+    out = out.replace(
+      /(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi,
+      (bloc, open: string, json: string, close: string) => {
+        try {
+          const data = JSON.parse(json);
+          majDatesJsonLd(data, date);
+          return `${open}${JSON.stringify(data)}${close}`;
+        } catch {
+          return bloc;
+        }
+      },
+    );
+    out = out.replace(/("dateModified"\s*:\s*")[^"]*(")/g, `$1${date}$2`);
+    const meta = (prop: string) => `<meta property="${prop}" content="${date}" />`;
+    for (const prop of ["article:modified_time", "og:updated_time"]) {
+      if (!new RegExp(`property="${prop}"`).test(out)) out = out.replace(/<\/head>/i, `  ${meta(prop)}\n  </head>`);
     }
+    out = out.replace(/(<meta\s+property="(?:og:updated_time|article:modified_time)"\s+content=")[^"]*(")/g, `$1${date}$2`);
   }
-  out = out.replace(
-    /(<meta\s+property="og:updated_time"\s+content=")[^"]*(")/g,
-    `$1${siteUpdate.lastVerified}$2`,
-  );
+  // Dates <time> écrites dans les pages (ligne d'auteur, « mis à jour le ») : retirées, la ligne du
+  // haut étant la seule date de mise à jour affichée. Les <time> de la ligne du haut sont ajoutés après.
+  const TIME = String.raw`<time\b[^>]*datetime="[^"]*"[^>]*>[^<]*<\/time>`;
+  const LIBELLE = String.raw`(?:Derni(?:è|&egrave;)re (?:revue|mise (?:à|&agrave;) jour)|Mise? (?:à|&agrave;) jour le|Contr(?:ô|&ocirc;)le qualit(?:é|&eacute;) effectu(?:é|&eacute;) le)\s*:?\s*${TIME}`;
+  const SEPARATEUR = String.raw`(?:[-—–|]|&mdash;|&ndash;)`;
+  out = out
+    // « … — Mise à jour le <time>…</time> — … » : on retire le libellé, sa date et un seul séparateur
+    // (une espace est gardée si le texte reprend sans ponctuation : « applicables — Montant »)
+    .replace(new RegExp(String.raw`\s*${SEPARATEUR}\s*${LIBELLE}`, "gi"), (m: string, offset: number, str: string) =>
+      /^(?:\s|[.,;:)]|<\/)/.test(str.slice(offset + m.length)) ? "" : " ",
+    )
+    .replace(new RegExp(String.raw`${LIBELLE}\s*${SEPARATEUR}?\s*`, "gi"), "")
+    .replace(new RegExp(String.raw`(?:<span>\s*•\s*<\/span>\s*)?${TIME}(?:\s*<span>\s*•\s*<\/span>)?`, "gi"), "");
   return out;
 }
 
-function addLastUpdated(html: string, filename: string): string {
-  // La page d'historique garde ses dates réelles (journal des mises à jour).
-  if (/historique-mises-a-jour/.test(filename)) return html;
-  if (html.includes("data-lc-maj") || PAGES_SANS_BANDEAU.test(filename)) return html;
-  let out = html
-    // Ancienne date figée dans le bandeau "Estimation indicative"
-    .replace(
-      /barèmes [^<—]*applicables\s*—\s*Mise à jour le\s*<time[^>]*>[^<]*<\/time>\s*—?\s*/g,
-      "",
-    )
-    // Dates « Vérifié le … » écrites à la main dans les pages : la seule date affichée
-    // est celle du bandeau global (site-update.json), pour éviter les doublons.
-    .replace(
-      /(?:[✓✅]\s*)?V(?:é|&eacute;|&#233;)rifi(?:é|&eacute;|&#233;)e?\s+le\s+\d{1,2}(?:er)?\s+[A-Za-zÀ-ÿ]+\s+\d{4}\s*(?:[—–-]|&mdash;|&ndash;|\.)?\s*/gu,
-      "",
-    )
-    // Toute autre date de mise à jour / vérification écrite à la main est alignée sur
-    // la date unique de site-update.json (aucune date en dur à maintenir dans les pages).
-    .replace(
-      new RegExp(
-        `((?:mis(?:e)?\\s+(?:à|&agrave;|&#224;)\\s+jour|v(?:é|&eacute;|&#233;)rifi(?:é|&eacute;|&#233;)e?s?|actualis(?:é|&eacute;|&#233;)e?s?)(?:\\s+(?:le|au))?\\s*:?\\s*)${DATE_FR}`,
-        "giu",
-      ),
-      `$1${siteUpdate.label}`,
-    )
-    // Libellé court de la navigation (« 🔄 Mise à jour 12/10 »)
-    .replace(
-      /(Mise (?:à|&agrave;) jour\s+)\d{2}\/\d{2}(?!\/)/g,
-      `$1${siteUpdate.lastVerified.slice(8, 10)}/${siteUpdate.lastVerified.slice(5, 7)}`,
-    )
-    // « Dernière modification : JJ-MM-AAAA » des pages pSEO générées
-    .replace(
-      /(Derni(?:è|&egrave;|&#232;)re modification\s*(?::|<\/p>\s*<p[^>]*>)\s*)\d{2}-\d{2}-\d{4}/g,
-      `$1${siteUpdate.label}`,
-    )
-    // Données structurées : date de modification = date du dernier audit
-    .replace(/("dateModified"\s*:\s*")[^"]*(")/g, `$1${siteUpdate.lastVerified}$2`)
-    .replace(
-      /(<meta\s+property="article:modified_time"\s+content=")[^"]*(")/g,
-      `$1${siteUpdate.lastVerified}$2`,
-    );
-  out = alignSeoDates(out);
+/**
+ * Une seule date par page : la ligne du haut, propre aux barèmes de la page (src/utils/datesPages.ts).
+ * Les dates écrites à la main ou par les générateurs sont retirées.
+ */
+function addLastUpdated(html: string, filename: string, outDir = ""): string {
+  const rel = cheminPage(filename, outDir);
+  if (PAGES_DATES_PROPRES.test(rel) || html.includes("data-lc-maj")) return html;
+  const cles = baremesDePage(rel);
+  let out = alignSeoDates(retirerDatesManuelles(html), dateModifieePage(cles));
+  const ligne = ligneDate(cles);
+  if (!ligne) return out;
   // Page avec le bandeau "Estimation indicative" : la date y est intégrée pour
   // n'avoir qu'une seule barre en haut de page.
-  const stickyBanner = /<div[^>]*class="sticky-ymyl"[^>]*>/;
-  if (stickyBanner.test(out)) {
-    return out.replace(
-      stickyBanner,
-      (open) =>
-        `${open}\n      <span data-lc-maj style="white-space:nowrap">📅 Mis à jour le <time datetime="${siteUpdate.lastVerified}">${siteUpdate.label}</time> ·</span>`,
-    );
+  // Si cette barre a déjà son lien « Historique », la ligne n'en ajoute pas un second.
+  const stickyBanner = /(<div[^>]*class="sticky-ymyl"[^>]*>)([\s\S]*?<\/div>)/;
+  const sticky = out.match(stickyBanner);
+  if (sticky) {
+    const texte = texteLigneDate(cles, { historique: !sticky[2].includes("historique-mises-a-jour") });
+    return out.replace(stickyBanner, (_m, open: string, reste: string) => `${open}\n      <span data-lc-maj>${texte} ·</span>${reste}`);
   }
-  return out.replace(/<body[^>]*>/i, (body) => `${body}\n    ${lastUpdatedBanner()}`);
+  return out.replace(/<body[^>]*>/i, (body) => `${body}\n    ${ligne}`);
 }
 
 function lastUpdatedPlugin() {
@@ -223,7 +186,7 @@ function lastUpdatedPlugin() {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     transformIndexHtml(html: string, ctx: { filename: string }) {
-      return addSources(addLastUpdated(html, ctx.filename), ctx.filename);
+      return addSources(addLastUpdated(html, ctx.filename, outDir), ctx.filename);
     },
     // Les pages HTML copiées telles quelles depuis public/ (ex. /scenarios) ne passent
     // pas par transformIndexHtml : on leur ajoute la date une fois le build écrit.
@@ -236,7 +199,7 @@ function lastUpdatedPlugin() {
           if (entry.isDirectory()) walk(full);
           else if (entry.name.endsWith(".html")) {
             const html = fs.readFileSync(full, "utf8");
-            const updated = addSources(addLastUpdated(html, full), full);
+            const updated = addSources(addLastUpdated(html, full, outDir), full);
             if (updated !== html) fs.writeFileSync(full, updated, "utf8");
           }
         }

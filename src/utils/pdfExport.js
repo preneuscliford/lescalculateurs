@@ -2,14 +2,20 @@
  * Module PDF Export - Version statique avec imports npm
  * Fonctionne en dev ET en prod (Vercel)
  */
-import siteUpdate from "../data/site-update.json";
-
-/** Mention ajoutée en bas de chaque PDF : estimation, date des barèmes, sources. */
+/**
+ * Mention ajoutée en bas de chaque PDF : estimation, date des barèmes de la page (ligne du haut,
+ * injectée au build depuis src/utils/datesPages.ts), sources.
+ */
 function mentionLegale() {
   const page = window.location.origin + window.location.pathname.replace(/\.html$/, "");
+  const ligneDate = (document.querySelector("[data-lc-maj]")?.textContent || "")
+    .replace(/📅/g, "")
+    .replace(/·\s*Historique\s*$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
   return [
     "Estimation indicative et non contractuelle : seul l'organisme compétent (CAF, impots.gouv.fr, notaire, employeur…) fixe le montant définitif.",
-    `Barèmes vérifiés le ${siteUpdate.label} sur les sources officielles.`,
+    ...(ligneDate ? [`${ligneDate}.`] : []),
     `Détail du calcul et sources officielles : ${page}`,
   ];
 }
