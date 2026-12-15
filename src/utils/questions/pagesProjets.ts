@@ -9,7 +9,8 @@
  * Les montants des cas types sont calculés ici avec le moteur, à chaque build.
  */
 import { LIBELLES_STADE, PROJETS, encadreActif, estNoindex, type Projet, type StadeProjet } from "../../data/projets";
-import { comparerIR, type SituationIR } from "../projetsSimulation";
+import { comparerIR, comparerPrimeActivite, type SituationIR, type SituationPrimeActivite } from "../projetsSimulation";
+import { socialBaremes } from "../../data/social-baremes";
 import { FAQ_VIDE, PIED, SITE, echapper, entete, filAriane, tete, urlPage } from "./pagesQuestions";
 
 export const SLUG_INDEX_PROJETS = "projets";
@@ -27,7 +28,11 @@ const signe = (n: number) => (Math.round(n) === 0 ? "0 €" : `${n < 0 ? "−" :
 const href = (slug: string) => `/pages/${slug}`;
 const sourceOfficielle = (p: Projet) => p.sources.find((s) => s.type === "officiel");
 
-/** Bandeau d'avertissement du stade (role="note") */
+/**
+ * Bandeau d'avertissement du stade (role="note").
+ * La date s'écrit « Dernière vérification : … » : le build (vite.config.ts, addLastUpdated) efface
+ * les « Vérifié le … » écrits dans les pages, ce qui retirait la date du bandeau.
+ */
 export function bandeauProjet(p: Projet): string {
   const source = sourceOfficielle(p);
   const lienSource = source ? `<a class="underline font-medium" href="${source.url}" rel="noopener" target="_blank">${echapper(source.libelle)}</a>` : "À VÉRIFIER";
@@ -40,28 +45,31 @@ export function bandeauProjet(p: Projet): string {
       return bloc(
         "border-yellow-400 bg-yellow-50 text-yellow-900",
         `<p><strong>⚠️ Mesure en discussion : ces montants ne sont PAS en vigueur.</strong></p>
-          <p class="mt-1">Stade : ${LIBELLES_STADE[p.stade]} · Application prévue : ${echapper(p.application)} · Vérifié le ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
+          <p class="mt-1">Stade : ${LIBELLES_STADE[p.stade]} · Application prévue : ${echapper(p.application)} · Dernière vérification : ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
       );
     case "publie":
       return bloc(
         "border-green-500 bg-green-50 text-green-900",
         `<p><strong>Adopté et publié au Journal officiel : s'applique à partir du ${dateFr(p.dateEffetPrevue)}.</strong></p>
-          <p class="mt-1">Vérifié le ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
+          <p class="mt-1">Dernière vérification : ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
       );
     case "en_vigueur":
       return bloc(
         "border-green-500 bg-green-50 text-green-900",
         `<p><strong>En vigueur depuis le ${dateFr(p.dateStade ?? p.dateEffetPrevue)}.</strong> <a class="underline font-medium" href="${p.calculateur}">${echapper(p.libelleCalculateur)} à jour →</a></p>
-          <p class="mt-1">Vérifié le ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
+          <p class="mt-1">Dernière vérification : ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
       );
     case "abandonne":
       return bloc(
         "border-gray-400 bg-gray-100 text-gray-800",
         `<p><strong>Mesure abandonnée${p.dateStade ? ` le ${dateFr(p.dateStade)}` : ""} : ces montants ne s'appliqueront pas.</strong> <a class="underline font-medium" href="${p.calculateur}">${echapper(p.libelleCalculateur)} (règles en vigueur) →</a></p>
-          <p class="mt-1">Vérifié le ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
+          <p class="mt-1">Dernière vérification : ${dateFr(p.maj)} · Source officielle : ${lienSource}</p>`,
       );
   }
 }
+
+/** « Publié au Journal officiel » → « publié au Journal officiel » (les noms propres gardent leur majuscule) */
+const minusculeInitiale = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
 /** Encadré du simulateur : un lien par mesure à venir (vide s'il n'y en a pas) */
 export function encadreCalculateur(calculateur: string, projets = PROJETS): string {
@@ -71,7 +79,7 @@ export function encadreCalculateur(calculateur: string, projets = PROJETS): stri
   const lignes = actifs
     .map(
       (p) =>
-        `<p><strong>Un changement est prévu :</strong> ${echapper(p.titreCourt)} (${LIBELLES_STADE[p.stade].toLowerCase()}). <a class="font-semibold underline" href="${href(p.slug)}">Simulez le projet →</a></p>`,
+        `<p><strong>Un changement est prévu :</strong> ${echapper(p.titreCourt)} (${minusculeInitiale(LIBELLES_STADE[p.stade])}). <a class="font-semibold underline" href="${href(p.slug)}">Simulez le projet →</a></p>`,
     )
     .join("\n        ");
   return `${debut}
@@ -107,6 +115,7 @@ export const CAS_TYPES_IR: { libelle: string; situation: SituationIR }[] = [
 ];
 
 function tableauParametresIR(p: Projet): string {
+  if (p.parametres.simulateur !== "ir") return "";
   const { actuel, projet } = p.parametres;
   const lignes: [string, number, number][] = [
     ...actuel.bareme.slice(0, -1).map((t, i): [string, number, number] => [`Fin de la tranche à ${Math.round(t.taux * 100)} %`, t.plafond, projet.bareme[i].plafond]),
@@ -125,7 +134,7 @@ function cas(p: Projet) {
 }
 
 /** Formulaire du simulateur comparatif (le script le remplit dans le navigateur) */
-const SIMULATEUR = (p: Projet) => `
+const SIMULATEUR_IR = (p: Projet) => `
       <section class="bg-white rounded-lg shadow p-6" aria-labelledby="simulateur-projet">
         <h2 id="simulateur-projet" class="text-2xl font-bold text-gray-900 mb-2">Simulez : règles actuelles ou projet</h2>
         <p class="text-gray-700 mb-4">Même revenu, mêmes parts : seul le barème change. Résultat indicatif, hors réductions et crédits d'impôt.</p>
@@ -154,6 +163,189 @@ const SIMULATEUR = (p: Projet) => `
         <p class="mt-3 text-xs text-gray-600" data-sortie="parts"></p>
       </section>`;
 
+/** Contenu propre au simulateur concerné : description, formulaire, tableaux et FAQ */
+interface VueProjet {
+  description: string;
+  simulateur: string;
+  changements: string;
+  exemples: string;
+  faq: [string, string][];
+}
+
+const tableau = (entetes: string[], lignes: string) => `<div class="overflow-x-auto">
+          <table class="w-full border-collapse text-sm">
+            <thead class="bg-gray-100"><tr>${entetes.map((e, i) => `<th scope="col" class="${TH} ${i === 0 ? "text-left" : "text-right"}">${e}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${lignes}
+            </tbody>
+          </table>
+        </div>`;
+
+function vueIR(p: Projet, enDiscussion: boolean): VueProjet {
+  const lesCas = cas(p);
+  const exemple = lesCas[1];
+  const lignesCas = lesCas
+    .map(
+      (c) =>
+        `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${c.libelle}<span class="block text-xs font-normal text-gray-600">${nbsp(c.r.parts.toLocaleString("fr-FR"))} part${c.r.parts > 1 ? "s" : ""}</span></th><td class="${TD}">${euros(c.r.actuel.impotNet)}</td><td class="${TD} font-semibold">${euros(c.r.projet.impotNet)}</td><td class="${TD}">${signe(c.r.ecart)}</td></tr>`,
+    )
+    .join("\n              ");
+  return {
+    description: `${p.titreCourt} : ${LIBELLES_STADE[p.stade].toLowerCase()}, pas encore en vigueur. Exemple : ${exemple.libelle.toLowerCase()}, ${euros(exemple.r.actuel.impotNet)} aujourd'hui, ${euros(exemple.r.projet.impotNet)} avec le projet. Simulez votre cas.`,
+    simulateur: SIMULATEUR_IR(p),
+    changements: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Ce qui change</h2>
+        <p class="text-gray-700 mb-4">Montants du barème actuel (impôt 2026 sur les revenus 2025) et du projet, par part de quotient familial.</p>
+        ${tableau(["Paramètre", "Actuel", "Projet"], tableauParametresIR(p))}
+      </section>`,
+    exemples: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Exemples à revenu identique</h2>
+        <p class="text-gray-700 mb-4">Impôt net après décote, revenu net imposable du foyer, sans réduction ni crédit d'impôt.</p>
+        ${tableau(["Foyer", "Règles actuelles", "Projet", "Écart"], lignesCas)}
+      </section>`,
+    faq: [
+      [
+        "Ce nouveau barème s'applique-t-il déjà ?",
+        enDiscussion
+          ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (dernière vérification : ${dateFr(p.maj)}). Les montants peuvent encore changer pendant les débats. Pour calculer votre impôt actuel, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a>.`
+          : `${LIBELLES_STADE[p.stade]} (dernière vérification : ${dateFr(p.maj)}).`,
+      ],
+      [
+        "Mon impôt va-t-il baisser ?",
+        `À revenu identique, oui, un peu : ${exemple.libelle.toLowerCase()} paierait ${euros(exemple.r.projet.impotNet)} au lieu de ${euros(exemple.r.actuel.impotNet)}. Mais la hausse des tranches sert à compenser l'inflation : si vos revenus augmentent d'environ 2,1 %, votre impôt reste à peu près stable.`,
+      ],
+      [
+        "Les taux d'imposition changent-ils ?",
+        "Non. Les cinq taux (0 %, 11 %, 30 %, 41 % et 45 %) restent les mêmes. Seuls les seuils des tranches, les plafonds du quotient familial et la décote sont relevés.",
+      ],
+      [
+        "Quand saura-t-on si c'est définitif ?",
+        "Quand la loi de finances sera promulguée et publiée au Journal officiel. Nous suivons le texte chaque jour et mettons cette page à jour à chaque étape.",
+      ],
+    ],
+  };
+}
+
+/** Cas types d'un projet de prime d'activité (montants mensuels, locataire sans aide au logement) */
+export const CAS_TYPES_PRIME_ACTIVITE: { libelle: string; situation: SituationPrimeActivite }[] = [
+  { libelle: "Personne seule, 900 € net, 30 € payés par l'employeur", situation: { revenus: 900, partEmployeur: 30, couple: false, enfants: 0, aideLogement: false } },
+  { libelle: "Personne seule, 1 200 € net, 40 € payés par l'employeur", situation: { revenus: 1200, partEmployeur: 40, couple: false, enfants: 0, aideLogement: false } },
+  { libelle: "Personne seule, 1 800 € net, 40 € payés par l'employeur", situation: { revenus: 1800, partEmployeur: 40, couple: false, enfants: 0, aideLogement: false } },
+  { libelle: "Parent seul, 1 enfant, 1 300 € net, 40 € payés par l'employeur", situation: { revenus: 1300, partEmployeur: 40, couple: false, enfants: 1, aideLogement: false } },
+  {
+    libelle: "Couple, 2 enfants, 1 500 € et 1 000 € net, 40 € et 30 € payés par les employeurs",
+    situation: { revenus: 1500, partEmployeur: 40, couple: true, enfants: 2, revenusConjoint: 1000, partEmployeurConjoint: 30, aideLogement: false },
+  },
+];
+
+const pourcent = (taux: number) => `${nbsp(String(Math.round(taux * 10000) / 100).replace(".", ","))} %`;
+const centimes = (n: number) => `${nbsp(String(Math.round(n * 100)))} centimes`;
+
+const SIMULATEUR_PRIME_ACTIVITE = (p: Projet) => `
+      <section class="bg-white rounded-lg shadow p-6" aria-labelledby="simulateur-projet">
+        <h2 id="simulateur-projet" class="text-2xl font-bold text-gray-900 mb-2">Simulez : règles actuelles ou décret de 2027</h2>
+        <p class="text-gray-700 mb-4">Même salaire, même foyer : seule la prise en compte de la part payée par l'employeur change. Montants mensuels, résultat indicatif.</p>
+        <form id="form-projet" data-projet="${p.id}" class="grid gap-4 sm:grid-cols-2" novalidate>
+          <label class="block text-sm font-medium text-gray-700">Votre salaire net mensuel (€)
+            <input name="revenus" type="number" min="0" step="10" value="1200" inputmode="numeric" class="calculator-input mt-1" required />
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Part payée par votre employeur pour la mutuelle et la prévoyance (€ par mois)
+            <input name="partEmployeur" type="number" min="0" step="1" value="40" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Situation
+            <select name="situation" class="calculator-input mt-1">
+              <option value="seul">Seul(e)</option>
+              <option value="couple">En couple</option>
+            </select>
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Enfants à charge
+            <input name="enfants" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="block text-sm font-medium text-gray-700" data-conjoint>Salaire net mensuel du conjoint (€)
+            <input name="revenusConjoint" type="number" min="0" step="10" value="0" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="block text-sm font-medium text-gray-700" data-conjoint>Part payée par l'employeur du conjoint (€ par mois)
+            <input name="partEmployeurConjoint" type="number" min="0" step="1" value="0" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="flex items-center gap-2 text-sm font-medium text-gray-700 sm:col-span-2">
+            <input name="aideLogement" type="checkbox" class="h-4 w-4" /> Je suis locataire et je touche une aide au logement (APL, ALS, ALF)
+          </label>
+        </form>
+        <div id="resultat-projet" class="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
+          <div class="rounded-lg border border-gray-200 p-4"><p class="text-sm text-gray-600">Règles actuelles</p><p class="mt-1 text-2xl font-bold text-gray-900" data-sortie="actuel">—</p></div>
+          <div class="rounded-lg border border-yellow-300 bg-yellow-50 p-4"><p class="text-sm text-yellow-900">Avec le décret (pas encore appliqué)</p><p class="mt-1 text-2xl font-bold text-gray-900" data-sortie="projet">—</p></div>
+          <div class="rounded-lg border border-gray-200 p-4"><p class="text-sm text-gray-600">Écart par mois</p><p class="mt-1 text-2xl font-bold text-gray-900" data-sortie="ecart">—</p></div>
+        </div>
+        <p class="mt-3 text-xs text-gray-600" data-sortie="parts"></p>
+      </section>`;
+
+const eurosCentimes = (n: number) => `${nbsp(n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))} €`;
+const signeCentimes = (n: number) => (Math.round(n * 100) === 0 ? "0 €" : `${n < 0 ? "−" : "+"} ${eurosCentimes(Math.abs(n))}`);
+
+function vuePrimeActivite(p: Projet, enDiscussion: boolean): VueProjet {
+  const taux = socialBaremes.primeActivite.revenusProfessionnelsPrisEnCompte;
+  const perteParEuro = 1 - taux;
+  const lesCas = CAS_TYPES_PRIME_ACTIVITE.map((c) => ({ ...c, r: comparerPrimeActivite(p, c.situation) }));
+  const exemple = lesCas[1];
+  const lignesCas = lesCas
+    .map(
+      (c) =>
+        `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${c.libelle}</th><td class="${TD}">${eurosCentimes(c.r.actuel.montantEstime)}</td><td class="${TD} font-semibold">${eurosCentimes(c.r.projet.montantEstime)}</td><td class="${TD}">${signeCentimes(c.r.ecart)}</td><td class="${TD}">${signe(c.r.ecart * 12)}</td></tr>`,
+    )
+    .join("\n              ");
+  const ligne = (libelle: string, actuel: string, projet: string) =>
+    `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${libelle}</th><td class="${TD} whitespace-normal">${actuel}</td><td class="${TD} whitespace-normal font-semibold">${projet}</td></tr>`;
+  const lignesRegles = [
+    ligne("Part de l'employeur (mutuelle, prévoyance collectives)", "Non comptée", "Comptée dans les revenus professionnels"),
+    ligne("Revenus professionnels ajoutés au montant forfaitaire", pourcent(taux), pourcent(taux)),
+    ligne("Montant forfaitaire (personne seule)", eurosCentimes(socialBaremes.primeActivite.montantForfaitaire.nonMajoree.unePersonne), eurosCentimes(socialBaremes.primeActivite.montantForfaitaire.nonMajoree.unePersonne)),
+    ligne("Salaire net versé", "Inchangé", "Inchangé"),
+  ].join("\n              ");
+  return {
+    description: `${p.titreCourt}. Décret publié, appliqué aux revenus de 2027. Exemple : ${exemple.libelle.toLowerCase()}, ${eurosCentimes(exemple.r.actuel.montantEstime)} par mois aujourd'hui, ${eurosCentimes(exemple.r.projet.montantEstime)} ensuite. Simulez votre cas.`,
+    simulateur: SIMULATEUR_PRIME_ACTIVITE(p),
+    changements: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Ce qui change</h2>
+        <p class="text-gray-700 mb-4">Aujourd'hui, ce que votre employeur verse pour votre complémentaire santé et votre prévoyance collectives est exclu des revenus retenus par la CAF. Avec le décret, ces sommes s'ajoutent à votre salaire dans le calcul, comme un revenu professionnel. Le barème de la prime (montants au ${dateFr(socialBaremes.primeActivite.dateEffet)}) ne change pas.</p>
+        ${tableau(["Règle", "Actuelle", "Avec le décret"], lignesRegles)}
+        <p class="text-gray-700 mt-4">Chaque euro payé par l'employeur augmente les ressources retenues d'un euro, mais n'est repris qu'à ${pourcent(taux)} dans le calcul de la prime : la prime baisse donc d'environ ${centimes(perteParEuro)} par euro. La perte est plus faible si votre salaire se situe dans la zone où la bonification individuelle augmente avec le revenu.</p>
+      </section>`,
+    exemples: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Exemples à salaire identique</h2>
+        <p class="text-gray-700 mb-4">Prime d'activité par mois, locataire sans aide au logement, sans autre ressource, barème actuel. Les montants de part employeur sont des exemples : la vôtre figure sur votre bulletin de paie.</p>
+        ${tableau(["Foyer", "Règles actuelles", "Avec le décret", "Écart par mois", "Sur un an"], lignesCas)}
+      </section>`,
+    faq: [
+      [
+        "Ce changement s'applique-t-il déjà ?",
+        enDiscussion
+          ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (dernière vérification : ${dateFr(p.maj)}). Pour calculer votre prime actuelle, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a>.`
+          : `Pas encore. Le décret est publié au Journal officiel mais vise les revenus perçus à partir du ${dateFr(p.dateEffetPrevue)} (dernière vérification : ${dateFr(p.maj)}). D'ici là, notre <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a> applique les règles actuelles.`,
+      ],
+      [
+        "Mon salaire va-t-il baisser ?",
+        "Non. Votre salaire net versé et votre mutuelle ne changent pas. Seule la prime d'activité est recalculée, parce que la CAF compte désormais la part de l'employeur dans vos revenus.",
+      ],
+      [
+        "De combien ma prime va-t-elle baisser ?",
+        `De l'ordre de ${centimes(perteParEuro)} par euro payé par votre employeur chaque mois : ${exemple.libelle.toLowerCase()} toucherait ${eurosCentimes(exemple.r.projet.montantEstime)} au lieu de ${eurosCentimes(exemple.r.actuel.montantEstime)}, soit ${signe(exemple.r.ecart * 12)} sur un an.`,
+      ],
+      [
+        "Où trouver la part payée par mon employeur ?",
+        "Sur votre bulletin de paie, dans les lignes « complémentaire santé », « mutuelle » ou « prévoyance », colonne « part employeur » ou « part patronale ».",
+      ],
+      [
+        "Le RSA est-il aussi concerné ?",
+        `Oui, le même décret vise le RSA. Le RSA déduit les revenus d'activité en totalité : l'effet par euro y est plus fort que pour la prime d'activité. Faites le point avec le <a class="text-blue-700 underline" href="/pages/rsa">simulateur de RSA</a>.`,
+      ],
+    ],
+  };
+}
+
 export function pageProjet(p: Projet, aujourdhui: string): string {
   const url = urlPage(p.slug);
   const ariane = filAriane([
@@ -161,16 +353,9 @@ export function pageProjet(p: Projet, aujourdhui: string): string {
     { nom: "Changements à venir", url: urlPage(SLUG_INDEX_PROJETS) },
     { nom: p.titreCourt, url },
   ]);
-  const lesCas = cas(p);
-  const exemple = lesCas[1];
-  const description = `${p.titreCourt} : ${LIBELLES_STADE[p.stade].toLowerCase()}, pas encore en vigueur. Exemple : ${exemple.libelle.toLowerCase()}, ${euros(exemple.r.actuel.impotNet)} aujourd'hui, ${euros(exemple.r.projet.impotNet)} avec le projet. Simulez votre cas.`;
-
-  const lignesCas = lesCas
-    .map(
-      (c) =>
-        `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${c.libelle}<span class="block text-xs font-normal text-gray-600">${nbsp(c.r.parts.toLocaleString("fr-FR"))} part${c.r.parts > 1 ? "s" : ""}</span></th><td class="${TD}">${euros(c.r.actuel.impotNet)}</td><td class="${TD} font-semibold">${euros(c.r.projet.impotNet)}</td><td class="${TD}">${signe(c.r.ecart)}</td></tr>`,
-    )
-    .join("\n              ");
+  const enDiscussion = encadreActif(p) && p.stade !== "publie";
+  const vue = p.parametres.simulateur === "ir" ? vueIR(p, enDiscussion) : vuePrimeActivite(p, enDiscussion);
+  const { description, faq } = vue;
 
   const calendrier = p.calendrier
     .map((e) => `<li><span class="font-medium text-gray-900">${dateFr(e.date)}</span> : ${echapper(e.libelle)}</li>`)
@@ -181,28 +366,6 @@ export function pageProjet(p: Projet, aujourdhui: string): string {
         `<li><a class="text-blue-700 underline hover:text-blue-900" href="${s.url}" rel="noopener" target="_blank">${echapper(s.libelle)}</a> <span class="text-gray-500">(${s.type === "officiel" ? "source officielle" : "presse"}, ${dateFr(s.date)})</span></li>`,
     )
     .join("\n          ");
-
-  const enDiscussion = encadreActif(p) && p.stade !== "publie";
-  const faq: [string, string][] = [
-    [
-      "Ce nouveau barème s'applique-t-il déjà ?",
-      enDiscussion
-        ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (vérifié le ${dateFr(p.maj)}). Les montants peuvent encore changer pendant les débats. Pour calculer votre impôt actuel, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a>.`
-        : `${LIBELLES_STADE[p.stade]} (vérifié le ${dateFr(p.maj)}).`,
-    ],
-    [
-      "Mon impôt va-t-il baisser ?",
-      `À revenu identique, oui, un peu : ${exemple.libelle.toLowerCase()} paierait ${euros(exemple.r.projet.impotNet)} au lieu de ${euros(exemple.r.actuel.impotNet)}. Mais la hausse des tranches sert à compenser l'inflation : si vos revenus augmentent d'environ 2,1 %, votre impôt reste à peu près stable.`,
-    ],
-    [
-      "Les taux d'imposition changent-ils ?",
-      "Non. Les cinq taux (0 %, 11 %, 30 %, 41 % et 45 %) restent les mêmes. Seuls les seuils des tranches, les plafonds du quotient familial et la décote sont relevés.",
-    ],
-    [
-      "Quand saura-t-on si c'est définitif ?",
-      "Quand la loi de finances sera promulguée et publiée au Journal officiel. Nous suivons le texte chaque jour et mettons cette page à jour à chaque étape.",
-    ],
-  ];
 
   let html = `${tete(p.titre, description, url, [`<script type="application/ld+json">${ariane.jsonLd}</script>`, FAQ_VIDE])}
 
@@ -219,33 +382,9 @@ ${entete(p.calculateur, p.libelleCalculateur.replace(/ sur le revenu$/, ""))}
 
     <main class="max-w-4xl mx-auto px-4 py-10 space-y-10">
       ${bandeauProjet(p)}
-${SIMULATEUR(p)}
-
-      <section class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-2">Ce qui change</h2>
-        <p class="text-gray-700 mb-4">Montants du barème actuel (impôt 2026 sur les revenus 2025) et du projet, par part de quotient familial.</p>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-sm">
-            <thead class="bg-gray-100"><tr><th scope="col" class="${TH} text-left">Paramètre</th><th scope="col" class="${TH} text-right">Actuel</th><th scope="col" class="${TH} text-right">Projet</th></tr></thead>
-            <tbody>
-              ${tableauParametresIR(p)}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-2">Exemples à revenu identique</h2>
-        <p class="text-gray-700 mb-4">Impôt net après décote, revenu net imposable du foyer, sans réduction ni crédit d'impôt.</p>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-sm">
-            <thead class="bg-gray-100"><tr><th scope="col" class="${TH} text-left">Foyer</th><th scope="col" class="${TH} text-right">Règles actuelles</th><th scope="col" class="${TH} text-right">Projet</th><th scope="col" class="${TH} text-right">Écart</th></tr></thead>
-            <tbody>
-              ${lignesCas}
-            </tbody>
-          </table>
-        </div>
-      </section>
+${vue.simulateur}
+${vue.changements}
+${vue.exemples}
 
       <section class="bg-white rounded-lg shadow p-6">
         <h2 class="text-2xl font-bold text-gray-900 mb-3">Où en est le texte ?</h2>
@@ -266,7 +405,7 @@ ${blocFaq(faq)}
         <ul class="space-y-2 text-sm">
           ${sources}
         </ul>
-        <p class="mt-3 text-sm text-gray-600">Page mise à jour le ${dateFr(p.maj)}. <a class="text-blue-700 underline" href="${href(SLUG_INDEX_PROJETS)}">Tous les changements à venir</a> · <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur)}</a></p>
+        <p class="mt-3 text-sm text-gray-600">Dernière vérification de cette page : ${dateFr(p.maj)}. <a class="text-blue-700 underline" href="${href(SLUG_INDEX_PROJETS)}">Tous les changements à venir</a> · <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur)}</a></p>
       </section>
     </main>
 
@@ -302,7 +441,7 @@ ${g.liste
     (p) => `          <li>
             <a class="text-lg font-semibold text-blue-700 underline hover:text-blue-900" href="${href(p.slug)}">${echapper(p.titreCourt)}</a>
             <p class="text-sm text-gray-700">${echapper(p.resume)}</p>
-            <p class="text-xs text-gray-500">${echapper(p.theme)} · application prévue : ${echapper(p.application)} · vérifié le ${dateFr(p.maj)}</p>
+            <p class="text-xs text-gray-500">${echapper(p.theme)} · application prévue : ${echapper(p.application)} · dernière vérification : ${dateFr(p.maj)}</p>
           </li>`,
   )
   .join("\n")}

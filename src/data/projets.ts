@@ -13,6 +13,7 @@
  * - `maj` = date de la dernière vérification du stade sur les sources officielles.
  */
 import { baremeIR2026, PARAMETRES_IR_2026, type BaremeTranche, type ParametresIR } from "../utils/irCalculEngine";
+import { REGLES_PRIME_ACTIVITE_EN_VIGUEUR, type ReglesPrimeActivite } from "../utils/primeActiviteCalculEngine";
 
 export type StadeProjet = "annonce" | "projet" | "vote" | "publie" | "en_vigueur" | "abandonne";
 
@@ -45,7 +46,14 @@ export interface ParametresProjetIR {
   projet: { bareme: BaremeTranche[]; parametres: ParametresIR };
 }
 
-export type ParametresProjet = ParametresProjetIR;
+/** Paramètres d'un projet de prime d'activité : règles de calcul actuelles et projetées */
+export interface ParametresProjetPrimeActivite {
+  simulateur: "prime-activite";
+  actuel: { regles: Readonly<ReglesPrimeActivite> };
+  projet: { regles: Readonly<ReglesPrimeActivite> };
+}
+
+export type ParametresProjet = ParametresProjetIR | ParametresProjetPrimeActivite;
 
 export interface Projet {
   id: string;
@@ -141,6 +149,60 @@ export const PROJETS: Projet[] = [
           seuilRecouvrement: PARAMETRES_IR_2026.seuilRecouvrement,
         },
       },
+    },
+  },
+  {
+    id: "prime-activite-part-employeur-2027",
+    slug: "projets/prime-activite-mutuelle-employeur-2027",
+    theme: "Prime d'activité",
+    titre: "Prime d'activité 2027 : la mutuelle payée par l'employeur comptera dans vos revenus (décret publié, non en vigueur)",
+    titreCourt: "Prime d'activité : part employeur de la mutuelle comptée dans les revenus (2027)",
+    resume:
+      "Un décret du 2 décembre 2026 ajoute aux revenus professionnels retenus pour la prime d'activité (et le RSA) ce que l'employeur paie pour la complémentaire santé et la prévoyance collectives du salarié. Le salaire versé ne change pas, mais la prime calculée baisse un peu.",
+    calculateur: "/pages/prime-activite",
+    libelleCalculateur: "Simulateur de prime d'activité",
+    stade: "publie",
+    dateEffetPrevue: "2027-01-01",
+    application: "revenus perçus à partir du 1er janvier 2027, pris en compte au fil des déclarations trimestrielles de 2027",
+    maj: "2026-12-14",
+    sources: [
+      {
+        libelle:
+          "Décret n° 2026-1129 du 2 décembre 2026 incluant la contribution de l'employeur aux garanties complémentaires des salariés dans les revenus professionnels pris en compte pour le RSA et la prime d'activité (Légifrance)",
+        url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055194799",
+        type: "officiel",
+        date: "2026-12-05",
+      },
+      {
+        libelle: "Article R. 844-1 du code de la sécurité sociale, version en vigueur (Légifrance)",
+        url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048841691",
+        type: "officiel",
+        date: "2026-12-14",
+      },
+      {
+        libelle: "Service-public.gouv.fr, Prime d'activité : salarié ou fonctionnaire (fiche F2882)",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2882",
+        type: "officiel",
+        date: "2026-12-01",
+      },
+      {
+        libelle: "JeChange, prime d'activité et RSA : la mutuelle de l'employeur comptée comme revenu en 2027",
+        url: "https://www.jechange.fr/banques/news/prime-activite-rsa-mutuelle-employeur-revenu-janvier-2027-decret",
+        type: "media",
+        date: "2026-12-06",
+      },
+    ],
+    calendrier: [
+      { date: "2026-12-02", libelle: "Signature du décret n° 2026-1129" },
+      { date: "2026-12-05", libelle: "Publication au Journal officiel" },
+      { date: "2027-01-01", libelle: "Prise en compte de la part employeur dans les revenus perçus à partir de cette date" },
+    ],
+    parametres: {
+      simulateur: "prime-activite",
+      // Règles en vigueur : part employeur exclue (art. R. 844-1, II, 1° du code de la sécurité sociale)
+      actuel: { regles: REGLES_PRIME_ACTIVITE_EN_VIGUEUR },
+      // Décret n° 2026-1129 : part employeur ajoutée aux revenus professionnels
+      projet: { regles: { partEmployeurGarantiesComptee: true } },
     },
   },
 ];
