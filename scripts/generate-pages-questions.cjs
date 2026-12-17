@@ -31,6 +31,7 @@ fs.writeFileSync(
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesAidesFoyer.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesChomageSalaire.ts"))};\n` +
     `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesProjets.ts"))};\n` +
+    `export * from ${JSON.stringify(path.join(root, "src/utils/questions/pagesChangements.ts"))};\n` +
     `export { PROJETS } from ${JSON.stringify(path.join(root, "src/data/projets.ts"))};\n` +
     `export { synchroniserExemples, synchroniserFaqJsonLd } from ${JSON.stringify(path.join(root, "src/utils/exemplesChiffres.ts"))};\n`,
 );
@@ -133,9 +134,14 @@ for (const calculateur of Q.CALCULATEURS_PROJETS) {
 }
 const datesProjets = Q.pagesSitemapProjets(aujourdhui);
 
+// Ce qui change : hub (échéances et fil) et une page par date d'effet
+ecrire(path.join("src/pages", Q.SLUG_INDEX_CHANGEMENTS, "index.html"), Q.indexChangements());
+for (const iso of Q.datesEcheances()) ecrire(path.join("src/pages", Q.slugEcheance(iso), "index.html"), Q.pageEcheance(iso));
+const datesChangements = Q.pagesSitemapChangements();
+
 // Sitemap
 const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
-const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER, ...Q.SLUGS_CHOMAGE_SALAIRE, ...Object.keys(datesProjets)];
+const pagesSitemap = [...Q.QUESTIONS.map((q) => q.slug), ...Q.SOMMAIRES.map((s) => s.slug), ...Q.SLUGS_NOTAIRE, ...Q.SLUGS_AIDES_FOYER, ...Q.SLUGS_CHOMAGE_SALAIRE, ...Object.keys(datesProjets), ...Object.keys(datesChangements)];
 const redirigees = [...Q.REDIRECTIONS, ...Q.REDIRECTIONS_NOTAIRE, ...Q.REDIRECTIONS_AIDES_FOYER, ...Q.REDIRECTIONS_CHOMAGE_SALAIRE];
 // Date de dernière modification du contenu de chaque page générée (lastmod)
 const datesSitemap = Object.fromEntries([
@@ -144,6 +150,7 @@ const datesSitemap = Object.fromEntries([
   ...Object.entries(Q.DATES_AIDES_FOYER),
   ...Object.entries(Q.DATES_CHOMAGE_SALAIRE),
   ...Object.entries(datesProjets),
+  ...Object.entries(datesChangements),
 ]);
 ecrire("public/sitemap.xml", Q.majSitemap(sitemap.replace(/\r\n/g, "\n"), siteUpdate.lastVerified, pagesSitemap, redirigees.map((r) => r.de), datesSitemap));
 
