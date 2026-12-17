@@ -464,6 +464,7 @@ ${entete("/pages/simulateurs", "Simulateurs")}
     </section>
 
     <main class="max-w-4xl mx-auto px-4 py-10 space-y-10">
+      <p class="text-gray-700">Toutes les nouvelles règles par date d'effet et le fil des textes publiés : <a class="font-semibold text-blue-700 underline" href="/pages/ce-qui-change-en-2027">Ce qui change en 2027 →</a></p>
 ${groupes}
     </main>
 
