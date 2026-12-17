@@ -769,11 +769,11 @@ function collectChomageSalaireInputs() {
   return inputs;
 }
 
-// Changements à venir (src/pages/projets) et « Ce qui change » (src/pages/ce-qui-change) :
-// le sommaire de chaque dossier et une page par sous-dossier
+// Changements à venir (src/pages/projets : sommaire et une page par sous-dossier) et « Ce qui change »
+// (src/pages/ce-qui-change-en-2027, src/pages/ce-qui-change-au-1er-janvier-2027… : une page par dossier)
 function collectProjetsInputs() {
   const inputs: Record<string, string> = {};
-  for (const nom of ["projets", "ce-qui-change"]) {
+  for (const nom of ["projets"]) {
     const dir = resolve(__dirname, "src/pages", nom);
     if (!fs.existsSync(dir)) continue;
     if (fs.existsSync(path.join(dir, "index.html"))) inputs[`pages/${nom}/index`] = path.join(dir, "index.html");
@@ -782,6 +782,12 @@ function collectProjetsInputs() {
       const indexPath = path.join(dir, entry.name, "index.html");
       if (fs.existsSync(indexPath)) inputs[`pages/${nom}/${entry.name}/index`] = indexPath;
     }
+  }
+  const pages = resolve(__dirname, "src/pages");
+  for (const entry of fs.readdirSync(pages, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !entry.name.startsWith("ce-qui-change-")) continue;
+    const indexPath = path.join(pages, entry.name, "index.html");
+    if (fs.existsSync(indexPath)) inputs[`pages/${entry.name}/index`] = indexPath;
   }
   return inputs;
 }

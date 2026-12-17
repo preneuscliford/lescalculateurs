@@ -3,8 +3,8 @@
  * des étapes (publication au Journal officiel, vote, entrée en vigueur).
  *
  * Pages générées par scripts/generate-pages-questions.cjs (src/utils/questions/pagesChangements.ts) :
- * - /pages/ce-qui-change : prochaines échéances et fil des changements ;
- * - /pages/ce-qui-change/<1er-janvier-2027> : une page par date d'effet.
+ * - /pages/ce-qui-change-en-<ANNEE_SUIVI> : prochaines échéances et fil des changements ;
+ * - /pages/ce-qui-change-au-<1er-janvier-2027> : une page par date d'effet.
  *
  * Règles :
  * - chaque changement cite au moins une source officielle ; la presse ne sert qu'à repérer un sujet ;
@@ -13,6 +13,9 @@
  * - `maj` = date de la dernière vérification sur les sources officielles (AAAA-MM-JJ).
  */
 import type { SourceProjet } from "./projets";
+
+/** Année du hub « Ce qui change en … » (/pages/ce-qui-change-en-2027) */
+export const ANNEE_SUIVI = 2027;
 
 export type StatutChangement = "officiel" | "en_discussion" | "en_attente";
 

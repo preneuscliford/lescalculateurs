@@ -1,21 +1,21 @@
 /**
  * Pages « Ce qui change » générées depuis src/data/changements.ts par
  * scripts/generate-pages-questions.cjs :
- * - /pages/ce-qui-change : prochaines échéances et fil daté des changements ;
- * - /pages/ce-qui-change/<1er-janvier-2027> : les changements d'une date d'effet, par statut.
+ * - /pages/ce-qui-change-en-2027 : prochaines échéances et fil daté des changements de l'année ;
+ * - /pages/ce-qui-change-au-1er-janvier-2027 : les changements d'une date d'effet, par statut.
  */
-import { CHANGEMENTS, FIL, LIBELLES_STATUT, type Changement, type EntreeFil, type StatutChangement } from "../../data/changements";
+import { ANNEE_SUIVI, CHANGEMENTS, FIL, LIBELLES_STATUT, type Changement, type EntreeFil, type StatutChangement } from "../../data/changements";
 import { PIED, SITE, echapper, entete, filAriane, tete, urlPage } from "./pagesQuestions";
 import { SLUG_INDEX_PROJETS, dateFr } from "./pagesProjets";
 
-export const SLUG_INDEX_CHANGEMENTS = "ce-qui-change";
+export const SLUG_INDEX_CHANGEMENTS = `ce-qui-change-en-${ANNEE_SUIVI}`;
 
 const MOIS_SLUG = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
 
-/** « 2027-01-01 » → « ce-qui-change/1er-janvier-2027 » */
+/** « 2027-01-01 » → « ce-qui-change-au-1er-janvier-2027 » */
 export function slugEcheance(iso: string): string {
   const [a, m, j] = iso.split("-").map(Number);
-  return `${SLUG_INDEX_CHANGEMENTS}/${j === 1 ? "1er" : j}-${MOIS_SLUG[m - 1]}-${a}`;
+  return `ce-qui-change-au-${j === 1 ? "1er" : j}-${MOIS_SLUG[m - 1]}-${a}`;
 }
 
 /** Dates d'effet distinctes, de la plus proche à la plus lointaine */
@@ -72,7 +72,7 @@ export function pageEcheance(iso: string, changements = CHANGEMENTS): string {
   const maj = derniereMaj(liste);
   const ariane = filAriane([
     { nom: "Accueil", url: SITE },
-    { nom: "Ce qui change", url: urlPage(SLUG_INDEX_CHANGEMENTS) },
+    { nom: `Ce qui change en ${ANNEE_SUIVI}`, url: urlPage(SLUG_INDEX_CHANGEMENTS) },
     { nom: dateFr(iso), url },
   ]);
   const confirmes = liste.filter((c) => c.statut === "officiel").length;
@@ -135,17 +135,17 @@ function ligneFil(e: EntreeFil): string {
           </li>`;
 }
 
-/** Hub /pages/ce-qui-change : échéances à venir et fil */
+/** Hub /pages/ce-qui-change-en-<année> : échéances à venir et fil */
 export function indexChangements(changements = CHANGEMENTS, fil = FIL): string {
   const url = urlPage(SLUG_INDEX_CHANGEMENTS);
-  const titre = "Ce qui change : nouvelles règles, montants et dates à venir";
+  const titre = `Ce qui change en ${ANNEE_SUIVI} : salaires, aides, impôt, logement (dates et montants)`;
   const ariane = filAriane([
     { nom: "Accueil", url: SITE },
-    { nom: "Ce qui change", url },
+    { nom: `Ce qui change en ${ANNEE_SUIVI}`, url },
   ]);
   const tri = [...fil].sort((a, b) => b.date.localeCompare(a.date));
   const maj = [derniereMaj(changements), tri[0]?.date ?? ""].sort().pop() ?? "";
-  const description = `Salaires, aides, impôt, logement : les nouvelles règles par date d'effet et le fil des textes publiés, vérifiés sur les sources officielles. Dernière mise à jour : ${dateFr(maj)}.`;
+  const description = `Ce qui change en ${ANNEE_SUIVI} pour les salaires, les aides, l'impôt et le logement : les nouvelles règles par date d'effet et le fil des textes publiés, vérifiés sur les sources officielles. Dernière mise à jour : ${dateFr(maj)}.`;
   const echeances = datesEcheances(changements)
     .map((iso) => {
       const liste = changements.filter((c) => c.dateEffet === iso);
@@ -166,7 +166,7 @@ ${entete("/pages/simulateurs", "Simulateurs")}
       <div class="max-w-4xl mx-auto px-4">
         ${ariane.html}
         <h1 class="mt-3 text-3xl sm:text-4xl font-bold">${echapper(titre)}</h1>
-        <p class="mt-4 text-lg text-blue-50">Les changements qui touchent vos salaires, vos aides, vos impôts et votre logement, avec leur date d'effet et leur source officielle. Mis à jour au fil des publications au Journal officiel.</p>
+        <p class="mt-4 text-lg text-blue-50">Les changements de ${ANNEE_SUIVI} qui touchent vos salaires, vos aides, vos impôts et votre logement, avec leur date d'effet et leur source officielle. Mis à jour au fil des publications au Journal officiel.</p>
       </div>
     </section>
 

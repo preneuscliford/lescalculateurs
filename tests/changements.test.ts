@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { CHANGEMENTS, FIL, LIBELLES_STATUT, type Changement } from "../src/data/changements";
-import { datesEcheances, indexChangements, pageEcheance, pagesSitemapChangements, slugEcheance, titreEcheance } from "../src/utils/questions/pagesChangements";
+import { SLUG_INDEX_CHANGEMENTS, datesEcheances, indexChangements, pageEcheance, pagesSitemapChangements, slugEcheance, titreEcheance } from "../src/utils/questions/pagesChangements";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const racine = path.resolve(__dirname, "..");
@@ -56,8 +56,8 @@ describe("pages « Ce qui change »", () => {
   };
 
   it("slug et titre d'une échéance", () => {
-    expect(slugEcheance("2027-01-01")).toBe("ce-qui-change/1er-janvier-2027");
-    expect(slugEcheance("2027-08-15")).toBe("ce-qui-change/15-aout-2027");
+    expect(slugEcheance("2027-01-01")).toBe("ce-qui-change-au-1er-janvier-2027");
+    expect(slugEcheance("2027-08-15")).toBe("ce-qui-change-au-15-aout-2027");
     expect(titreEcheance("2027-07-01", [exemple])).toBe("Ce qui change au 1er juillet 2027 : test");
   });
 
@@ -66,7 +66,7 @@ describe("pages « Ce qui change »", () => {
     expect(html).toContain('id="x"');
     expect(html).toContain(LIBELLES_STATUT.en_discussion);
     expect(html).toContain("Texte &lt;b&gt;échappé&lt;/b&gt;");
-    expect(html).toContain('<link rel="canonical" href="https://www.lescalculateurs.fr/pages/ce-qui-change/1er-juillet-2027" />');
+    expect(html).toContain('<link rel="canonical" href="https://www.lescalculateurs.fr/pages/ce-qui-change-au-1er-juillet-2027" />');
     expect(html).not.toContain("noindex");
   });
 
@@ -82,18 +82,18 @@ describe("pages « Ce qui change »", () => {
       { date: "2027-01-01", texte: "Ancien", source: exemple.sources[0] },
       { date: "2027-02-01", texte: "Récent", source: exemple.sources[0] },
     ]);
-    expect(html).toContain('href="/pages/ce-qui-change/1er-juillet-2027"');
+    expect(html).toContain('href="/pages/ce-qui-change-au-1er-juillet-2027"');
     expect(html.indexOf("Récent")).toBeLessThan(html.indexOf("Ancien"));
   });
 
   it("sitemap : le hub prend la date la plus récente (fil ou vérification)", () => {
     const dates = pagesSitemapChangements([exemple], [{ date: "2027-02-01", texte: "t", source: exemple.sources[0] }]);
-    expect(dates).toEqual({ "ce-qui-change": "2027-02-01", "ce-qui-change/1er-juillet-2027": "2027-01-03" });
+    expect(dates).toEqual({ "ce-qui-change-en-2027": "2027-02-01", "ce-qui-change-au-1er-juillet-2027": "2027-01-03" });
   });
 
   it("les pages générées sont à jour", () => {
     const lire = (rel: string) => fs.readFileSync(path.join(racine, "src/pages", rel, "index.html"), "utf8").replace(/\r\n/g, "\n");
-    expect(lire("ce-qui-change")).toBe(indexChangements());
+    expect(lire(SLUG_INDEX_CHANGEMENTS)).toBe(indexChangements());
     for (const iso of datesEcheances()) expect(lire(slugEcheance(iso))).toBe(pageEcheance(iso));
   });
 });
