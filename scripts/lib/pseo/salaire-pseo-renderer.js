@@ -151,7 +151,7 @@ function renderMethodologySources(tauxSalarial) {
         pct(tauxSalarial.non_cadre) +
         " non-cadre, " +
         pct(tauxSalarial.cadre) +
-        " cadre, sous le plafond de la Sécurité sociale). Elle donne un ordre de grandeur utile avant verification sur votre bulletin de paie.",
+        " cadre, sous le plafond de la Sécurité sociale). Elle donne un ordre de grandeur utile avant vérification sur votre bulletin de paie.",
     ) +
     '\n        </p>\n        <div class="mt-6 flex flex-wrap gap-3">\n          <a href="/pages/methodologie" class="inline-flex rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-900 transition-colors hover:bg-slate-50">Consulter notre m\u00e9thodologie</a>\n          <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F559" target="_blank" rel="noopener" class="inline-flex rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 font-semibold text-orange-900 transition-colors hover:bg-orange-100">Voir la fiche service-public.fr</a>\n          <a href="https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net" target="_blank" rel="noopener" class="inline-flex rounded-xl border border-slate-300 bg-white px-4 py-3 font-semibold text-slate-900 transition-colors hover:bg-slate-50">Simulateur URSSAF</a>\n        </div>\n      </section>'
   );
