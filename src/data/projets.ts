@@ -94,16 +94,29 @@ export const PROJETS: Projet[] = [
     slug: "projets/bareme-impot-2027",
     theme: "Impôt sur le revenu",
     titre: "Barème de l'impôt 2027 (projet, non en vigueur) : simulez la hausse des tranches",
-    titreCourt: "Barème de l'impôt sur le revenu 2027 (+ 2,1 %)",
+    titreCourt: "Barème de l'impôt sur le revenu 2027 (+ 2,2 %)",
     resume:
-      "Le projet de loi de finances pour 2027 relève de 2,1 % les tranches du barème de l'impôt sur le revenu, le plafond du quotient familial et la décote. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
+      "Le projet de loi de finances pour 2027, dans le texte retenu par le gouvernement avec l'article 49.3, relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
     calculateur: "/pages/impot",
     libelleCalculateur: "Simulateur d'impôt sur le revenu",
     stade: "projet",
     dateEffetPrevue: "2027-01-01",
     application: "impôt payé en 2027 sur les revenus de 2026, si la loi de finances est adoptée en l'état",
-    maj: "2026-12-11",
+    maj: "2026-12-18",
     sources: [
+      {
+        libelle:
+          "Assemblée nationale, projet de loi de finances pour 2027 en nouvelle lecture : texte sur lequel le gouvernement engage sa responsabilité (première partie), article 2",
+        url: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609-n0_rapport-fond.pdf",
+        type: "officiel",
+        date: "2026-12-12",
+      },
+      {
+        libelle: "Sénat, rapport n° 284 (2026-2027) sur le projet de loi de finances pour 2027 en nouvelle lecture",
+        url: "https://www.senat.fr/rap/r26-284/r26-2841.pdf",
+        type: "officiel",
+        date: "2026-12-16",
+      },
       {
         libelle: "Sénat, projet de loi de finances pour 2027 transmis par l'Assemblée nationale (texte n° 155), article 2",
         url: "https://www.senat.fr/leg/pjl26-155.html",
@@ -128,22 +141,26 @@ export const PROJETS: Projet[] = [
       { date: "2026-11-04", libelle: "Première partie rejetée par l'Assemblée nationale : le texte part au Sénat" },
       { date: "2026-12-09", libelle: "Adoption par le Sénat, puis échec de la commission mixte paritaire" },
       { date: "2026-12-11", libelle: "Nouvelle lecture à l'Assemblée nationale : article 49.3 engagé, motions de censure déposées" },
+      { date: "2026-12-12", libelle: "Texte retenu par le gouvernement pour le 49.3 : barème relevé de 2,2 % au lieu de 2,1 %" },
+      { date: "2026-12-16", libelle: "Texte considéré comme adopté en nouvelle lecture, rejeté par le Sénat ; 49.3 engagé en lecture définitive" },
+      { date: "2026-12-18", libelle: "Examen des motions de censure en lecture définitive ; si elles sont rejetées, adoption définitive puis Conseil constitutionnel" },
     ],
     parametres: {
       simulateur: "ir",
       actuel: { bareme: baremeIR2026, parametres: PARAMETRES_IR_2026 },
       projet: {
-        // Art. 197, I-1 du CGI modifié par l'article 2 du projet
+        // Art. 197, I-1 du CGI modifié par l'article 2 du projet (texte du 49.3, nouvelle lecture : + 2,2 %)
         bareme: [
-          { plafond: 11844, taux: 0 },
-          { plafond: 30200, taux: 0.11 },
-          { plafond: 86353, taux: 0.3 },
-          { plafond: 185737, taux: 0.41 },
+          { plafond: 11855, taux: 0 },
+          { plafond: 30230, taux: 0.11 },
+          { plafond: 86438, taux: 0.3 },
+          { plafond: 185919, taux: 0.41 },
           { plafond: Number.POSITIVE_INFINITY, taux: 0.45 },
         ],
         parametres: {
-          plafondDemiPart: 1845,
-          plafondParentIsolePremierEnfant: 4352,
+          plafondDemiPart: 1847,
+          plafondParentIsolePremierEnfant: 4356,
+          // Décote : 915 € et 1 513 €, inchangée par rapport au texte de départ
           decote: decote(915, 1513),
           // Art. 1657 du CGI, non modifié par le projet
           seuilRecouvrement: PARAMETRES_IR_2026.seuilRecouvrement,
