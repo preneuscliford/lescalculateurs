@@ -57,11 +57,11 @@ describe("les paramètres d'un projet ne changent pas les calculs actuels", () =
 });
 
 describe("simulation du barème 2027", () => {
-  it("célibataire, 35 000 € : 3 604 € aujourd'hui, 3 459 € avec le projet", () => {
+  it("célibataire, 35 000 € : 3 604 € aujourd'hui, 3 452 € avec le projet (+ 2,2 %)", () => {
     const r = comparerIR(projetIR, { revenu: 35000, couple: false, enfants: 0 });
     expect(r.actuel.impotNet).toBe(3604);
-    expect(r.projet.impotNet).toBe(3459);
-    expect(r.ecart).toBe(-145);
+    expect(r.projet.impotNet).toBe(3452);
+    expect(r.ecart).toBe(-152);
   });
 
   it("parts du foyer", () => {
@@ -78,7 +78,7 @@ describe("bandeau du stade", () => {
     const html = bandeauProjet(avecStade(stade, { dateStade: "2027-01-15" }));
     expect(html).toContain('role="note"');
     expect(html).toContain(`data-stade="${stade}"`);
-    expect(html).toContain("https://www.senat.fr/");
+    expect(html).toContain(projetIR.sources.find((s) => s.type === "officiel")!.url);
   });
 
   it("jaune et « PAS en vigueur » tant que la mesure est en discussion", () => {
@@ -86,7 +86,7 @@ describe("bandeau du stade", () => {
       const html = bandeauProjet(avecStade(stade));
       expect(html).toContain("bg-yellow-50");
       expect(html).toContain("ces montants ne sont PAS en vigueur");
-      expect(html).toContain("Dernière vérification : 11 décembre 2026");
+      expect(html).toContain("Dernière vérification : 18 décembre 2026");
     }
   });
 
