@@ -52,7 +52,7 @@ export const areAbsenceRevenuScenarios = [
     checklist: [
       "Verifier l'anciennete et les periodes travaillees.",
       "Comparer la duree estimee avec un cas de reprise d'emploi.",
-      "Verifier la regle officielle avant decision.",
+      "Verifier la règle officielle avant décision.",
     ],
     faq: [
       {

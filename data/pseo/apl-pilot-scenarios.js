@@ -1817,7 +1817,7 @@ export const aplPilotScenarios = [
     description:
       "Estimation APL pour un parent isole avec un enfant et revenus en baisse lies au chomage.",
     summary:
-      "Cette page combine les motifs chomage, parent isole et enfant dans un angle distinct des pages deja en ligne.",
+      "Cette page combine les motifs chomage, parent isole et enfant dans un angle distinct des pages déjà en ligne.",
     audience: "Parent isole avec un enfant en situation de chomage",
     tags: ["chomage", "parent-isole", "1-enfant", "apl"],
     input: {
@@ -1904,8 +1904,8 @@ export const aplPilotScenarios = [
       economie: 0,
     },
     checklist: [
-      "Comparer avec le cas loyer eleve deja en ligne.",
-      "Verifier si vos revenus de reprise sont deja stabilises.",
+      "Comparer avec le cas loyer eleve déjà en ligne.",
+      "Verifier si vos revenus de reprise sont déjà stabilisés.",
       "Tester aussi une version personne seule au chomage pour mesurer l'écart.",
     ],
     faq: [
