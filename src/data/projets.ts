@@ -99,11 +99,18 @@ export const PROJETS: Projet[] = [
       "Le projet de loi de finances pour 2027 relève de 2,1 % les tranches du barème de l'impôt sur le revenu, le plafond du quotient familial et la décote. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
     calculateur: "/pages/impot",
     libelleCalculateur: "Simulateur d'impôt sur le revenu",
-    stade: "projet",
+    stade: "vote",
     dateEffetPrevue: "2027-01-01",
-    application: "impôt payé en 2027 sur les revenus de 2026, si la loi de finances est adoptée en l'état",
-    maj: "2026-12-11",
+    application: "impôt payé en 2027 sur les revenus de 2026, une fois la loi de finances publiée au Journal officiel",
+    maj: "2026-12-20",
     sources: [
+      {
+        libelle:
+          "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive après le rejet de deux motions de censure (18 décembre 2026)",
+        url: "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec",
+        type: "officiel",
+        date: "2026-12-18",
+      },
       {
         libelle: "Sénat, projet de loi de finances pour 2027 transmis par l'Assemblée nationale (texte n° 155), article 2",
         url: "https://www.senat.fr/leg/pjl26-155.html",
@@ -128,6 +135,8 @@ export const PROJETS: Projet[] = [
       { date: "2026-11-04", libelle: "Première partie rejetée par l'Assemblée nationale : le texte part au Sénat" },
       { date: "2026-12-09", libelle: "Adoption par le Sénat, puis échec de la commission mixte paritaire" },
       { date: "2026-12-11", libelle: "Nouvelle lecture à l'Assemblée nationale : article 49.3 engagé, motions de censure déposées" },
+      { date: "2026-12-16", libelle: "Texte rejeté par le Sénat en nouvelle lecture ; article 49.3 engagé en lecture définitive à l'Assemblée nationale" },
+      { date: "2026-12-18", libelle: "Motions de censure rejetées : le texte est considéré comme adopté en lecture définitive, en attente de publication au Journal officiel" },
     ],
     parametres: {
       simulateur: "ir",

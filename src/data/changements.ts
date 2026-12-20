@@ -64,6 +64,8 @@ const SP_SMIC = "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300
 const AN_PLF = "https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027";
 const AN_MOTIONS =
   "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-deux-motions-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-le-projet-de-loi-de-finances-pour-2027-en";
+const AN_ADOPTION =
+  "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec";
 
 export const CHANGEMENTS: Changement[] = [
   {
@@ -141,19 +143,20 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Impôt sur le revenu",
     motCle: "impôt",
     ordreTitre: 2,
-    titre: "Barème de l'impôt sur le revenu : relèvement des tranches en discussion",
+    titre: "Barème de l'impôt sur le revenu : relèvement des tranches voté, en attente de publication",
     texte:
-      "Le projet de loi de finances pour 2027 relève les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation (+ 2,1 % dans le texte transmis au Sénat). Le budget n'est pas encore définitivement adopté : le gouvernement a engagé sa responsabilité (article 49.3) en lecture définitive le 16 décembre 2026, et les motions de censure sont examinées le 18 décembre. Les montants ne seront certains qu'à la publication de la loi au Journal officiel.",
-    statut: "en_discussion",
+      "Le projet de loi de finances pour 2027 relève les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation (+ 2,1 % dans le texte transmis au Sénat). Le 18 décembre 2026, les deux motions de censure ont été rejetées : le budget est considéré comme adopté en lecture définitive par l'Assemblée nationale. Il n'est pas encore publié au Journal officiel, et les montants ne seront certains qu'à cette publication.",
+    statut: "en_attente",
     liens: [
       { libelle: "Simuler le barème 2027", url: "/pages/projets/bareme-impot-2027" },
       { libelle: "Simulateur d'impôt sur le revenu", url: "/pages/impot" },
     ],
     sources: [
-      { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-17" },
+      { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
+      { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-20" },
       { libelle: "Assemblée nationale, motions de censure sur le projet de loi de finances pour 2027 en lecture définitive", url: AN_MOTIONS, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-17",
+    maj: "2026-12-20",
   },
   {
     id: "smic-janvier-2027",
@@ -173,6 +176,12 @@ export const CHANGEMENTS: Changement[] = [
 
 /** Fil des changements, du plus récent au plus ancien */
 export const FIL: EntreeFil[] = [
+  {
+    date: "2026-12-18",
+    texte: "Budget 2027 : les deux motions de censure sont rejetées, la loi de finances est considérée comme adoptée en lecture définitive. Elle doit encore être publiée au Journal officiel avant de s'appliquer.",
+    lien: { libelle: "Barème de l'impôt 2027", url: "/pages/projets/bareme-impot-2027" },
+    source: { libelle: "Assemblée nationale", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
+  },
   {
     date: "2026-12-16",
     texte: "Budget 2027 : le gouvernement engage sa responsabilité (49.3) en lecture définitive à l'Assemblée nationale. Les motions de censure sont examinées le 18 décembre à 16 h.",
