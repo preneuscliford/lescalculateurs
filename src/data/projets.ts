@@ -96,14 +96,21 @@ export const PROJETS: Projet[] = [
     titre: "Barème de l'impôt 2027 (projet, non en vigueur) : simulez la hausse des tranches",
     titreCourt: "Barème de l'impôt sur le revenu 2027 (+ 2,2 %)",
     resume:
-      "Le projet de loi de finances pour 2027, dans le texte retenu par le gouvernement avec l'article 49.3, relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
+      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026 (texte retenu par le gouvernement avec l'article 49.3), relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
     calculateur: "/pages/impot",
     libelleCalculateur: "Simulateur d'impôt sur le revenu",
-    stade: "projet",
+    stade: "vote",
     dateEffetPrevue: "2027-01-01",
-    application: "impôt payé en 2027 sur les revenus de 2026, si la loi de finances est adoptée en l'état",
-    maj: "2026-12-18",
+    application: "impôt payé en 2027 sur les revenus de 2026, une fois la loi de finances publiée au Journal officiel",
+    maj: "2026-12-20",
     sources: [
+      {
+        libelle:
+          "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive après le rejet de deux motions de censure (18 décembre 2026)",
+        url: "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec",
+        type: "officiel",
+        date: "2026-12-18",
+      },
       {
         libelle:
           "Assemblée nationale, projet de loi de finances pour 2027 en nouvelle lecture : texte sur lequel le gouvernement engage sa responsabilité (première partie), article 2",
@@ -142,8 +149,8 @@ export const PROJETS: Projet[] = [
       { date: "2026-12-09", libelle: "Adoption par le Sénat, puis échec de la commission mixte paritaire" },
       { date: "2026-12-11", libelle: "Nouvelle lecture à l'Assemblée nationale : article 49.3 engagé, motions de censure déposées" },
       { date: "2026-12-12", libelle: "Texte retenu par le gouvernement pour le 49.3 : barème relevé de 2,2 % au lieu de 2,1 %" },
-      { date: "2026-12-16", libelle: "Texte considéré comme adopté en nouvelle lecture, rejeté par le Sénat ; 49.3 engagé en lecture définitive" },
-      { date: "2026-12-18", libelle: "Examen des motions de censure en lecture définitive ; si elles sont rejetées, adoption définitive puis Conseil constitutionnel" },
+      { date: "2026-12-16", libelle: "Texte rejeté par le Sénat en nouvelle lecture ; article 49.3 engagé en lecture définitive à l'Assemblée nationale" },
+      { date: "2026-12-18", libelle: "Motions de censure rejetées : le texte est considéré comme adopté en lecture définitive (texte adopté n° 413), en attente de publication au Journal officiel" },
     ],
     parametres: {
       simulateur: "ir",

@@ -1038,7 +1038,7 @@
             if (!isFinite(capaciteEmprunt) || isNaN(capaciteEmprunt)) {
               return {
                 success: false,
-                error: "Erreur de calcul. Verifiez vos valeurs (taux, duree).",
+                error: "Erreur de calcul. Vérifiez vos valeurs (taux, durée).",
               };
             }
 
@@ -1077,7 +1077,7 @@
         },
         formatResult: (result) => {
           if (!result || !result.success || !result.data) {
-            return '<div class="p-4 bg-red-50 text-red-700 rounded-lg">Erreur lors du calcul. Veuillez verifier vos donnees.</div>';
+            return '<div class="p-4 bg-red-50 text-red-700 rounded-lg">Erreur lors du calcul. Veuillez vérifier vos données.</div>';
           }
           const d = result.data;
 

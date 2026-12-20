@@ -86,7 +86,7 @@ describe("bandeau du stade", () => {
       const html = bandeauProjet(avecStade(stade));
       expect(html).toContain("bg-yellow-50");
       expect(html).toContain("ces montants ne sont PAS en vigueur");
-      expect(html).toContain("Dernière vérification : 18 décembre 2026");
+      expect(html).toContain("Dernière vérification : 20 décembre 2026");
     }
   });
 
@@ -119,7 +119,7 @@ describe("encadré du simulateur et fin de vie", () => {
   });
 
   it("le sommaire regroupe les mesures par stade", () => {
-    const html = indexProjets([projetIR, avecStade("abandonne", { id: "x", slug: "projets/x" })]);
+    const html = indexProjets([avecStade("projet"), avecStade("abandonne", { id: "x", slug: "projets/x" })]);
     expect(html).toContain("<h2 class=\"text-2xl font-bold text-gray-900 mb-3\">Projet de loi en discussion</h2>");
     expect(html).toContain(">Abandonné</h2>");
     expect(html).not.toContain(">En vigueur</h2>");

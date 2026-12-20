@@ -501,7 +501,7 @@ export const rsaPilotScenarios = [
       activite: "inactif",
     },
     checklist: [
-      "Verifier si une aide logement est deja percue en plus du RSA.",
+      "Verifier si une aide logement est déjà perçue en plus du RSA.",
       "Comparer avec le cas personne seule montant pour situer l'ordre de grandeur.",
       "Tester aussi l'APL si le loyer social reste significatif.",
     ],
@@ -509,7 +509,7 @@ export const rsaPilotScenarios = [
       {
         question: "Le logement social change-t-il le RSA d'une personne seule ?",
         answer:
-          "Le logement peut influencer l'estimation, surtout selon les aides logement deja percues et la situation declaree.",
+          "Le logement peut influencer l'estimation, surtout selon les aides logement déjà perçues et la situation declaree.",
       },
       {
         question: "Faut-il verifier aussi l'APL ?",

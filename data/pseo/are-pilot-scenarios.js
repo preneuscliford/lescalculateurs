@@ -255,12 +255,12 @@ export const arePilotScenarios = [
       {
         question: "Avoir un enfant change-t-il le montant de l'ARE ?",
         answer:
-          "L'ARE de base est la meme, mais la presence d'enfants peut donner droit a des majorations ou a un allongement de la duree.",
+          "L'ARE de base est la meme, mais la présence d'enfants peut donner droit à des majorations ou à un allongement de la duree.",
       },
       {
-        question: "Faut-il declarer les enfants a France Travail ?",
+        question: "Faut-il déclarer les enfants à France Travail ?",
         answer:
-          "Oui, la situation familiale doit etre declaree car elle peut influencer certains droits.",
+          "Oui, la situation familiale doit etre déclarée car elle peut influencer certains droits.",
       },
     ],
   },
