@@ -114,6 +114,13 @@ export const CAS_TYPES_IR: { libelle: string; situation: SituationIR }[] = [
   { libelle: "Couple, 2 enfants, 70 000 €", situation: { revenu: 70000, couple: true, enfants: 2 } },
 ];
 
+/** Hausse des seuils du barème (première tranche), en % arrondi à une décimale, au format français */
+function hausseTranchesIR(p: Projet): string {
+  if (p.parametres.simulateur !== "ir") return "";
+  const { actuel, projet } = p.parametres;
+  return ((projet.bareme[0].plafond / actuel.bareme[0].plafond - 1) * 100).toFixed(1).replace(".", ",");
+}
+
 function tableauParametresIR(p: Projet): string {
   if (p.parametres.simulateur !== "ir") return "";
   const { actuel, projet } = p.parametres;
@@ -214,7 +221,7 @@ function vueIR(p: Projet, enDiscussion: boolean): VueProjet {
       ],
       [
         "Mon impôt va-t-il baisser ?",
-        `À revenu identique, oui, un peu : ${exemple.libelle.toLowerCase()} paierait ${euros(exemple.r.projet.impotNet)} au lieu de ${euros(exemple.r.actuel.impotNet)}. Mais la hausse des tranches sert à compenser l'inflation : si vos revenus augmentent d'environ 2,1 %, votre impôt reste à peu près stable.`,
+        `À revenu identique, oui, un peu : ${exemple.libelle.toLowerCase()} paierait ${euros(exemple.r.projet.impotNet)} au lieu de ${euros(exemple.r.actuel.impotNet)}. Mais la hausse des tranches sert à compenser l'inflation : si vos revenus augmentent d'environ ${hausseTranchesIR(p)} %, votre impôt reste à peu près stable.`,
       ],
       [
         "Les taux d'imposition changent-ils ?",

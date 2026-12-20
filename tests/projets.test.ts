@@ -57,11 +57,11 @@ describe("les paramètres d'un projet ne changent pas les calculs actuels", () =
 });
 
 describe("simulation du barème 2027", () => {
-  it("célibataire, 35 000 € : 3 604 € aujourd'hui, 3 459 € avec le projet", () => {
+  it("célibataire, 35 000 € : 3 604 € aujourd'hui, 3 452 € avec le projet (+ 2,2 %)", () => {
     const r = comparerIR(projetIR, { revenu: 35000, couple: false, enfants: 0 });
     expect(r.actuel.impotNet).toBe(3604);
-    expect(r.projet.impotNet).toBe(3459);
-    expect(r.ecart).toBe(-145);
+    expect(r.projet.impotNet).toBe(3452);
+    expect(r.ecart).toBe(-152);
   });
 
   it("parts du foyer", () => {
