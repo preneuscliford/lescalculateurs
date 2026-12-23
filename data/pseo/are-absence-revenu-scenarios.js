@@ -29,7 +29,7 @@ export const areAbsenceRevenuScenarios = [
       {
         question: "La fin de droits ARE ouvre-t-elle automatiquement le RSA ?",
         answer:
-          "Non. Les conditions de ressources et de foyer doivent toujours etre verifiees.",
+          "Non. Les conditions de ressources et de foyer doivent toujours être vérifiées.",
       },
     ],
   },

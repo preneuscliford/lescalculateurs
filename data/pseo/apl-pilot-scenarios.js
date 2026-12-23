@@ -2616,7 +2616,7 @@ export const aplPilotScenarios = [
       },
       {
         question: "Ce montant est-il garanti ?",
-        answer: "Non, il s'agit d'une estimation indicative qui doit etre verifiee sur caf.fr.",
+        answer: "Non, il s'agit d'une estimation indicative qui doit être vérifiée sur caf.fr.",
       },
     ],
   },
@@ -2724,7 +2724,7 @@ export const aplPilotScenarios = [
       {
         question: "Ce montant est-il garanti ?",
         answer:
-          "Non, cette page donne une estimation indicative qui doit etre verifiee sur caf.fr avec les parametres reels.",
+          "Non, cette page donne une estimation indicative qui doit être vérifiée sur caf.fr avec les paramètres réels.",
       },
     ],
   },
