@@ -96,14 +96,20 @@ export const PROJETS: Projet[] = [
     titre: "Barème de l'impôt 2027 (projet, non en vigueur) : simulez la hausse des tranches",
     titreCourt: "Barème de l'impôt sur le revenu 2027 (+ 2,2 %)",
     resume:
-      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026 (texte retenu par le gouvernement avec l'article 49.3), relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas.",
+      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026 (texte retenu par le gouvernement avec l'article 49.3), relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : la loi ne sera publiée qu'après sa décision.",
     calculateur: "/pages/impot",
     libelleCalculateur: "Simulateur d'impôt sur le revenu",
     stade: "vote",
     dateEffetPrevue: "2027-01-01",
     application: "impôt payé en 2027 sur les revenus de 2026, une fois la loi de finances publiée au Journal officiel",
-    maj: "2026-12-20",
+    maj: "2026-12-23",
     sources: [
+      {
+        libelle: "Conseil constitutionnel, affaire n° 2026-919 DC : saisine de plus de soixante sénateurs sur la loi de finances pour 2027 (reçue le 21 décembre 2026)",
+        url: "https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinesen_1.pdf",
+        type: "officiel",
+        date: "2026-12-21",
+      },
       {
         libelle:
           "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive après le rejet de deux motions de censure (18 décembre 2026)",
@@ -151,6 +157,7 @@ export const PROJETS: Projet[] = [
       { date: "2026-12-12", libelle: "Texte retenu par le gouvernement pour le 49.3 : barème relevé de 2,2 % au lieu de 2,1 %" },
       { date: "2026-12-16", libelle: "Texte rejeté par le Sénat en nouvelle lecture ; article 49.3 engagé en lecture définitive à l'Assemblée nationale" },
       { date: "2026-12-18", libelle: "Motions de censure rejetées : le texte est considéré comme adopté en lecture définitive (texte adopté n° 413), en attente de publication au Journal officiel" },
+      { date: "2026-12-21", libelle: "Saisine du Conseil constitutionnel (affaire n° 2026-919 DC) : la loi ne peut être publiée qu'après sa décision" },
     ],
     parametres: {
       simulateur: "ir",

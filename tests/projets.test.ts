@@ -83,7 +83,7 @@ describe("bandeau du stade", () => {
 
   it("jaune et « PAS en vigueur » tant que la mesure est en discussion", () => {
     for (const stade of ["annonce", "projet", "vote"] as StadeProjet[]) {
-      const html = bandeauProjet(avecStade(stade));
+      const html = bandeauProjet(avecStade(stade, { maj: "2026-12-20" }));
       expect(html).toContain("bg-yellow-50");
       expect(html).toContain("ces montants ne sont PAS en vigueur");
       expect(html).toContain("Dernière vérification : 20 décembre 2026");
