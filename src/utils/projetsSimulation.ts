@@ -4,6 +4,7 @@
  */
 import { calculerIR, type IRResult } from "./irCalculEngine";
 import { calculerPrimeActivite, type PrimeActiviteResult } from "./primeActiviteCalculEngine";
+import { verifierEligibilitePTZ, verifierZonePTZAncien, type PTZEligibiliteResult, type ZonePTZ, type ZonePTZAncienResult } from "./ptzEligibiliteCalculEngine";
 import type { ParametresProjet, Projet } from "../data/projets";
 
 /** Paramètres d'un projet pour un simulateur donné (erreur si la mesure concerne un autre simulateur) */
@@ -88,4 +89,47 @@ export function comparerPrimeActivite(p: Projet, s: SituationPrimeActivite): Com
   const a = calculerPrimeActivite(donnees, actuel.regles);
   const b = calculerPrimeActivite(donnees, projet.regles);
   return { actuel: a, projet: b, ecart: Math.round((b.montantEstime - a.montantEstime) * 100) / 100 };
+}
+
+export interface SituationPTZAncien {
+  /** Zone PTZ de la commune du logement (A regroupe A bis et A) */
+  zone: ZonePTZ;
+  /** Âge de chaque emprunteur à la date d'émission de l'offre de prêt */
+  ages: number[];
+  nombrePersonnes: number;
+  revenuFiscalReference: number;
+}
+
+export interface ResultatPTZAncien {
+  zone: ZonePTZAncienResult;
+  ressources: PTZEligibiliteResult;
+  /** Zone et ressources remplies (les conditions de travaux, de DPE et de première accession restent à vérifier) */
+  eligible: boolean;
+}
+
+export interface ComparaisonPTZAncien {
+  actuel: ResultatPTZAncien;
+  projet: ResultatPTZAncien;
+  /** Le projet ouvre le PTZ à une situation qui n'y a pas droit aujourd'hui */
+  ouvreLeDroit: boolean;
+}
+
+export function comparerPTZAncien(p: Projet, s: SituationPTZAncien): ComparaisonPTZAncien {
+  const { actuel, projet } = parametresDe(p, "ptz-ancien");
+  // Le projet ne touche pas aux plafonds de ressources : même calcul des deux côtés
+  const ressources = verifierEligibilitePTZ({ zone: s.zone, nombrePersonnes: s.nombrePersonnes, revenuFiscalReference: s.revenuFiscalReference });
+  const resultat = (regles: typeof actuel.regles): ResultatPTZAncien => {
+    const zone = verifierZonePTZAncien(s.zone, s.ages, regles);
+    return { zone, ressources, eligible: zone.zoneAcceptee && ressources.eligible };
+  };
+  const a = resultat(actuel.regles);
+  const b = resultat(projet.regles);
+  return { actuel: a, projet: b, ouvreLeDroit: b.eligible && !a.eligible };
+}
+
+/** Verdict court d'un résultat PTZ (cellules des tableaux) */
+export function verdictPTZ(r: ResultatPTZAncien): string {
+  if (!r.zone.zoneAcceptee) return "Non : zone exclue";
+  if (!r.ressources.eligible) return "Non : revenus au-dessus du plafond";
+  return r.zone.parDerogationAge ? "Oui (moins de 35 ans)" : "Oui";
 }

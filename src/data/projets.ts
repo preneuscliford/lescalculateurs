@@ -14,6 +14,7 @@
  */
 import { baremeIR2026, PARAMETRES_IR_2026, type BaremeTranche, type ParametresIR } from "../utils/irCalculEngine";
 import { REGLES_PRIME_ACTIVITE_EN_VIGUEUR, type ReglesPrimeActivite } from "../utils/primeActiviteCalculEngine";
+import { REGLES_PTZ_ANCIEN_EN_VIGUEUR, type ReglesZonePTZAncien } from "../utils/ptzEligibiliteCalculEngine";
 
 export type StadeProjet = "annonce" | "projet" | "vote" | "publie" | "en_vigueur" | "abandonne";
 
@@ -53,7 +54,14 @@ export interface ParametresProjetPrimeActivite {
   projet: { regles: Readonly<ReglesPrimeActivite> };
 }
 
-export type ParametresProjet = ParametresProjetIR | ParametresProjetPrimeActivite;
+/** Paramètres d'un projet de PTZ dans l'ancien : condition de localisation actuelle et projetée */
+export interface ParametresProjetPTZAncien {
+  simulateur: "ptz-ancien";
+  actuel: { regles: Readonly<ReglesZonePTZAncien> };
+  projet: { regles: Readonly<ReglesZonePTZAncien> };
+}
+
+export type ParametresProjet = ParametresProjetIR | ParametresProjetPrimeActivite | ParametresProjetPTZAncien;
 
 export interface Projet {
   id: string;
@@ -234,6 +242,77 @@ export const PROJETS: Projet[] = [
       actuel: { regles: REGLES_PRIME_ACTIVITE_EN_VIGUEUR },
       // Décret n° 2026-1129 : part employeur ajoutée aux revenus professionnels
       projet: { regles: { partEmployeurGarantiesComptee: true } },
+    },
+  },
+  {
+    id: "ptz-ancien-moins-35-ans-2027",
+    slug: "projets/ptz-ancien-moins-35-ans-2027",
+    theme: "Immobilier",
+    titre: "PTZ 2027 dans l'ancien : toutes les zones pour les moins de 35 ans (projet, non en vigueur)",
+    titreCourt: "PTZ dans l'ancien ouvert à toutes les zones pour les moins de 35 ans (avril 2027)",
+    resume:
+      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026, supprime la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date de l'offre de prêt. Aujourd'hui, ce PTZ est réservé aux communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : la loi ne sera publiée qu'après sa décision.",
+    calculateur: "/pages/ptz",
+    libelleCalculateur: "Simulateur d'éligibilité au PTZ",
+    stade: "vote",
+    dateEffetPrevue: "2027-04-01",
+    application: "offres de prêt émises à partir du 1er avril 2027, une fois la loi de finances publiée au Journal officiel",
+    maj: "2026-12-25",
+    sources: [
+      {
+        libelle:
+          "Assemblée nationale, projet de loi de finances pour 2027 en nouvelle lecture : texte sur lequel le gouvernement engage sa responsabilité, article 7 quater (article L. 31-10-2 du code de la construction et de l'habitation)",
+        url: "https://www.assemblee-nationale.fr/dyn/docs/DECLANR5L17B3609-N1.raw",
+        type: "officiel",
+        date: "2026-12-15",
+      },
+      {
+        libelle: "Assemblée nationale, projet de loi de finances pour 2027 en lecture définitive : texte sur lequel le gouvernement engage sa responsabilité",
+        url: "https://www.assemblee-nationale.fr/dyn/docs/DECLANR5L17B3663-N0.raw",
+        type: "officiel",
+        date: "2026-12-17",
+      },
+      {
+        libelle:
+          "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive après le rejet de deux motions de censure (18 décembre 2026)",
+        url: "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec",
+        type: "officiel",
+        date: "2026-12-18",
+      },
+      {
+        libelle: "Conseil constitutionnel, affaire n° 2026-919 DC : saisine de plus de soixante sénateurs sur la loi de finances pour 2027 (reçue le 21 décembre 2026)",
+        url: "https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinesen_1.pdf",
+        type: "officiel",
+        date: "2026-12-21",
+      },
+      {
+        libelle: "Service-public.gouv.fr, Prêt à taux zéro : achat d'un logement ancien (fiche F34966, règles en vigueur)",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34966/1?idFicheParent=F10871",
+        type: "officiel",
+        date: "2026-09-15",
+      },
+      {
+        libelle: "JeChange, PTZ 2027 : l'ancien avec travaux ouvert aux moins de 35 ans dans les grandes villes à partir du 1er avril",
+        url: "https://www.jechange.fr/credit/news/ptz-2027-moins-35-ans-ancien-travaux-grandes-villes-1er-avril",
+        type: "media",
+        date: "2026-12-22",
+      },
+    ],
+    calendrier: [
+      { date: "2026-10-01", libelle: "Dépôt du projet de loi de finances à l'Assemblée nationale" },
+      { date: "2026-12-11", libelle: "Nouvelle lecture à l'Assemblée nationale : article 49.3 engagé ; amendement du gouvernement ouvrant le PTZ ancien à toutes les zones pour les moins de 35 ans" },
+      { date: "2026-12-16", libelle: "Texte du 49.3 considéré comme adopté en nouvelle lecture ; article 49.3 engagé en lecture définitive" },
+      { date: "2026-12-18", libelle: "Motions de censure rejetées : la loi de finances est considérée comme adoptée en lecture définitive, en attente de publication" },
+      { date: "2026-12-21", libelle: "Saisine du Conseil constitutionnel (affaire n° 2026-919 DC) : la loi ne peut être publiée qu'après sa décision" },
+      { date: "2027-04-01", libelle: "Application prévue aux offres de prêt émises à partir de cette date" },
+    ],
+    parametres: {
+      simulateur: "ptz-ancien",
+      // Règles en vigueur : ancien avec travaux en zones B2 et C seulement (art. L. 31-10-2 du CCH)
+      actuel: { regles: REGLES_PTZ_ANCIEN_EN_VIGUEUR },
+      // Article 7 quater (texte du 49.3) : « La condition de localisation […] ne s'applique pas lorsque chacun des
+      // emprunteurs est âgé de moins de trente-cinq ans à la date d'émission de l'offre de prêt. »
+      projet: { regles: { zonesAncienTravaux: REGLES_PTZ_ANCIEN_EN_VIGUEUR.zonesAncienTravaux, ageSansConditionDeZone: 35 } },
     },
   },
 ];
