@@ -8,8 +8,10 @@
  *
  * Les montants des cas types sont calculés ici avec le moteur, à chaque build.
  */
+export { verdictPTZ } from "../projetsSimulation";
 import { LIBELLES_STADE, PROJETS, encadreActif, estNoindex, type Projet, type StadeProjet } from "../../data/projets";
-import { comparerIR, comparerPrimeActivite, type SituationIR, type SituationPrimeActivite } from "../projetsSimulation";
+import { comparerIR, comparerPrimeActivite, comparerPTZAncien, verdictPTZ, type SituationIR, type SituationPrimeActivite, type SituationPTZAncien } from "../projetsSimulation";
+import { verifierEligibilitePTZ } from "../ptzEligibiliteCalculEngine";
 import { socialBaremes } from "../../data/social-baremes";
 import { FAQ_VIDE, PIED, SITE, echapper, entete, filAriane, tete, urlPage } from "./pagesQuestions";
 
@@ -353,6 +355,122 @@ function vuePrimeActivite(p: Projet, enDiscussion: boolean): VueProjet {
   };
 }
 
+/** Cas types d'un projet de PTZ dans l'ancien (âges à la date de l'offre de prêt) */
+export const CAS_TYPES_PTZ_ANCIEN: { libelle: string; situation: SituationPTZAncien }[] = [
+  { libelle: "Couple de 29 et 31 ans, zone A, revenu fiscal 52 000 €", situation: { zone: "A", ages: [29, 31], nombrePersonnes: 2, revenuFiscalReference: 52000 } },
+  { libelle: "Personne seule de 30 ans, zone B1, revenu fiscal 30 000 €", situation: { zone: "B1", ages: [30], nombrePersonnes: 1, revenuFiscalReference: 30000 } },
+  { libelle: "Couple de 33 et 36 ans, zone A, revenu fiscal 52 000 €", situation: { zone: "A", ages: [33, 36], nombrePersonnes: 2, revenuFiscalReference: 52000 } },
+  { libelle: "Personne seule de 28 ans, zone B2, revenu fiscal 26 000 €", situation: { zone: "B2", ages: [28], nombrePersonnes: 1, revenuFiscalReference: 26000 } },
+  { libelle: "Couple de 30 ans, 1 enfant, zone A, revenu fiscal 95 000 €", situation: { zone: "A", ages: [30, 30], nombrePersonnes: 3, revenuFiscalReference: 95000 } },
+];
+
+const ZONES_PTZ = ["A", "B1", "B2", "C"] as const;
+const LIBELLES_ZONE: Record<(typeof ZONES_PTZ)[number], string> = {
+  A: "Zone A ou A bis (Paris et les marchés les plus tendus)",
+  B1: "Zone B1 (grandes agglomérations)",
+  B2: "Zone B2 (villes moyennes)",
+  C: "Zone C (reste du territoire)",
+};
+const listeZones = (zones: readonly string[]) => zones.join(" et ");
+
+const SIMULATEUR_PTZ_ANCIEN = (p: Projet) => `
+      <section class="bg-white rounded-lg shadow p-6" aria-labelledby="simulateur-projet">
+        <h2 id="simulateur-projet" class="text-2xl font-bold text-gray-900 mb-2">Simulez : règles actuelles ou loi de finances 2027</h2>
+        <p class="text-gray-700 mb-4">Achat d'un logement ancien avec travaux, pour en faire votre résidence principale. Le simulateur vérifie la zone et le plafond de ressources ; les conditions de travaux, de performance énergétique et de première accession restent à remplir dans les deux cas.</p>
+        <form id="form-projet" data-projet="${p.id}" class="grid gap-4 sm:grid-cols-2" novalidate>
+          <label class="block text-sm font-medium text-gray-700 sm:col-span-2">Zone de la commune du logement
+            <select name="zone" class="calculator-input mt-1">
+              ${ZONES_PTZ.map((z) => `<option value="${z}"${z === "A" ? " selected" : ""}>${LIBELLES_ZONE[z]}</option>`).join("\n              ")}
+            </select>
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Votre âge à la date de l'offre de prêt
+            <input name="age1" type="number" min="18" max="99" step="1" value="30" inputmode="numeric" class="calculator-input mt-1" required />
+          </label>
+          <label class="flex items-center gap-2 text-sm font-medium text-gray-700 sm:mt-6">
+            <input name="coEmprunteur" type="checkbox" class="h-4 w-4" /> J'achète avec un co-emprunteur
+          </label>
+          <label class="block text-sm font-medium text-gray-700" data-coemprunteur>Âge du co-emprunteur à la date de l'offre
+            <input name="age2" type="number" min="18" max="99" step="1" value="30" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Nombre de personnes qui vivront dans le logement
+            <input name="personnes" type="number" min="1" max="8" step="1" value="2" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+          <label class="block text-sm font-medium text-gray-700">Revenu fiscal de référence du foyer (€)
+            <input name="rfr" type="number" min="0" step="500" value="45000" inputmode="numeric" class="calculator-input mt-1" />
+          </label>
+        </form>
+        <div id="resultat-projet" class="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
+          <div class="rounded-lg border border-gray-200 p-4"><p class="text-sm text-gray-600">Règles actuelles</p><p class="mt-1 text-xl font-bold text-gray-900" data-sortie="actuel">—</p></div>
+          <div class="rounded-lg border border-yellow-300 bg-yellow-50 p-4"><p class="text-sm text-yellow-900">Loi de finances 2027 (non en vigueur)</p><p class="mt-1 text-xl font-bold text-gray-900" data-sortie="projet">—</p></div>
+          <div class="rounded-lg border border-gray-200 p-4"><p class="text-sm text-gray-600">Ce que change le projet</p><p class="mt-1 text-xl font-bold text-gray-900" data-sortie="ecart">—</p></div>
+        </div>
+        <p class="mt-3 text-xs text-gray-600" data-sortie="parts"></p>
+      </section>`;
+
+function vuePTZAncien(p: Projet, enDiscussion: boolean): VueProjet {
+  if (p.parametres.simulateur !== "ptz-ancien") throw new Error(`${p.id} : simulateur ptz-ancien attendu`);
+  const { actuel, projet } = p.parametres;
+  const age = projet.regles.ageSansConditionDeZone;
+  const lesCas = CAS_TYPES_PTZ_ANCIEN.map((c) => ({ ...c, r: comparerPTZAncien(p, c.situation) }));
+  const exemple = lesCas[0];
+  const plafond2A = verifierEligibilitePTZ({ zone: "A", nombrePersonnes: 2, revenuFiscalReference: 0 }).plafondApplicable;
+  const lignesCas = lesCas
+    .map(
+      (c) =>
+        `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${c.libelle}</th><td class="${TD} whitespace-normal">${verdictPTZ(c.r.actuel)}</td><td class="${TD} whitespace-normal font-semibold">${verdictPTZ(c.r.projet)}</td></tr>`,
+    )
+    .join("\n              ");
+  const ligne = (libelle: string, a: string, b: string) =>
+    `<tr><th scope="row" class="${TH} text-left font-medium text-gray-900">${libelle}</th><td class="${TD} whitespace-normal">${a}</td><td class="${TD} whitespace-normal font-semibold">${b}</td></tr>`;
+  const lignesRegles = [
+    ligne("Zones ouvertes à l'achat ancien avec travaux", `${listeZones(actuel.regles.zonesAncienTravaux)} seulement`, `${listeZones(projet.regles.zonesAncienTravaux)}, et toutes les zones si chaque emprunteur a moins de ${age} ans`),
+    ligne("Âge des emprunteurs", "Sans condition d'âge", `Moins de ${age} ans pour chacun, à la date d'émission de l'offre de prêt (pour l'accès hors ${listeZones(projet.regles.zonesAncienTravaux)})`),
+    ligne("Travaux", "Au moins 25 % du coût total de l'opération", "Inchangé"),
+    ligne("Plafonds de ressources, montant du prêt", `Barème actuel (ex. ${euros(plafond2A)} pour 2 personnes en zone A)`, "Inchangés"),
+  ].join("\n              ");
+  return {
+    description: `${p.titreCourt} : ${LIBELLES_STADE[p.stade].toLowerCase()}, pas encore en vigueur. Aujourd'hui, le PTZ ancien est réservé aux zones ${listeZones(actuel.regles.zonesAncienTravaux)}. Vérifiez votre cas.`,
+    simulateur: SIMULATEUR_PTZ_ANCIEN(p),
+    changements: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Ce qui change</h2>
+        <p class="text-gray-700 mb-4">Aujourd'hui, le prêt à taux zéro finance l'achat d'un logement ancien à rénover uniquement dans les communes des zones ${listeZones(actuel.regles.zonesAncienTravaux)}. La loi de finances pour 2027 lève cette condition de zone lorsque chacun des emprunteurs a moins de ${age} ans à la date d'émission de l'offre de prêt : un jeune couple pourrait alors obtenir un PTZ pour un appartement ancien à rénover en zone A ou B1. Les autres règles ne changent pas.</p>
+        ${tableau(["Règle", "Actuelle", "Loi de finances 2027"], lignesRegles)}
+        <p class="text-gray-700 mt-4">Dans les deux cas, le logement doit devenir votre résidence principale, vous ne devez pas avoir été propriétaire de votre résidence principale au cours des deux dernières années, et après travaux le logement doit atteindre au moins la classe D du DPE.</p>
+      </section>`,
+    exemples: `
+      <section class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Exemples</h2>
+        <p class="text-gray-700 mb-4">Achat d'un logement ancien avec au moins 25 % de travaux, premier achat de la résidence principale. Plafonds de ressources du barème actuel.</p>
+        ${tableau(["Situation", "Règles actuelles", "Loi de finances 2027"], lignesCas)}
+      </section>`,
+    faq: [
+      [
+        "Puis-je déjà obtenir un PTZ dans l'ancien en zone A ou B1 ?",
+        enDiscussion
+          ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (dernière vérification : ${dateFr(p.maj)}) et ne viserait que les offres de prêt émises à partir du ${dateFr(p.dateEffetPrevue)}. D'ici là, seules les zones ${listeZones(actuel.regles.zonesAncienTravaux)} sont ouvertes à l'achat ancien avec travaux. Pour vérifier vos ressources, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a>.`
+          : `${LIBELLES_STADE[p.stade]} (dernière vérification : ${dateFr(p.maj)}).`,
+      ],
+      [
+        "Que se passe-t-il si l'un de nous a 35 ans ?",
+        `La condition d'âge vaut pour chacun des emprunteurs. Si l'un d'eux a ${age} ans ou plus à la date d'émission de l'offre de prêt, la règle actuelle s'applique : PTZ ancien seulement en zone ${listeZones(actuel.regles.zonesAncienTravaux)}. C'est la date de l'offre de prêt qui compte, pas celle du compromis de vente.`,
+      ],
+      [
+        "Les plafonds de revenus changent-ils ?",
+        `Non. Les plafonds de ressources et le mode de calcul du montant ne sont pas modifiés par cette mesure. Exemple : ${exemple.libelle.toLowerCase()} : ${verdictPTZ(exemple.r.actuel).toLowerCase()} aujourd'hui, ${verdictPTZ(exemple.r.projet).toLowerCase()} avec la loi de finances 2027.`,
+      ],
+      [
+        "Quels travaux faut-il faire ?",
+        "Des travaux d'au moins 25 % du coût total de l'opération (achat et travaux compris), comme aujourd'hui. Exemple : pour un logement acheté 150 000 €, au moins 50 000 € de travaux (50 000 € sur un total de 200 000 €). Après travaux, le logement doit atteindre au moins la classe D du DPE.",
+      ],
+      [
+        "Quand saura-t-on si c'est définitif ?",
+        "Quand la loi de finances sera promulguée et publiée au Journal officiel, après la décision du Conseil constitutionnel. Nous suivons le texte et mettons cette page à jour à chaque étape.",
+      ],
+    ],
+  };
+}
+
 export function pageProjet(p: Projet, aujourdhui: string): string {
   const url = urlPage(p.slug);
   const ariane = filAriane([
@@ -361,7 +479,8 @@ export function pageProjet(p: Projet, aujourdhui: string): string {
     { nom: p.titreCourt, url },
   ]);
   const enDiscussion = encadreActif(p) && p.stade !== "publie";
-  const vue = p.parametres.simulateur === "ir" ? vueIR(p, enDiscussion) : vuePrimeActivite(p, enDiscussion);
+  const vue =
+    p.parametres.simulateur === "ir" ? vueIR(p, enDiscussion) : p.parametres.simulateur === "ptz-ancien" ? vuePTZAncien(p, enDiscussion) : vuePrimeActivite(p, enDiscussion);
   const { description, faq } = vue;
 
   const calendrier = p.calendrier
