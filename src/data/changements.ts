@@ -289,16 +289,22 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Aides sociales",
     motCle: "AAH",
     ordreTitre: 7,
-    titre: "AAH et ASS : fin du cumul pour les derniers bénéficiaires",
+    titre: "AAH et ASS : fin du cumul prévue au 31 décembre 2026, prolongation d'un an annoncée mais pas encore publiée",
     texte:
-      "Depuis 2017, l'allocation de solidarité spécifique (ASS) ne se cumule plus avec l'allocation aux adultes handicapés (AAH). Les personnes qui touchaient déjà les deux au 31 décembre 2016 avaient gardé le cumul pour 10 ans au plus : ce régime de transition s'arrête le 31 décembre 2026 (loi de finances pour 2017). Pour elles, l'ASS s'arrête : le dernier versement, début janvier 2027, correspond au mois de décembre 2026. Le droit à l'AAH et son montant ne changent pas, et aucune démarche n'est à faire.",
-    statut: "officiel",
+      "Depuis 2017, l'allocation de solidarité spécifique (ASS) ne se cumule plus avec l'allocation aux adultes handicapés (AAH). Les personnes qui touchaient déjà les deux au 31 décembre 2016 avaient gardé le cumul pour 10 ans au plus : d'après la loi de finances pour 2017, ce régime de transition s'arrête le 31 décembre 2026, et les sites officiels (service-public.gouv.fr, France Travail) annoncent toujours un dernier versement d'ASS début janvier 2027, pour le mois de décembre 2026. Le 17 décembre 2026, la ministre chargée des personnes handicapées a toutefois annoncé à des associations que ce cumul serait prolongé d'un an, à titre dérogatoire ; à la date de vérification, aucun texte officiel ne prévoit encore cette prolongation ni ses modalités. Le droit à l'AAH et son montant ne changent pas. Cette page sera mise à jour dès la publication d'un texte.",
+    statut: "en_attente",
     liens: [{ libelle: "Simulateur d'AAH", url: "/pages/aah" }],
     sources: [
       { libelle: "Service-public.gouv.fr, fin du cumul de l'ASS et de l'AAH au 31 décembre 2026", url: SP_AAH_ASS, type: "officiel", date: "2026-11-04" },
-      { libelle: "France Travail, fin du cumul de l'ASS avec l'AAH", url: FT_AAH_ASS, type: "officiel", date: "2026-12-18" },
+      { libelle: "France Travail, fin du cumul de l'ASS avec l'AAH", url: FT_AAH_ASS, type: "officiel", date: "2026-12-25" },
+      {
+        libelle: "Handicap.fr, cumul AAH-ASS : le gouvernement annonce une prolongation d'un an (réponse du cabinet de la ministre)",
+        url: "https://informations.handicap.fr/a-cumul-aah-ass-le-gouvernement-annonce-prolonger-d-1-an-39661.php",
+        type: "media",
+        date: "2026-12-18",
+      },
     ],
-    maj: "2026-12-18",
+    maj: "2026-12-25",
   },
   {
     id: "gel-prime-activite-apl-2027",
