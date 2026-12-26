@@ -46,6 +46,13 @@ export const CALCULS_EXEMPLES: Record<string, Calcul> = {
   },
   /** Prime d'activité mensuelle */
   "prime-activite": (p: PrimeActiviteCalculData) => calculerPrimeActivite(p).montantEstime,
+  /** Revenu professionnel net mensuel à partir duquel la prime d'activité n'est plus versée (pas de 10 €, à partir de 1 000 €) */
+  "prime-activite-seuil-revenus": (p: PrimeActiviteCalculData) => {
+    for (let revenus = 1000; revenus <= 20000; revenus += 10) {
+      if (calculerPrimeActivite({ ...p, revenusProf: revenus }).montantEstime === 0) return revenus;
+    }
+    throw new Error(`Seuil de revenus prime d'activité introuvable : ${JSON.stringify(p)}`);
+  },
   /** RSA mensuel versé (forfait logement et seuil de versement compris) */
   rsa: (p: RSACalculData) => calculerRSA(p).montantEstime,
   /** Aides d'un foyer ; champ = "aides" (défaut), "total", "rsa", "prime", "apl", "asf", "allocationsFamiliales" */
