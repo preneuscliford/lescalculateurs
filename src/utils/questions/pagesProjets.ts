@@ -448,7 +448,7 @@ function vuePTZAncien(p: Projet, enDiscussion: boolean): VueProjet {
       [
         "Puis-je déjà obtenir un PTZ dans l'ancien en zone A ou B1 ?",
         enDiscussion
-          ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (dernière vérification : ${dateFr(p.maj)}) et ne viserait que les offres de prêt émises à partir du ${dateFr(p.dateEffetPrevue)}. D'ici là, seules les zones ${listeZones(actuel.regles.zonesAncienTravaux)} sont ouvertes à l'achat ancien avec travaux. Pour vérifier vos ressources, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(p.libelleCalculateur.toLowerCase())}</a>.`
+          ? `Non. Le texte est au stade « ${LIBELLES_STADE[p.stade].toLowerCase()} » (dernière vérification : ${dateFr(p.maj)}) et ne viserait que les offres de prêt émises à partir du ${dateFr(p.dateEffetPrevue)}. D'ici là, seules les zones ${listeZones(actuel.regles.zonesAncienTravaux)} sont ouvertes à l'achat ancien avec travaux. Pour vérifier vos ressources, utilisez le <a class="text-blue-700 underline" href="${p.calculateur}">${echapper(minusculeInitiale(p.libelleCalculateur))}</a>.`
           : `${LIBELLES_STADE[p.stade]} (dernière vérification : ${dateFr(p.maj)}).`,
       ],
       [
@@ -457,7 +457,11 @@ function vuePTZAncien(p: Projet, enDiscussion: boolean): VueProjet {
       ],
       [
         "Les plafonds de revenus changent-ils ?",
-        `Non. Les plafonds de ressources et le mode de calcul du montant ne sont pas modifiés par cette mesure. Exemple : ${exemple.libelle.toLowerCase()} : ${verdictPTZ(exemple.r.actuel).toLowerCase()} aujourd'hui, ${verdictPTZ(exemple.r.projet).toLowerCase()} avec la loi de finances 2027.`,
+        `Non. Les plafonds de ressources et le mode de calcul du montant ne sont pas modifiés par cette mesure. Exemple : ${minusculeInitiale(exemple.libelle)}. Résultat aujourd'hui : « ${verdictPTZ(exemple.r.actuel)} » ; avec la loi de finances 2027 : « ${verdictPTZ(exemple.r.projet)} ».`,
+      ],
+      [
+        "Et en outre-mer ?",
+        "La même loi de finances prévoit une règle à part pour l'outre-mer (article 7 ter du texte adopté) : en Guadeloupe, en Guyane, en Martinique, à La Réunion et à Mayotte, la condition de zone ne s'appliquerait plus du tout, quel que soit l'âge des emprunteurs, pour les offres de prêt émises à partir du 1er janvier 2027. La condition de performance énergétique après travaux ne s'y appliquerait pas non plus, tant que des règles adaptées au climat local ne sont pas fixées. Ce simulateur ne traite pas ce cas.",
       ],
       [
         "Quels travaux faut-il faire ?",
