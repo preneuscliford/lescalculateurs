@@ -4,7 +4,8 @@
  * du projet au moteur, sans toucher aux barèmes en vigueur.
  */
 import { PROJETS, type Projet } from "../../data/projets";
-import { comparerIR, comparerPrimeActivite } from "../../utils/projetsSimulation";
+import { comparerIR, comparerPrimeActivite, comparerPTZAncien, verdictPTZ } from "../../utils/projetsSimulation";
+import type { ZonePTZ } from "../../utils/ptzEligibiliteCalculEngine";
 
 const euros = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`;
 const eurosCentimes = (n: number) =>
@@ -53,6 +54,26 @@ function calculPrimeActivite(form: HTMLFormElement, projet: Projet): () => void 
   };
 }
 
+function calculPTZAncien(form: HTMLFormElement, projet: Projet): () => void {
+  const champsCoEmprunteur = form.querySelectorAll<HTMLElement>("[data-coemprunteur]");
+  return () => {
+    const donnees = new FormData(form);
+    const coEmprunteur = donnees.get("coEmprunteur") === "on";
+    champsCoEmprunteur.forEach((c) => (c.style.display = coEmprunteur ? "" : "none"));
+    const ages = [nombre(donnees, "age1"), ...(coEmprunteur ? [nombre(donnees, "age2")] : [])];
+    const r = comparerPTZAncien(projet, {
+      zone: String(donnees.get("zone") || "A") as ZonePTZ,
+      ages,
+      nombrePersonnes: Math.min(8, Math.max(1, Math.floor(nombre(donnees, "personnes")) || 1)),
+      revenuFiscalReference: nombre(donnees, "rfr"),
+    });
+    sortie("actuel").textContent = verdictPTZ(r.actuel);
+    sortie("projet").textContent = verdictPTZ(r.projet);
+    sortie("ecart").textContent = r.ouvreLeDroit ? "Ouvre le droit au PTZ" : "Aucun changement";
+    sortie("parts").textContent = `Plafond de ressources pour votre foyer et votre zone : ${euros(r.actuel.ressources.plafondApplicable)}. Les conditions de travaux (25 % du coût total), de DPE et de première accession restent à vérifier.`;
+  };
+}
+
 function initialiser(): void {
   const form = document.getElementById("form-projet") as HTMLFormElement | null;
   if (!form) return;
@@ -63,7 +84,9 @@ function initialiser(): void {
       ? calculIR(form, projet)
       : projet.parametres.simulateur === "prime-activite"
         ? calculPrimeActivite(form, projet)
-        : null;
+        : projet.parametres.simulateur === "ptz-ancien"
+          ? calculPTZAncien(form, projet)
+          : null;
   if (!calculer) return;
 
   form.addEventListener("input", calculer);

@@ -328,6 +328,38 @@ export const CHANGEMENTS: Changement[] = [
     ],
     maj: "2026-12-23",
   },
+  {
+    id: "ptz-ancien-moins-35-ans-2027",
+    dateEffet: "2027-04-01",
+    theme: "Immobilier",
+    motCle: "PTZ",
+    ordreTitre: 2,
+    titre: "PTZ dans l'ancien : toutes les zones pour les moins de 35 ans (voté, en attente de publication)",
+    texte:
+      "La loi de finances pour 2027 (article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Aujourd'hui, ce PTZ n'est possible que dans les communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
+    statut: "en_attente",
+    liens: [
+      { libelle: "Simuler la règle de 2027", url: "/pages/projets/ptz-ancien-moins-35-ans-2027" },
+      { libelle: "Simulateur d'éligibilité au PTZ", url: "/pages/ptz" },
+    ],
+    sources: [
+      {
+        libelle: "Assemblée nationale, projet de loi de finances pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en nouvelle lecture, article 7 quater",
+        url: "https://www.assemblee-nationale.fr/dyn/docs/DECLANR5L17B3609-N1.raw",
+        type: "officiel",
+        date: "2026-12-15",
+      },
+      { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
+      SOURCE_CC_PLF,
+      {
+        libelle: "Service-public.gouv.fr, Prêt à taux zéro : achat d'un logement ancien (règles en vigueur)",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34966/1?idFicheParent=F10871",
+        type: "officiel",
+        date: "2026-09-15",
+      },
+    ],
+    maj: "2026-12-25",
+  },
 ];
 
 /** Fil des changements, du plus récent au plus ancien */

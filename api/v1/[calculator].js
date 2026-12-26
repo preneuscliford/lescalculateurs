@@ -2322,6 +2322,10 @@ function verifierEligibilitePTZ(data) {
     ecart: Math.round((plafondApplicable - rfr) * 100) / 100
   };
 }
+var REGLES_PTZ_ANCIEN_EN_VIGUEUR = Object.freeze({
+  zonesAncienTravaux: Object.freeze(["B2", "C"]),
+  ageSansConditionDeZone: null
+});
 
 // api-src/v1/ptz.ts
 async function handler11(req, res) {

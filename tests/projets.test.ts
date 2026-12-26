@@ -2,8 +2,9 @@ import { PROJETS, LIBELLES_STADE, encadreActif, estNoindex, type ParametresProje
 import { baremeIR2026, calculerIR, PARAMETRES_IR_2026 } from "../src/utils/irCalculEngine";
 import { calculerPrimeActivite, REGLES_PRIME_ACTIVITE_EN_VIGUEUR, type PrimeActiviteCalculData } from "../src/utils/primeActiviteCalculEngine";
 import { socialBaremes } from "../src/data/social-baremes";
-import { comparerIR, comparerPrimeActivite, partsFiscales } from "../src/utils/projetsSimulation";
-import { bandeauProjet, encadreCalculateur, indexProjets, pageProjet, CAS_TYPES_PRIME_ACTIVITE, MARQUEURS_ENCADRE_PROJETS } from "../src/utils/questions/pagesProjets";
+import { comparerIR, comparerPrimeActivite, comparerPTZAncien, partsFiscales, verdictPTZ } from "../src/utils/projetsSimulation";
+import { REGLES_PTZ_ANCIEN_EN_VIGUEUR, verifierEligibilitePTZ, verifierZonePTZAncien, type ZonePTZ } from "../src/utils/ptzEligibiliteCalculEngine";
+import { bandeauProjet, encadreCalculateur, indexProjets, pageProjet, CAS_TYPES_PRIME_ACTIVITE, CAS_TYPES_PTZ_ANCIEN, MARQUEURS_ENCADRE_PROJETS } from "../src/utils/questions/pagesProjets";
 
 const projetIR = PROJETS.find((p) => p.id === "ir-bareme-2027")!;
 const STADES = Object.keys(LIBELLES_STADE) as StadeProjet[];
@@ -188,5 +189,76 @@ describe("prime d'activité : part employeur des garanties collectives (décret 
     expect(html).toContain('name="partEmployeur"');
     expect(html).not.toMatch(/NaN|undefined/);
     expect(html).toContain("non en vigueur");
+  });
+});
+
+describe("PTZ dans l'ancien : condition de zone levée pour les moins de 35 ans (loi de finances 2027)", () => {
+  const projetPTZ = PROJETS.find((p) => p.id === "ptz-ancien-moins-35-ans-2027")!;
+  const avecStadePTZ = (stade: StadeProjet, extra: Partial<Projet> = {}): Projet => ({ ...projetPTZ, stade, ...extra });
+  const ZONES: ZonePTZ[] = ["A", "B1", "B2", "C"];
+
+  it("les règles « actuelles » de la mesure sont celles du moteur en vigueur (zones B2 et C, sans dérogation)", () => {
+    expect(projetPTZ.parametres.simulateur).toBe("ptz-ancien");
+    if (projetPTZ.parametres.simulateur !== "ptz-ancien") return;
+    expect(projetPTZ.parametres.actuel.regles).toBe(REGLES_PTZ_ANCIEN_EN_VIGUEUR);
+    expect([...REGLES_PTZ_ANCIEN_EN_VIGUEUR.zonesAncienTravaux]).toEqual(["B2", "C"]);
+    expect(REGLES_PTZ_ANCIEN_EN_VIGUEUR.ageSansConditionDeZone).toBeNull();
+    expect(projetPTZ.parametres.projet.regles.ageSansConditionDeZone).toBe(35);
+  });
+
+  it("le calcul actuel est identique : règles par défaut, plafonds de ressources intacts", () => {
+    const avant = JSON.stringify(REGLES_PTZ_ANCIEN_EN_VIGUEUR);
+    const plafonds = ZONES.map((zone) => [1, 2, 4, 8].map((n) => verifierEligibilitePTZ({ zone, nombrePersonnes: n, revenuFiscalReference: 40000 })));
+    for (const c of CAS_TYPES_PTZ_ANCIEN) comparerPTZAncien(projetPTZ, c.situation);
+    for (const zone of ZONES) {
+      for (const ages of [[25], [30, 34], [40]]) {
+        expect(verifierZonePTZAncien(zone, ages)).toEqual(verifierZonePTZAncien(zone, ages, REGLES_PTZ_ANCIEN_EN_VIGUEUR));
+        expect(verifierZonePTZAncien(zone, ages).zoneAcceptee).toBe(zone === "B2" || zone === "C");
+      }
+    }
+    expect(ZONES.map((zone) => [1, 2, 4, 8].map((n) => verifierEligibilitePTZ({ zone, nombrePersonnes: n, revenuFiscalReference: 40000 })))).toEqual(plafonds);
+    expect(JSON.stringify(REGLES_PTZ_ANCIEN_EN_VIGUEUR)).toBe(avant);
+  });
+
+  it("zone A, couple de 29 et 31 ans : exclu aujourd'hui, ouvert avec le projet", () => {
+    const r = comparerPTZAncien(projetPTZ, { zone: "A", ages: [29, 31], nombrePersonnes: 2, revenuFiscalReference: 52000 });
+    expect(r.actuel.eligible).toBe(false);
+    expect(verdictPTZ(r.actuel)).toBe("Non : zone exclue");
+    expect(r.projet.eligible).toBe(true);
+    expect(r.projet.zone.parDerogationAge).toBe(true);
+    expect(r.ouvreLeDroit).toBe(true);
+  });
+
+  it("un seul emprunteur de 35 ans ou plus suffit à garder la règle actuelle", () => {
+    expect(comparerPTZAncien(projetPTZ, { zone: "A", ages: [33, 36], nombrePersonnes: 2, revenuFiscalReference: 52000 }).projet.eligible).toBe(false);
+    expect(comparerPTZAncien(projetPTZ, { zone: "B1", ages: [35], nombrePersonnes: 1, revenuFiscalReference: 20000 }).projet.eligible).toBe(false);
+    expect(comparerPTZAncien(projetPTZ, { zone: "B1", ages: [34], nombrePersonnes: 1, revenuFiscalReference: 20000 }).projet.eligible).toBe(true);
+  });
+
+  it("zones B2 et C inchangées ; le plafond de ressources s'applique toujours", () => {
+    const b2 = comparerPTZAncien(projetPTZ, { zone: "B2", ages: [40], nombrePersonnes: 1, revenuFiscalReference: 26000 });
+    expect(b2.actuel.eligible && b2.projet.eligible && !b2.ouvreLeDroit).toBe(true);
+    const riche = comparerPTZAncien(projetPTZ, { zone: "A", ages: [30, 30], nombrePersonnes: 3, revenuFiscalReference: 95000 });
+    expect(riche.projet.eligible).toBe(false);
+    expect(verdictPTZ(riche.projet)).toBe("Non : revenus au-dessus du plafond");
+  });
+
+  it.each(STADES)("le bandeau s'affiche pour le stade %s", (stade) => {
+    const html = bandeauProjet(avecStadePTZ(stade, { dateStade: "2027-04-01" }));
+    expect(html).toContain('role="note"');
+    expect(html).toContain(`data-stade="${stade}"`);
+    expect(html).toContain("https://www.assemblee-nationale.fr/");
+  });
+
+  it("voté : bandeau jaune, encadré sur le simulateur de PTZ, page complète", () => {
+    expect(bandeauProjet(projetPTZ)).toContain("ces montants ne sont PAS en vigueur");
+    expect(encadreCalculateur("/pages/ptz")).toContain('href="/pages/projets/ptz-ancien-moins-35-ans-2027"');
+    expect(encadreCalculateur("/pages/impot")).not.toContain("ptz-ancien");
+    const html = pageProjet(projetPTZ, "2026-12-25");
+    expect(html).toContain('data-projet="ptz-ancien-moins-35-ans-2027"');
+    expect(html).toContain('name="age1"');
+    expect(html).toContain("Oui (moins de 35 ans)");
+    expect(html).not.toMatch(/NaN|undefined/);
+    expect(html).toContain("projet, non en vigueur");
   });
 });

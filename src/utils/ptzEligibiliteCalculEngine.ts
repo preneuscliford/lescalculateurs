@@ -44,6 +44,47 @@ export function verifierEligibilitePTZ(data: PTZEligibiliteData): PTZEligibilite
   };
 }
 
+/**
+ * Condition de localisation du PTZ pour l'achat d'un logement ancien avec travaux
+ * (art. L. 31-10-2 du code de la construction et de l'habitation).
+ * Règles en vigueur : communes des zones B2 et C, travaux d'au moins 25 % du coût total de
+ * l'opération (service-public.gouv.fr, fiche F34966, vérifiée le 15 septembre 2026).
+ */
+export interface ReglesZonePTZAncien {
+  /** Zones où l'achat d'un logement ancien avec travaux ouvre droit au PTZ */
+  zonesAncienTravaux: readonly ZonePTZ[];
+  /** La condition de zone ne s'applique pas si chacun des emprunteurs a moins de cet âge (null : jamais) */
+  ageSansConditionDeZone: number | null;
+}
+
+export const REGLES_PTZ_ANCIEN_EN_VIGUEUR: Readonly<ReglesZonePTZAncien> = Object.freeze({
+  zonesAncienTravaux: Object.freeze(["B2", "C"] as ZonePTZ[]),
+  ageSansConditionDeZone: null,
+});
+
+export interface ZonePTZAncienResult {
+  /** La commune du logement remplit la condition de localisation */
+  zoneAcceptee: boolean;
+  /** La condition de zone est écartée par l'âge de tous les emprunteurs */
+  parDerogationAge: boolean;
+}
+
+/**
+ * Condition de localisation d'un achat ancien avec travaux. `ages` : âge de chaque emprunteur
+ * à la date d'émission de l'offre de prêt. Les autres conditions (travaux, DPE, première
+ * accession, ressources) ne sont pas vérifiées ici.
+ */
+export function verifierZonePTZAncien(
+  zone: ZonePTZ,
+  ages: number[],
+  regles: Readonly<ReglesZonePTZAncien> = REGLES_PTZ_ANCIEN_EN_VIGUEUR,
+): ZonePTZAncienResult {
+  const dansLesZones = regles.zonesAncienTravaux.includes(zone);
+  const seuil = regles.ageSansConditionDeZone;
+  const tousSousLeSeuil = seuil !== null && ages.length > 0 && ages.every((a) => Number.isFinite(a) && a < seuil);
+  return { zoneAcceptee: dansLesZones || tousSousLeSeuil, parDerogationAge: !dansLesZones && tousSousLeSeuil };
+}
+
 export function formatEuro(value: number): string {
   return Math.round(value).toLocaleString("fr-FR") + " €";
 }
