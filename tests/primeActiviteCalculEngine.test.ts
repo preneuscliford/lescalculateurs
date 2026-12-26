@@ -38,10 +38,10 @@ describe("primeActiviteCalculEngine", () => {
     });
     expect(r.success).toBe(true);
     expect(r.details.montantBase).toBeCloseTo(638.28, 1);
-    // bonification : 240,63 x (1 400 - 726,29) / (1 698,78 - 726,29), seuils F2882 (06/2026)
-    expect(r.details.bonification).toBeCloseTo(166.7, 1);
-    // 638,28 + 166,70 + 59,85 % x 1 400 - 1 400
-    expect(r.montantEstime).toBeCloseTo(242.88, 1);
+    // bonification : 240,63 x (1 400 - 738,09) / (1 726,38 - 738,09), seuils F2882 (12/2026)
+    expect(r.details.bonification).toBeCloseTo(161.16, 1);
+    // 638,28 + 161,16 + 59,85 % x 1 400 - 1 400
+    expect(r.montantEstime).toBeCloseTo(237.34, 1);
   });
 
   test("ressources réputées au moins égales au montant forfaitaire (petit salaire)", () => {
@@ -101,7 +101,7 @@ describe("primeActiviteCalculEngine", () => {
       autresRevenus: 0, logement: "loue", typeActivite: "salarie",
     });
     // 2 x bonification(1 100) contre 1 x bonification(2 200 = maximum 240,63)
-    expect(deuxActifs.details.bonification).toBeCloseTo(2 * 240.63 * (1100 - 726.29) / (1698.78 - 726.29), 1);
+    expect(deuxActifs.details.bonification).toBeCloseTo(2 * 240.63 * (1100 - 738.09) / (1726.38 - 738.09), 1);
     expect(unActif.details.bonification).toBeCloseTo(240.63, 2);
   });
 

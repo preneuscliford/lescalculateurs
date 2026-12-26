@@ -99,11 +99,13 @@ export const socialBaremes = {
       troisPersonnesOuPlus: 189.57,
     },
     // Bonification individuelle, calculée pour chaque membre du foyer qui travaille
-    // (service-public.gouv.fr F2882, vérifié le 1er juin 2026)
+    // (service-public.gouv.fr F2882, vérifié le 1er décembre 2026). Les seuils suivent le SMIC
+    // horaire (59 h et 138 h) : 738,09 € et 1 726,38 € depuis le SMIC à 12,51 € du 1er décembre 2026
+    // (726,29 € et 1 698,78 € auparavant).
     bonification: {
       montantMaximum: 240.63,
-      seuilDebut: 726.29,
-      seuilMaximum: 1698.78,
+      seuilDebut: 738.09,
+      seuilMaximum: 1726.38,
     },
     // 59,85 % depuis le 1er avril 2025 (61 % auparavant) - DREES, Minima
     // sociaux et prestations sociales, edition 2025, fiche 30.
