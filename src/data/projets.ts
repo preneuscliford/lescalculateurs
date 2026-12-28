@@ -110,7 +110,7 @@ export const PROJETS: Projet[] = [
     stade: "vote",
     dateEffetPrevue: "2027-01-01",
     application: "impôt payé en 2027 sur les revenus de 2026, une fois la loi de finances publiée au Journal officiel",
-    maj: "2026-12-23",
+    maj: "2026-12-28",
     sources: [
       {
         libelle: "Conseil constitutionnel, affaire n° 2026-919 DC : saisine de plus de soixante sénateurs sur la loi de finances pour 2027 (reçue le 21 décembre 2026)",
@@ -257,7 +257,7 @@ export const PROJETS: Projet[] = [
     stade: "vote",
     dateEffetPrevue: "2027-04-01",
     application: "offres de prêt émises à partir du 1er avril 2027, une fois la loi de finances publiée au Journal officiel",
-    maj: "2026-12-25",
+    maj: "2026-12-28",
     sources: [
       {
         libelle:

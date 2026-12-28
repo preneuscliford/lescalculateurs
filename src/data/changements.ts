@@ -85,6 +85,7 @@ const SOURCE_AN_PLFSS = {
   type: "officiel" as const,
   date: "2026-12-22",
 };
+const AN_LFSS_TA412 = "https://www.assemblee-nationale.fr/dyn/docs/PRJLANR5L17TAP0412.pdf";
 const AN_ADOPTION =
   "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec";
 
@@ -184,7 +185,7 @@ export const CHANGEMENTS: Changement[] = [
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-20" },
       { libelle: "Assemblée nationale, motions de censure sur le projet de loi de finances pour 2027 en lecture définitive", url: AN_MOTIONS, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-23",
+    maj: "2026-12-28",
   },
   {
     id: "smic-janvier-2027",
@@ -225,7 +226,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-23",
+    maj: "2026-12-28",
   },
   {
     id: "indemnites-rupture-impot-2027",
@@ -259,7 +260,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-23",
+    maj: "2026-12-28",
   },
   {
     id: "csg-allocations-chomage-2027",
@@ -281,7 +282,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-23",
+    maj: "2026-12-28",
   },
   {
     id: "fin-cumul-aah-ass-2027",
@@ -326,14 +327,36 @@ export const CHANGEMENTS: Changement[] = [
       { libelle: "Sénat, rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture, article 74", url: SENAT_RAPPORT_NL, type: "officiel", date: "2026-12-16" },
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-18" },
     ],
-    maj: "2026-12-23",
+    maj: "2026-12-28",
+  },
+  {
+    id: "allocations-familiales-avril-2027",
+    dateEffet: "2027-04-01",
+    theme: "Aides sociales",
+    motCle: "allocations familiales",
+    ordreTitre: 2,
+    titre: "Allocations familiales : pas de revalorisation prévue au 1er avril 2027 (en attente d'un texte)",
+    texte:
+      "Les prestations familiales, dont les allocations familiales, sont habituellement revalorisées chaque 1er avril. Le rapport annexé à la loi de financement de la Sécurité sociale pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026, prévoit au contraire de les laisser à leur niveau de 2026 au 1er avril 2027 (« stabilisation du barème des prestations familiales »), puis de les revaloriser de nouveau à partir de 2028. Ce rapport n'a pas de valeur obligatoire et aucun article de la loi ne fixe lui-même ce gel : à la date de vérification, aucun texte officiel ne donne encore les montants applicables au 1er avril 2027. Le Conseil constitutionnel a été saisi de la loi le 21 décembre 2026. En attendant, les montants actuels restent ceux du simulateur.",
+    statut: "en_attente",
+    liens: [{ libelle: "Simulateur d'allocations familiales", url: "/pages/allocation-familiale" }],
+    sources: [
+      {
+        libelle: "Assemblée nationale, loi de financement de la sécurité sociale pour 2027, texte adopté n° 412 (lecture définitive), rapport annexé",
+        url: AN_LFSS_TA412,
+        type: "officiel",
+        date: "2026-12-18",
+      },
+      SOURCE_AN_PLFSS,
+    ],
+    maj: "2026-12-28",
   },
   {
     id: "ptz-ancien-moins-35-ans-2027",
     dateEffet: "2027-04-01",
     theme: "Immobilier",
     motCle: "PTZ",
-    ordreTitre: 2,
+    ordreTitre: 3,
     titre: "PTZ dans l'ancien : toutes les zones pour les moins de 35 ans (voté, en attente de publication)",
     texte:
       "La loi de finances pour 2027 (article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Aujourd'hui, ce PTZ n'est possible que dans les communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
@@ -358,7 +381,7 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-09-15",
       },
     ],
-    maj: "2026-12-25",
+    maj: "2026-12-28",
   },
 ];
 
