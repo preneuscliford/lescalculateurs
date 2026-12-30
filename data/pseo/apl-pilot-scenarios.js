@@ -2331,7 +2331,7 @@ export const aplPilotScenarios = [
     checklist: [
       "Verifier le loyer retenu dans la zone.",
       "Comparer avec un scenario province pour le meme foyer.",
-      "Tester avec un revenu legerement plus bas si besoin.",
+      "Tester avec un revenu légèrement plus bas si besoin.",
     ],
     faq: [
       {
