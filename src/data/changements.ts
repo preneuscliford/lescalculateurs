@@ -86,6 +86,11 @@ const SOURCE_AN_PLFSS = {
   date: "2026-12-22",
 };
 const AN_LFSS_TA412 = "https://www.assemblee-nationale.fr/dyn/docs/PRJLANR5L17TAP0412.pdf";
+const SP_APL_IMPAYES = "https://www.service-public.gouv.fr/particuliers/actualites/A18832";
+const LEGIFRANCE_DECRET_APL_IMPAYES = "https://www.legifrance.gouv.fr/eli/decret/2026/2/12/VLOL2506729D/jo/texte";
+const SP_CUMUL_EMPLOI_RETRAITE = "https://www.service-public.gouv.fr/particuliers/actualites/A18914";
+const ASSURANCE_RETRAITE_CUMUL =
+  "https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/actif/2026/cumuler-emploi-et-retraite.html";
 const AN_ADOPTION =
   "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec";
 
@@ -95,7 +100,7 @@ export const CHANGEMENTS: Changement[] = [
     dateEffet: "2027-01-01",
     theme: "Salaires et cotisations",
     motCle: "plafond de la Sécu",
-    ordreTitre: 9,
+    ordreTitre: 12,
     titre: "Plafond de la Sécurité sociale : 4 075 € par mois",
     texte:
       "Le plafond de la Sécurité sociale passe à 48 900 € par an, soit 4 075 € par mois et 224 € par jour, contre 48 060 € en 2026 (+ 1,74 %). Il sert de référence pour plusieurs cotisations sociales et pour certains plafonds d'exonération. Il est fixé par l'arrêté du 18 novembre 2026, publié au Journal officiel du 28 novembre 2026.",
@@ -117,7 +122,7 @@ export const CHANGEMENTS: Changement[] = [
     dateEffet: "2027-01-01",
     theme: "Logement",
     motCle: "DPE",
-    ordreTitre: 8,
+    ordreTitre: 11,
     titre: "DPE : l'électricité moins pénalisée (facteur 1,7 au lieu de 1,9)",
     texte:
       "Pour les DPE et audits énergétiques établis à partir du 1er janvier 2027, le facteur de conversion de l'électricité passe de 1,9 à 1,7. Un logement chauffé à l'électricité peut gagner une classe, voire deux dans de rares cas (petits logements), et aucune étiquette ne se dégrade. Les DPE déjà réalisés restent valables 10 ans ; s'il améliore la classe, le nouveau calcul peut être obtenu gratuitement, sans nouvelle visite, sur l'Observatoire DPE-Audit de l'Ademe. Les logements classés G sont interdits à la location depuis le 1er janvier 2025, les F le seront au 1er janvier 2028.",
@@ -139,7 +144,7 @@ export const CHANGEMENTS: Changement[] = [
     dateEffet: "2027-01-01",
     theme: "Aides sociales",
     motCle: "prime d'activité",
-    ordreTitre: 3,
+    ordreTitre: 4,
     titre: "Prime d'activité et RSA : la part employeur de la mutuelle comptée dans les revenus",
     texte:
       "Pour les revenus perçus à partir du 1er janvier 2027, ce que l'employeur paie pour la complémentaire santé et la prévoyance collectives du salarié est ajouté aux revenus professionnels retenus pour la prime d'activité et le RSA (décret n° 2026-1129 du 2 décembre 2026). Le salaire versé ne change pas, mais la prime d'activité baisse d'environ 40 centimes par euro payé par l'employeur.",
@@ -185,7 +190,7 @@ export const CHANGEMENTS: Changement[] = [
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-20" },
       { libelle: "Assemblée nationale, motions de censure sur le projet de loi de finances pour 2027 en lecture définitive", url: AN_MOTIONS, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "smic-janvier-2027",
@@ -199,14 +204,14 @@ export const CHANGEMENTS: Changement[] = [
     statut: "en_attente",
     liens: [{ libelle: "Calculer un salaire net", url: "/pages/salaire-brut-net-calcul-2026" }],
     sources: [{ libelle: "Service-public.gouv.fr, Smic (fiche F2300)", url: SP_SMIC, type: "officiel", date: "2026-12-11" }],
-    maj: "2026-12-17",
+    maj: "2026-12-30",
   },
   {
     id: "abattement-pensions-retraites-2027",
     dateEffet: "2027-01-01",
     theme: "Impôt sur le revenu",
     motCle: "retraités",
-    ordreTitre: 5,
+    ordreTitre: 7,
     titre: "Retraités : l'abattement de 10 % sur les pensions plafonné à 1 000 € (voté, en attente de publication)",
     texte:
       "Le projet de loi de finances pour 2027 abaisse fortement le plafond de l'abattement de 10 % appliqué aux pensions de retraite pour le calcul de l'impôt : 1 000 € par foyer fiscal. Le changement s'appliquerait dès l'impôt payé en 2027 sur les pensions de 2026. Le texte retenu avec l'article 49.3 garde l'ancienne règle, pour les revenus de 2026, pour les foyers dont l'impôt de 2025 était inférieur au seuil de mise en recouvrement, et demande au gouvernement un rapport sur un retour en arrière possible avant le 31 janvier 2027. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
@@ -226,14 +231,14 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "indemnites-rupture-impot-2027",
     dateEffet: "2027-01-01",
     theme: "Emploi",
     motCle: "indemnités de licenciement",
-    ordreTitre: 6,
+    ordreTitre: 8,
     titre: "Indemnités de licenciement et de rupture conventionnelle : exonération d'impôt limitée au plafond de la Sécu (voté, en attente de publication)",
     texte:
       "Le projet de loi de finances pour 2027 change l'imposition des indemnités de rupture du contrat de travail (licenciement, rupture conventionnelle, plan social). Seule la part qui dépasse le plafond annuel de la Sécurité sociale en vigueur à la date du versement (48 060 € en 2026) deviendrait imposable ; aujourd'hui, l'exonération va beaucoup plus loin selon le type de rupture. D'après le Sénat, le texte retenu par le gouvernement vise aussi des ruptures intervenues avant le dépôt du budget : des indemnités versées en 2026, à déclarer au printemps 2027, pourraient donc être concernées. Un régime de transition est prévu pour les départs liés à une limite d'âge. Côté cotisations, le budget de la Sécurité sociale pour 2027 (article 8), lui aussi considéré comme adopté le 18 décembre 2026, limite l'exonération de CSG et de cotisations sociales à un plafond annuel de la Sécurité sociale pour les ruptures prenant effet à partir du 1er janvier 2027 ; au-delà de 10 plafonds, toute l'indemnité est soumise. Les ruptures de 2027 prévues par un plan social validé ou homologué avant le 31 décembre 2026 gardent les règles actuelles. Le montant de l'indemnité versée par l'employeur ne change pas. Le Conseil constitutionnel a été saisi des deux lois le 21 décembre 2026 : rien n'est définitif avant ses décisions et la publication des lois au Journal officiel.",
@@ -260,14 +265,14 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "csg-allocations-chomage-2027",
     dateEffet: "2027-01-01",
     theme: "Emploi",
     motCle: "chômage",
-    ordreTitre: 4,
+    ordreTitre: 6,
     titre: "Allocation chômage : la CSG alignée sur celle des salaires, 9,2 % au lieu de 6,2 % (voté, en attente de publication)",
     texte:
       "Le budget de la Sécurité sociale pour 2027 (article 20), considéré comme adopté en lecture définitive le 18 décembre 2026, supprime le taux de CSG particulier de 6,2 % appliqué aux allocations chômage, pour les allocations versées à partir du 1er janvier 2027. D'après l'annexe du texte, ces allocations seraient alignées sur le taux de CSG des revenus d'activité, soit 9,2 %. Pour un allocataire qui paie la CSG, l'allocation nette baisserait d'environ 3 % ; l'allocation brute ne change pas. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : rien n'est définitif avant sa décision et la publication de la loi au Journal officiel. Le simulateur applique encore le taux en vigueur (6,2 %).",
@@ -282,14 +287,14 @@ export const CHANGEMENTS: Changement[] = [
       },
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "fin-cumul-aah-ass-2027",
     dateEffet: "2027-01-01",
     theme: "Aides sociales",
     motCle: "AAH",
-    ordreTitre: 7,
+    ordreTitre: 10,
     titre: "AAH et ASS : fin du cumul prévue au 31 décembre 2026, prolongation d'un an annoncée mais pas encore publiée",
     texte:
       "Depuis 2017, l'allocation de solidarité spécifique (ASS) ne se cumule plus avec l'allocation aux adultes handicapés (AAH). Les personnes qui touchaient déjà les deux au 31 décembre 2016 avaient gardé le cumul pour 10 ans au plus : d'après la loi de finances pour 2017, ce régime de transition s'arrête le 31 décembre 2026, et les sites officiels (service-public.gouv.fr, France Travail) annoncent toujours un dernier versement d'ASS début janvier 2027, pour le mois de décembre 2026. Le 17 décembre 2026, la ministre chargée des personnes handicapées a toutefois annoncé à des associations que ce cumul serait prolongé d'un an, à titre dérogatoire ; à la date de vérification, aucun texte officiel ne prévoit encore cette prolongation ni ses modalités. Le droit à l'AAH et son montant ne changent pas. Cette page sera mise à jour dès la publication d'un texte.",
@@ -305,7 +310,64 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-12-18",
       },
     ],
-    maj: "2026-12-25",
+    maj: "2026-12-30",
+  },
+  {
+    id: "apl-impayes-loyer-2027",
+    dateEffet: "2027-01-01",
+    theme: "Logement",
+    motCle: "APL",
+    ordreTitre: 5,
+    titre: "APL et loyers impayés : l'aide est maintenue, un impayé est constaté à partir de 450 € ou après 3 mois",
+    texte:
+      "À partir du 1er janvier 2027, une nouvelle procédure s'applique aux locataires qui touchent une aide au logement et ne paient plus tout leur loyer (décret n° 2026-84 du 12 février 2026, publié au Journal officiel du 13 février 2026). L'impayé est constitué dès que la dette de loyer et de charges atteint 450 €, ou trois mois après un premier défaut de paiement, quel que soit son montant (aujourd'hui, le seuil est de deux mois de loyer et de charges). Le principe devient le maintien de l'aide, y compris si le bail est résilié par le juge ; elle peut être versée directement au propriétaire. La suspension devient l'exception : elle passe par une décision de la commission de prévention des expulsions (CCAPEX), sauf mauvaise foi. Les aides suspendues avant 2027 sont rétablies au 1er janvier 2027, sans effet rétroactif. Le montant de l'APL ne change pas.",
+    statut: "officiel",
+    liens: [{ libelle: "Simulateur d'APL", url: "/pages/apl" }],
+    sources: [
+      { libelle: "Service-public.gouv.fr, loyers impayés et aides au logement : les règles évoluent", url: SP_APL_IMPAYES, type: "officiel", date: "2026-12-08" },
+      { libelle: "Décret n° 2026-84 du 12 février 2026 relatif aux aides personnelles au logement (Légifrance)", url: LEGIFRANCE_DECRET_APL_IMPAYES, type: "officiel", date: "2026-02-13" },
+      { libelle: "ANIL, aides personnelles au logement : traitement des impayés (analyse juridique n° 2026-07)", url: "https://www.anil.org/aj-apl-aides-traitement-impayes/", type: "officiel", date: "2026-07-07" },
+    ],
+    maj: "2026-12-30",
+  },
+  {
+    id: "revalorisation-pensions-janvier-2027",
+    dateEffet: "2027-01-01",
+    theme: "Retraite",
+    motCle: "pensions de retraite",
+    ordreTitre: 3,
+    titre: "Pensions de retraite de base : revalorisation selon l'inflation, 1,8 % prévu (en attente de publication)",
+    texte:
+      "Les pensions de retraite de base sont revalorisées chaque 1er janvier selon l'inflation (article L. 161-25 du code de la sécurité sociale). Le projet de budget de la Sécurité sociale pour 2027 prévoyait au départ de limiter cette hausse ; le texte considéré comme adopté en lecture définitive le 18 décembre 2026 ne contient plus cette mesure (articles 34 et 35 supprimés). L'annexe de ce texte prévoit une revalorisation des pensions de 1,8 % en 2027. Le taux exact doit encore être confirmé officiellement, et le Conseil constitutionnel a été saisi de la loi le 21 décembre 2026 : rien n'est définitif avant sa décision et la publication de la loi au Journal officiel. Les retraites complémentaires (Agirc-Arrco) ne sont pas concernées.",
+    statut: "en_attente",
+    liens: [{ libelle: "Simulateur de retraite", url: "/pages/retraite" }],
+    sources: [
+      {
+        libelle: "Assemblée nationale, loi de financement de la sécurité sociale pour 2027, texte adopté n° 412 (lecture définitive) : articles 34 et 35 supprimés, annexe (revalorisation des pensions en 2027)",
+        url: AN_LFSS_TA412,
+        type: "officiel",
+        date: "2026-12-18",
+      },
+      SOURCE_AN_PLFSS,
+    ],
+    maj: "2026-12-30",
+  },
+  {
+    id: "cumul-emploi-retraite-2027",
+    dateEffet: "2027-01-01",
+    theme: "Retraite",
+    motCle: "cumul emploi-retraite",
+    ordreTitre: 9,
+    titre: "Cumul emploi-retraite : pension réduite au-delà de 7 000 € de revenus par an avant 67 ans",
+    texte:
+      "Pour les personnes qui touchent pour la première fois une pension de retraite à partir du 1er janvier 2027, les règles du cumul emploi-retraite changent (décrets n° 2026-1016 et n° 2026-1017 du 2 novembre 2026, publiés au Journal officiel du 3 novembre 2026, pris en application de la loi de financement de la Sécurité sociale pour 2026). Avant l'âge légal de départ, les revenus d'activité sont déduits de la pension. Entre l'âge légal et 67 ans, le cumul reste possible tant que les revenus ne dépassent pas 7 000 € brut par an (seuil revalorisé chaque 1er janvier) ; au-delà, la pension est réduite de la moitié du dépassement. À partir de 67 ans, le cumul est libre et le travail ouvre de nouveaux droits à retraite. Les personnes déjà à la retraite avant 2027 gardent les anciennes règles.",
+    statut: "officiel",
+    liens: [{ libelle: "Simulateur de retraite", url: "/pages/retraite" }],
+    sources: [
+      { libelle: "Service-public.gouv.fr, de nouvelles règles pour le cumul emploi-retraite à partir de 2027", url: SP_CUMUL_EMPLOI_RETRAITE, type: "officiel", date: "2026-11-10" },
+      { libelle: "L'Assurance retraite, cumuler emploi et retraite : les règles changent", url: ASSURANCE_RETRAITE_CUMUL, type: "officiel", date: "2026-11-30" },
+    ],
+    maj: "2026-12-30",
   },
   {
     id: "gel-prime-activite-apl-2027",
@@ -327,7 +389,7 @@ export const CHANGEMENTS: Changement[] = [
       { libelle: "Sénat, rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture, article 74", url: SENAT_RAPPORT_NL, type: "officiel", date: "2026-12-16" },
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-18" },
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "allocations-familiales-avril-2027",
@@ -349,7 +411,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
   {
     id: "ptz-ancien-moins-35-ans-2027",
@@ -381,7 +443,7 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-09-15",
       },
     ],
-    maj: "2026-12-28",
+    maj: "2026-12-30",
   },
 ];
 
@@ -441,9 +503,21 @@ export const FIL: EntreeFil[] = [
     source: { libelle: "Service-public.gouv.fr", url: SP_PLAFOND, type: "officiel", date: "2026-12-02" },
   },
   {
+    date: "2026-11-03",
+    texte: "Cumul emploi-retraite : deux décrets du 2 novembre 2026 publiés au Journal officiel fixent les nouvelles règles pour les pensions prenant effet à partir du 1er janvier 2027, dont le seuil de 7 000 € brut par an entre l'âge légal et 67 ans.",
+    lien: { libelle: "Simulateur de retraite", url: "/pages/retraite" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_CUMUL_EMPLOI_RETRAITE, type: "officiel", date: "2026-11-10" },
+  },
+  {
     date: "2026-09-01",
     texte: "DPE : l'arrêté du 19 août 2026 abaisse le facteur de conversion de l'électricité de 1,9 à 1,7 au 1er janvier 2027.",
     lien: { libelle: "DPE et location", url: "/pages/dpe-location" },
     source: { libelle: "Service-public.gouv.fr", url: SP_DPE, type: "officiel", date: "2026-09-01" },
+  },
+  {
+    date: "2026-02-13",
+    texte: "Aides au logement : le décret n° 2026-84 du 12 février 2026 est publié au Journal officiel. À partir du 1er janvier 2027, l'impayé de loyer est constaté dès 450 € de dette ou après trois mois, et l'aide est en principe maintenue.",
+    lien: { libelle: "Simulateur d'APL", url: "/pages/apl" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_APL_IMPAYES, type: "officiel", date: "2026-12-08" },
   },
 ];
