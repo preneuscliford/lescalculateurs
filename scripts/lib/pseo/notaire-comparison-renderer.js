@@ -357,7 +357,7 @@ export function renderNotaireComparisonPage({
     "\n" +
     '    <footer class="border-t border-slate-200 bg-white">\n' +
     '      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row">\n' +
-    '        <p class="text-sm text-slate-500">© 2026 Les Calculateurs</p>\n' +
+    '        <p class="text-sm text-slate-500">© 2027 Les Calculateurs</p>\n' +
     '        <nav class="flex gap-4 text-sm text-slate-500">\n' +
     '          <a href="/pages/mentions-legales" class="hover:text-slate-700">Mentions légales</a>\n' +
     '          <a href="/pages/contact" class="hover:text-slate-700">Contact</a>\n' +

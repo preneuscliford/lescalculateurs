@@ -63,7 +63,7 @@ const estSmic = (p: PageChomageSalaire) => p.salaire === "smic";
 const libelleSalaire = (p: PageChomageSalaire) => (estSmic(p) ? `le SMIC (${euros(SMIC_NET)} net)` : `${euros(salaireNet(p))} net`);
 const libelleCourt = (p: PageChomageSalaire) => (estSmic(p) ? `SMIC (${euros(SMIC_NET)})` : euros(salaireNet(p)));
 export const titrePage = (p: PageChomageSalaire) =>
-  estSmic(p) ? "Combien de chômage au SMIC en 2026 ? Le calcul net" : `Combien de chômage pour ${euros(salaireNet(p))} net par mois en 2026 ?`;
+  estSmic(p) ? "Combien de chômage au SMIC en 2027 ? Le calcul net" : `Combien de chômage pour ${euros(salaireNet(p))} net par mois en 2027 ?`;
 
 /** Marqueur data-exemple, rempli par sync-exemples au build */
 function montant(p: PageChomageSalaire, champ: keyof ChomageSelonSalaireResult, decimales = 0): string {
@@ -148,7 +148,7 @@ export function pageChomageSalaire(p: PageChomageSalaire, pages = PAGES_CHOMAGE_
     { nom: libelleCourt(p), url },
   ]);
   const r = calcul(p);
-  const description = `Avec ${libelleSalaire(p)}, l'allocation chômage est d'environ ${euros(r.mensuelNet)} net par mois (${euros(r.mensuelBrut)} brut), soit ${pourcent(r.tauxRemplacementNet)} du salaire. Calcul 2026 détaillé : brut, retenues, durée.`;
+  const description = `Avec ${libelleSalaire(p)}, l'allocation chômage est d'environ ${euros(r.mensuelNet)} net par mois (${euros(r.mensuelBrut)} brut), soit ${pourcent(r.tauxRemplacementNet)} du salaire. Calcul 2027 détaillé : brut, retenues, durée.`;
   const sansCsg = r.csg === 0 && r.crds === 0;
   const sousSmic = salaireNet(p) < SMIC_NET;
   const R = ARE.retenues;
@@ -301,7 +301,7 @@ export function sommaireChomageSalaire(s: SommaireChomageSalaire, pages = PAGES_
   ]);
   const premiere = pages[0];
   const derniere = pages[pages.length - 1];
-  const description = `Allocation chômage 2026 selon le salaire net : de ${euros(calcul(premiere).mensuelNet)} net par mois pour ${euros(salaireNet(premiere))} à ${euros(calcul(derniere).mensuelNet)} pour ${euros(salaireNet(derniere))}. Brut, net, part du salaire et durée.`;
+  const description = `Allocation chômage 2027 selon le salaire net : de ${euros(calcul(premiere).mensuelNet)} net par mois pour ${euros(salaireNet(premiere))} à ${euros(calcul(derniere).mensuelNet)} pour ${euros(salaireNet(derniere))}. Brut, net, part du salaire et durée.`;
   const lignes = pages
     .map(
       (p) =>

@@ -789,7 +789,7 @@ function generateTemplate(code, nom, ville, region, imageUrl) {
         </div>
 
         <p class="text-center text-gray-500 text-sm">
-          © 2026 LesCalculateurs.fr - Tous droits reserves
+          © 2027 LesCalculateurs.fr - Tous droits reserves
         </p>
       </div>
     </footer>

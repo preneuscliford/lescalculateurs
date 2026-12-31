@@ -129,7 +129,7 @@ export function pageAidesFoyer(p: PageAidesFoyer, toutes = PAGES_AIDES_FOYER): s
   const zero = calcul(p, 0);
   const smic = calcul(p, SMIC);
   const aidesNoms = ["RSA", "prime d'activité", "APL", ...(isole ? ["ASF"] : []), ...(p.enfants >= 2 ? ["allocations familiales"] : [])].join(", ");
-  const description = `${t.meta(p.enfants)} en 2026 : ${euros(zero.aides)} d'aides par mois sans emploi, ${euros(smic.total)} au total au SMIC (${aidesNoms}). Tableau selon votre salaire.`;
+  const description = `${t.meta(p.enfants)} en 2027 : ${euros(zero.aides)} d'aides par mois sans emploi, ${euros(smic.total)} au total au SMIC (${aidesNoms}). Tableau selon votre salaire.`;
 
   const colonnes: [keyof AidesFoyerResult, string][] = [
     ["rsa", "RSA"],
@@ -314,8 +314,8 @@ export function sommaireAidesFoyer(s: SommaireAidesFoyer, toutes = PAGES_AIDES_F
   const premiere = pages[0];
   const derniere = pages[pages.length - 1];
   const description = isole
-    ? `Aides d'une mère célibataire en 2026 selon le nombre d'enfants : de ${euros(calcul(premiere, 0).aides)} (${enfantsTexte(premiere.enfants)}) à ${euros(calcul(derniere, 0).aides)} (${enfantsTexte(derniere.enfants)}) par mois sans emploi. RSA, prime d'activité, APL, ASF et allocations familiales.`
-    : `Aides d'un couple au RSA en 2026 selon le nombre d'enfants : de ${euros(calcul(premiere, 0).aides)} (${enfantsTexte(premiere.enfants)}) à ${euros(calcul(derniere, 0).aides)} (${enfantsTexte(derniere.enfants)}) par mois sans emploi. RSA, prime d'activité, APL et allocations familiales.`;
+    ? `Aides d'une mère célibataire en 2027 selon le nombre d'enfants : de ${euros(calcul(premiere, 0).aides)} (${enfantsTexte(premiere.enfants)}) à ${euros(calcul(derniere, 0).aides)} (${enfantsTexte(derniere.enfants)}) par mois sans emploi. RSA, prime d'activité, APL, ASF et allocations familiales.`
+    : `Aides d'un couple au RSA en 2027 selon le nombre d'enfants : de ${euros(calcul(premiere, 0).aides)} (${enfantsTexte(premiere.enfants)}) à ${euros(calcul(derniere, 0).aides)} (${enfantsTexte(derniere.enfants)}) par mois sans emploi. RSA, prime d'activité, APL et allocations familiales.`;
   const lignes = pages
     .map(
       (p) =>

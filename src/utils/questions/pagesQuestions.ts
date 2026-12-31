@@ -181,7 +181,7 @@ export const entete = (lien = "/pages/apl", libelle = "Simulateur APL") => `    
 
 export const PIED = `    <footer class="bg-gray-800 text-white py-8 mt-12">
       <div class="max-w-4xl mx-auto px-4 text-center text-sm">
-        <p class="mb-4">© 2026 Les Calculateurs — Simulateurs gratuits français</p>
+        <p class="mb-4">© 2027 Les Calculateurs — Simulateurs gratuits français</p>
         <div class="flex gap-4 text-sm flex-wrap justify-center mb-4">
           <a href="/pages/methodologie" class="text-gray-300 hover:text-white transition-colors">📘 Méthodologie</a>
           <span class="text-gray-500">|</span>
@@ -206,7 +206,7 @@ export function pageApl(e: EntreeQuestion, lireTitre: (slug: string) => string |
   const qui = libelleSituation(e);
   const [z1, z2, z3] = ZONES.map((z) => z.code);
   // Réponse directe dans l'extrait Google : montants du moteur, recalculés à chaque build
-  const description = `APL 2026 pour ${qui} : ${montantTexte(e, z1, 0)} par mois sans revenu en zone 1, ${montantTexte(e, z2, 1000)} avec 1 000 € de revenus en zone 2, plus rien vers ${seuilTexte(e, z2)}. Tableau selon vos revenus et votre zone.`;
+  const description = `APL 2027 pour ${qui} : ${montantTexte(e, z1, 0)} par mois sans revenu en zone 1, ${montantTexte(e, z2, 1000)} avec 1 000 € de revenus en zone 2, plus rien vers ${seuilTexte(e, z2)}. Tableau selon vos revenus et votre zone.`;
 
   const lignes = REVENUS_TABLEAU.map((r) => {
     // Espace insécable visible entre les milliers (l'espace fine de toLocaleString disparaît à l'écran)
@@ -226,7 +226,7 @@ export function pageApl(e: EntreeQuestion, lireTitre: (slug: string) => string |
 
   const faq: [string, string][] = [
     [
-      `Combien d'APL pour ${qui} en 2026 ?`,
+      `Combien d'APL pour ${qui} en 2027 ?`,
       `Avec 1 000 € de revenus par mois et un loyer au moins égal au plafond, l'APL est d'environ ${montant(e, z1, 1000)} € en zone 1, ${montant(e, z2, 1000)} € en zone 2 et ${montant(e, z3, 1000)} € en zone 3. Le montant baisse quand les revenus augmentent.`,
     ],
     [
@@ -338,7 +338,7 @@ export function sommaireApl(s: Sommaire, toutes = QUESTIONS): string {
     { nom: "APL", url: urlPage("apl") },
     { nom: "Toutes les situations", url },
   ]);
-  const description = "Montant de l'APL 2026 pour chaque situation familiale (personne seule, couple, 1 à 3 enfants) en zone 1, 2 et 3, calculé avec le barème officiel.";
+  const description = "Montant de l'APL 2027 pour chaque situation familiale (personne seule, couple, 1 à 3 enfants) en zone 1, 2 et 3, calculé avec le barème officiel.";
   const lignes = entrees
     .map(
       (e) => `<tr><th scope="row" class="border border-gray-300 px-3 py-2 text-left font-medium"><a class="text-blue-700 underline hover:text-blue-900" href="${href(e.slug)}">${echapper(libelleCourt(e))}</a></th>${ZONES.map(

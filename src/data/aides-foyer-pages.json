@@ -9,7 +9,7 @@
     {
       "situation": "parent-isole",
       "slug": "aides/combien-touche-mere-celibataire",
-      "titre": "Combien touche une mère célibataire en 2026 ? Les aides selon le nombre d'enfants",
+      "titre": "Combien touche une mère célibataire en 2027 ? Les aides selon le nombre d'enfants",
       "ariane": "Mère célibataire : les aides",
       "miseAJour": "2026-11-08",
       "statut": "valide"
@@ -17,7 +17,7 @@
     {
       "situation": "couple",
       "slug": "aides/combien-touche-couple-rsa",
-      "titre": "Combien touche un couple au RSA en 2026 ? Les aides selon le nombre d'enfants",
+      "titre": "Combien touche un couple au RSA en 2027 ? Les aides selon le nombre d'enfants",
       "ariane": "Couple au RSA : les aides",
       "miseAJour": "2026-11-08",
       "statut": "valide",
@@ -25,14 +25,14 @@
     }
   ],
   "pages": [
-    { "id": "parent-isole-1", "situation": "parent-isole", "enfants": 1, "slug": "aides/combien-touche-mere-celibataire-1-enfant", "titre": "Combien touche une mère célibataire avec 1 enfant en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide" },
-    { "id": "parent-isole-2", "situation": "parent-isole", "enfants": 2, "slug": "aides/combien-touche-mere-celibataire-2-enfants", "titre": "Combien touche une mère célibataire avec 2 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide" },
-    { "id": "parent-isole-3", "situation": "parent-isole", "enfants": 3, "slug": "aides/combien-touche-mere-celibataire-3-enfants", "titre": "Combien touche une mère célibataire avec 3 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide" },
-    { "id": "parent-isole-4", "situation": "parent-isole", "enfants": 4, "slug": "aides/combien-touche-mere-celibataire-4-enfants", "titre": "Combien touche une mère célibataire avec 4 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide" },
-    { "id": "couple-0", "situation": "couple", "enfants": 0, "slug": "aides/combien-touche-couple-rsa-sans-enfant", "titre": "Combien touche un couple au RSA sans enfant en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-couple-sans-enfant", "rsa/rsa-couple-sans-revenu"] },
-    { "id": "couple-1", "situation": "couple", "enfants": 1, "slug": "aides/combien-touche-couple-rsa-1-enfant", "titre": "Combien touche un couple au RSA avec 1 enfant en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-couple-avec-enfant"] },
-    { "id": "couple-2", "situation": "couple", "enfants": 2, "slug": "aides/combien-touche-couple-rsa-2-enfants", "titre": "Combien touche un couple au RSA avec 2 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-2-enfants"] },
-    { "id": "couple-3", "situation": "couple", "enfants": 3, "slug": "aides/combien-touche-couple-rsa-3-enfants", "titre": "Combien touche un couple au RSA avec 3 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-3-enfants"] },
-    { "id": "couple-4", "situation": "couple", "enfants": 4, "slug": "aides/combien-touche-couple-rsa-4-enfants", "titre": "Combien touche un couple au RSA avec 4 enfants en 2026 ?", "miseAJour": "2026-11-08", "statut": "valide" }
+    { "id": "parent-isole-1", "situation": "parent-isole", "enfants": 1, "slug": "aides/combien-touche-mere-celibataire-1-enfant", "titre": "Combien touche une mère célibataire avec 1 enfant en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide" },
+    { "id": "parent-isole-2", "situation": "parent-isole", "enfants": 2, "slug": "aides/combien-touche-mere-celibataire-2-enfants", "titre": "Combien touche une mère célibataire avec 2 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide" },
+    { "id": "parent-isole-3", "situation": "parent-isole", "enfants": 3, "slug": "aides/combien-touche-mere-celibataire-3-enfants", "titre": "Combien touche une mère célibataire avec 3 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide" },
+    { "id": "parent-isole-4", "situation": "parent-isole", "enfants": 4, "slug": "aides/combien-touche-mere-celibataire-4-enfants", "titre": "Combien touche une mère célibataire avec 4 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide" },
+    { "id": "couple-0", "situation": "couple", "enfants": 0, "slug": "aides/combien-touche-couple-rsa-sans-enfant", "titre": "Combien touche un couple au RSA sans enfant en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-couple-sans-enfant", "rsa/rsa-couple-sans-revenu"] },
+    { "id": "couple-1", "situation": "couple", "enfants": 1, "slug": "aides/combien-touche-couple-rsa-1-enfant", "titre": "Combien touche un couple au RSA avec 1 enfant en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-couple-avec-enfant"] },
+    { "id": "couple-2", "situation": "couple", "enfants": 2, "slug": "aides/combien-touche-couple-rsa-2-enfants", "titre": "Combien touche un couple au RSA avec 2 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-2-enfants"] },
+    { "id": "couple-3", "situation": "couple", "enfants": 3, "slug": "aides/combien-touche-couple-rsa-3-enfants", "titre": "Combien touche un couple au RSA avec 3 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide", "remplace": ["rsa/rsa-3-enfants"] },
+    { "id": "couple-4", "situation": "couple", "enfants": 4, "slug": "aides/combien-touche-couple-rsa-4-enfants", "titre": "Combien touche un couple au RSA avec 4 enfants en 2027 ?", "miseAJour": "2026-11-08", "statut": "valide" }
   ]
 }
