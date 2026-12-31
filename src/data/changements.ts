@@ -91,6 +91,13 @@ const LEGIFRANCE_DECRET_APL_IMPAYES = "https://www.legifrance.gouv.fr/eli/decret
 const SP_CUMUL_EMPLOI_RETRAITE = "https://www.service-public.gouv.fr/particuliers/actualites/A18914";
 const ASSURANCE_RETRAITE_CUMUL =
   "https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/actif/2026/cumuler-emploi-et-retraite.html";
+const CC_DECISION_LF = "https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm";
+const SOURCE_CC_DECISION_LF = {
+  libelle: "Conseil constitutionnel, décision n° 2026-919 DC du 30 décembre 2026 sur la loi de finances pour 2027",
+  url: CC_DECISION_LF,
+  type: "officiel" as const,
+  date: "2026-12-30",
+};
 const AN_ADOPTION =
   "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec";
 
@@ -172,13 +179,14 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 2,
     titre: "Barème de l'impôt sur le revenu : tranches relevées de 2,2 % (voté, en attente de publication)",
     texte:
-      "La loi de finances pour 2027 relève les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation. Le texte retenu par le gouvernement avec l'article 49.3 porte la hausse à 2,2 % (2,1 % dans le texte de départ) : la tranche à 0 % irait jusqu'à 11 855 € par part et la tranche à 45 % commencerait au-delà de 185 919 €. Le plafond de l'avantage par demi-part passerait de 1 807 € à 1 847 €. Le 18 décembre 2026, les deux motions de censure ont été rejetées : le texte est considéré comme adopté en lecture définitive par l'Assemblée nationale. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : la loi ne peut être publiée au Journal officiel qu'après sa décision, et les montants ne seront certains qu'à cette publication.",
+      "La loi de finances pour 2027 relève les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation. Le texte retenu par le gouvernement avec l'article 49.3 porte la hausse à 2,2 % (2,1 % dans le texte de départ) : la tranche à 0 % irait jusqu'à 11 855 € par part et la tranche à 45 % commencerait au-delà de 185 919 €. Le plafond de l'avantage par demi-part passerait de 1 807 € à 1 847 €. Le 18 décembre 2026, les deux motions de censure ont été rejetées : le texte est considéré comme adopté en lecture définitive par l'Assemblée nationale. Saisi le 21 décembre 2026, le Conseil constitutionnel a rendu sa décision le 30 décembre 2026 : il valide l'essentiel de la loi et ne censure pas le relèvement du barème. Les montants ne seront certains qu'à la publication de la loi au Journal officiel.",
     statut: "en_attente",
     liens: [
       { libelle: "Simuler le barème 2027", url: "/pages/projets/bareme-impot-2027" },
       { libelle: "Simulateur d'impôt sur le revenu", url: "/pages/impot" },
     ],
     sources: [
+      SOURCE_CC_DECISION_LF,
       SOURCE_CC_PLF,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       {
@@ -190,7 +198,7 @@ export const CHANGEMENTS: Changement[] = [
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-20" },
       { libelle: "Assemblée nationale, motions de censure sur le projet de loi de finances pour 2027 en lecture définitive", url: AN_MOTIONS, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-30",
+    maj: "2026-12-31",
   },
   {
     id: "smic-janvier-2027",
@@ -214,13 +222,14 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 7,
     titre: "Retraités : l'abattement de 10 % sur les pensions plafonné à 1 000 € (voté, en attente de publication)",
     texte:
-      "Le projet de loi de finances pour 2027 abaisse fortement le plafond de l'abattement de 10 % appliqué aux pensions de retraite pour le calcul de l'impôt : 1 000 € par foyer fiscal. Le changement s'appliquerait dès l'impôt payé en 2027 sur les pensions de 2026. Le texte retenu avec l'article 49.3 garde l'ancienne règle, pour les revenus de 2026, pour les foyers dont l'impôt de 2025 était inférieur au seuil de mise en recouvrement, et demande au gouvernement un rapport sur un retour en arrière possible avant le 31 janvier 2027. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
+      "Le projet de loi de finances pour 2027 abaisse fortement le plafond de l'abattement de 10 % appliqué aux pensions de retraite pour le calcul de l'impôt : 1 000 € par foyer fiscal. Le changement s'appliquerait dès l'impôt payé en 2027 sur les pensions de 2026. Le texte retenu avec l'article 49.3 garde l'ancienne règle, pour les revenus de 2026, pour les foyers dont l'impôt de 2025 était inférieur au seuil de mise en recouvrement, et demande au gouvernement un rapport sur un retour en arrière possible avant le 31 janvier 2027. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026. Dans sa décision du 30 décembre 2026, le Conseil constitutionnel a jugé conforme à la Constitution ce plafond de 1 000 € (article 7 de la loi). La mesure ne s'appliquera qu'une fois la loi publiée au Journal officiel.",
     statut: "en_attente",
     liens: [
       { libelle: "Simulateur d'impôt sur le revenu", url: "/pages/impot" },
       { libelle: "Simulateur de retraite", url: "/pages/retraite" },
     ],
     sources: [
+      SOURCE_CC_DECISION_LF,
       SOURCE_CC_PLF,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       {
@@ -231,7 +240,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-30",
+    maj: "2026-12-31",
   },
   {
     id: "indemnites-rupture-impot-2027",
@@ -241,13 +250,14 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 8,
     titre: "Indemnités de licenciement et de rupture conventionnelle : exonération d'impôt limitée au plafond de la Sécu (voté, en attente de publication)",
     texte:
-      "Le projet de loi de finances pour 2027 change l'imposition des indemnités de rupture du contrat de travail (licenciement, rupture conventionnelle, plan social). Seule la part qui dépasse le plafond annuel de la Sécurité sociale en vigueur à la date du versement (48 060 € en 2026) deviendrait imposable ; aujourd'hui, l'exonération va beaucoup plus loin selon le type de rupture. D'après le Sénat, le texte retenu par le gouvernement vise aussi des ruptures intervenues avant le dépôt du budget : des indemnités versées en 2026, à déclarer au printemps 2027, pourraient donc être concernées. Un régime de transition est prévu pour les départs liés à une limite d'âge. Côté cotisations, le budget de la Sécurité sociale pour 2027 (article 8), lui aussi considéré comme adopté le 18 décembre 2026, limite l'exonération de CSG et de cotisations sociales à un plafond annuel de la Sécurité sociale pour les ruptures prenant effet à partir du 1er janvier 2027 ; au-delà de 10 plafonds, toute l'indemnité est soumise. Les ruptures de 2027 prévues par un plan social validé ou homologué avant le 31 décembre 2026 gardent les règles actuelles. Le montant de l'indemnité versée par l'employeur ne change pas. Le Conseil constitutionnel a été saisi des deux lois le 21 décembre 2026 : rien n'est définitif avant ses décisions et la publication des lois au Journal officiel.",
+      "Le projet de loi de finances pour 2027 change l'imposition des indemnités de rupture du contrat de travail (licenciement, rupture conventionnelle, plan social). Seule la part qui dépasse le plafond annuel de la Sécurité sociale en vigueur à la date du versement (48 060 € en 2026) deviendrait imposable ; aujourd'hui, l'exonération va beaucoup plus loin selon le type de rupture. D'après le Sénat, le texte retenu par le gouvernement vise aussi des ruptures intervenues avant le dépôt du budget : des indemnités versées en 2026, à déclarer au printemps 2027, pourraient donc être concernées. Un régime de transition est prévu pour les départs liés à une limite d'âge. Côté cotisations, le budget de la Sécurité sociale pour 2027 (article 8), lui aussi considéré comme adopté le 18 décembre 2026, limite l'exonération de CSG et de cotisations sociales à un plafond annuel de la Sécurité sociale pour les ruptures prenant effet à partir du 1er janvier 2027 ; au-delà de 10 plafonds, toute l'indemnité est soumise. Les ruptures de 2027 prévues par un plan social validé ou homologué avant le 31 décembre 2026 gardent les règles actuelles. Le montant de l'indemnité versée par l'employeur ne change pas. Le Conseil constitutionnel, saisi des deux lois le 21 décembre 2026, a rendu ses décisions le 30 décembre 2026. Pour l'impôt, il a jugé conforme à la Constitution la règle limitant l'exonération au plafond de la Sécurité sociale (article 2 de la loi de finances) et a estimé qu'elle ne remet pas en cause des situations légalement acquises. Rien n'est définitif avant la publication des lois au Journal officiel.",
     statut: "en_attente",
     liens: [
       { libelle: "Calculer une indemnité de licenciement", url: "/pages/indemnite-licenciement" },
       { libelle: "Calculer une indemnité de rupture conventionnelle", url: "/pages/rupture-conventionnelle" },
     ],
     sources: [
+      SOURCE_CC_DECISION_LF,
       SOURCE_CC_PLF,
       {
         libelle: "Assemblée nationale, projet de loi de financement de la sécurité sociale pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en lecture définitive, article 8",
@@ -265,7 +275,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-30",
+    maj: "2026-12-31",
   },
   {
     id: "csg-allocations-chomage-2027",
@@ -377,19 +387,20 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 1,
     titre: "Prime d'activité et APL : pas de revalorisation en 2027 (voté, en attente de publication)",
     texte:
-      "Le projet de loi de finances pour 2027 (article 74, « maîtrise de l'évolution des aides personnelles au logement et de la prime d'activité ») prévoit de ne pas revaloriser en 2027 la prime d'activité, dont le montant forfaitaire est habituellement relevé chaque 1er avril, ni les barèmes des aides au logement (APL). Le texte retenu par le gouvernement avec l'article 49.3 permet toutefois de rétablir ces revalorisations par décret. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
+      "Le projet de loi de finances pour 2027 (article 74, « maîtrise de l'évolution des aides personnelles au logement et de la prime d'activité ») prévoit de ne pas revaloriser en 2027 la prime d'activité, dont le montant forfaitaire est habituellement relevé chaque 1er avril, ni les barèmes des aides au logement (APL). Dans sa décision du 30 décembre 2026, le Conseil constitutionnel a jugé conforme à la Constitution cette absence de revalorisation en 2027 (premier alinéa de l'article 147 de la loi). Il a en revanche censuré l'alinéa qui permettait au gouvernement de rétablir ces revalorisations par décret, faute de critère fixé par la loi pour encadrer ce choix. La mesure ne s'appliquera qu'une fois la loi publiée au Journal officiel.",
     statut: "en_attente",
     liens: [
       { libelle: "Simulateur de prime d'activité", url: "/pages/prime-activite" },
       { libelle: "Simulateur d'APL", url: "/pages/apl" },
     ],
     sources: [
+      SOURCE_CC_DECISION_LF,
       SOURCE_CC_PLF,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       { libelle: "Sénat, rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture, article 74", url: SENAT_RAPPORT_NL, type: "officiel", date: "2026-12-16" },
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-18" },
     ],
-    maj: "2026-12-30",
+    maj: "2026-12-31",
   },
   {
     id: "allocations-familiales-avril-2027",
@@ -421,7 +432,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 3,
     titre: "PTZ dans l'ancien : toutes les zones pour les moins de 35 ans (voté, en attente de publication)",
     texte:
-      "La loi de finances pour 2027 (article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Aujourd'hui, ce PTZ n'est possible que dans les communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026, mais rien n'est définitif avant la décision du Conseil constitutionnel, saisi le 21 décembre 2026, et la publication de la loi au Journal officiel.",
+      "La loi de finances pour 2027 (article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Aujourd'hui, ce PTZ n'est possible que dans les communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026. Le Conseil constitutionnel, saisi le 21 décembre 2026, a rendu sa décision le 30 décembre 2026 sans censurer cette mesure. Rien n'est définitif avant la publication de la loi au Journal officiel.",
     statut: "en_attente",
     liens: [
       { libelle: "Simuler la règle de 2027", url: "/pages/projets/ptz-ancien-moins-35-ans-2027" },
@@ -435,6 +446,7 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-12-15",
       },
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
+      SOURCE_CC_DECISION_LF,
       SOURCE_CC_PLF,
       {
         libelle: "Service-public.gouv.fr, Prêt à taux zéro : achat d'un logement ancien (règles en vigueur)",
@@ -443,12 +455,18 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-09-15",
       },
     ],
-    maj: "2026-12-30",
+    maj: "2026-12-31",
   },
 ];
 
 /** Fil des changements, du plus récent au plus ancien */
 export const FIL: EntreeFil[] = [
+  {
+    date: "2026-12-30",
+    texte: "Le Conseil constitutionnel rend sa décision sur la loi de finances pour 2027 : il valide l'essentiel du texte, juge conformes le plafond de 1 000 € pour l'abattement des retraités et l'imposition des indemnités de rupture au-delà du plafond de la Sécu, et ne censure pas le barème de l'impôt relevé de 2,2 %. Il censure l'alinéa qui aurait permis de rétablir par décret la revalorisation de la prime d'activité et des APL en 2027. La loi doit encore être publiée au Journal officiel.",
+    lien: { libelle: "Simulateur de prime d'activité", url: "/pages/prime-activite" },
+    source: { libelle: "Conseil constitutionnel", url: CC_DECISION_LF, type: "officiel", date: "2026-12-30" },
+  },
   {
     date: "2026-12-21",
     texte: "Le Conseil constitutionnel est saisi de la loi de finances pour 2027 (affaire n° 2026-919 DC), notamment par plus de soixante sénateurs. Le barème de l'impôt relevé de 2,2 % et les autres mesures du budget ne pourront s'appliquer qu'après sa décision et la publication de la loi.",
