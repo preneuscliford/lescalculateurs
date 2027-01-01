@@ -247,11 +247,15 @@ describe("PTZ dans l'ancien : condition de zone levée pour les moins de 35 ans 
     const html = bandeauProjet(avecStadePTZ(stade, { dateStade: "2027-04-01" }));
     expect(html).toContain('role="note"');
     expect(html).toContain(`data-stade="${stade}"`);
-    expect(html).toContain("https://www.assemblee-nationale.fr/");
+    expect(html).toContain(projetPTZ.sources.find((s) => s.type === "officiel")!.url);
   });
 
-  it("voté : bandeau jaune, encadré sur le simulateur de PTZ, page complète", () => {
-    expect(bandeauProjet(projetPTZ)).toContain("ces montants ne sont PAS en vigueur");
+  it("voté : bandeau jaune « PAS en vigueur »", () => {
+    expect(bandeauProjet(avecStadePTZ("vote"))).toContain("ces montants ne sont PAS en vigueur");
+  });
+
+  it("publié : bandeau vert avec la date d'application, encadré sur le simulateur de PTZ, page complète", () => {
+    expect(bandeauProjet(projetPTZ)).toContain("Adopté et publié au Journal officiel : s'applique à partir du 1er avril 2027");
     expect(encadreCalculateur("/pages/ptz")).toContain('href="/pages/projets/ptz-ancien-moins-35-ans-2027"');
     expect(encadreCalculateur("/pages/impot")).not.toContain("ptz-ancien");
     const html = pageProjet(projetPTZ, "2026-12-25");
@@ -259,6 +263,6 @@ describe("PTZ dans l'ancien : condition de zone levée pour les moins de 35 ans 
     expect(html).toContain('name="age1"');
     expect(html).toContain("Oui (moins de 35 ans)");
     expect(html).not.toMatch(/NaN|undefined/);
-    expect(html).toContain("projet, non en vigueur");
+    expect(html).toContain("loi publiée, non en vigueur");
   });
 });
