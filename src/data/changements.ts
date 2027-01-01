@@ -110,7 +110,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 12,
     titre: "Plafond de la Sécurité sociale : 4 075 € par mois",
     texte:
-      "Le plafond de la Sécurité sociale passe à 48 900 € par an, soit 4 075 € par mois et 224 € par jour, contre 48 060 € en 2026 (+ 1,74 %). Il sert de référence pour plusieurs cotisations sociales et pour certains plafonds d'exonération. Il est fixé par l'arrêté du 18 novembre 2026, publié au Journal officiel du 28 novembre 2026.",
+      "Depuis le 1er janvier 2027, le plafond de la Sécurité sociale est de 48 900 € par an, soit 4 075 € par mois et 224 € par jour, contre 48 060 € en 2026 (+ 1,74 %). Il sert de référence pour plusieurs cotisations sociales et pour certains plafonds d'exonération. Il est fixé par l'arrêté du 18 novembre 2026, publié au Journal officiel du 28 novembre 2026.",
     statut: "officiel",
     liens: [{ libelle: "Calculer un salaire net", url: "/pages/salaire-brut-net-calcul-2026" }],
     sources: [
@@ -132,7 +132,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 11,
     titre: "DPE : l'électricité moins pénalisée (facteur 1,7 au lieu de 1,9)",
     texte:
-      "Pour les DPE et audits énergétiques établis à partir du 1er janvier 2027, le facteur de conversion de l'électricité passe de 1,9 à 1,7. Un logement chauffé à l'électricité peut gagner une classe, voire deux dans de rares cas (petits logements), et aucune étiquette ne se dégrade. Les DPE déjà réalisés restent valables 10 ans ; s'il améliore la classe, le nouveau calcul peut être obtenu gratuitement, sans nouvelle visite, sur l'Observatoire DPE-Audit de l'Ademe. Les logements classés G sont interdits à la location depuis le 1er janvier 2025, les F le seront au 1er janvier 2028.",
+      "Pour les DPE et audits énergétiques établis depuis le 1er janvier 2027, le facteur de conversion de l'électricité est de 1,7 (1,9 auparavant). Un logement chauffé à l'électricité peut gagner une classe, voire deux dans de rares cas (petits logements), et aucune étiquette ne se dégrade. Les DPE déjà réalisés restent valables 10 ans ; s'il améliore la classe, le nouveau calcul peut être obtenu gratuitement, sans nouvelle visite, sur l'Observatoire DPE-Audit de l'Ademe. Les logements classés G sont interdits à la location depuis le 1er janvier 2025, les F le seront au 1er janvier 2028.",
     statut: "officiel",
     liens: [{ libelle: "DPE et location : ce qui est interdit", url: "/pages/dpe-location" }],
     sources: [
@@ -154,7 +154,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 4,
     titre: "Prime d'activité et RSA : la part employeur de la mutuelle comptée dans les revenus",
     texte:
-      "Pour les revenus perçus à partir du 1er janvier 2027, ce que l'employeur paie pour la complémentaire santé et la prévoyance collectives du salarié est ajouté aux revenus professionnels retenus pour la prime d'activité et le RSA (décret n° 2026-1129 du 2 décembre 2026). Le salaire versé ne change pas, mais la prime d'activité baisse d'environ 40 centimes par euro payé par l'employeur.",
+      "Depuis le 1er janvier 2027, ce que l'employeur paie pour la complémentaire santé et la prévoyance collectives du salarié est ajouté aux revenus professionnels retenus pour la prime d'activité et le RSA, pour les revenus perçus à partir de cette date (décret n° 2026-1129 du 2 décembre 2026). Le salaire versé ne change pas, mais la prime d'activité baisse d'environ 40 centimes par euro payé par l'employeur.",
     statut: "officiel",
     liens: [
       { libelle: "Simuler l'effet sur votre prime d'activité", url: "/pages/projets/prime-activite-mutuelle-employeur-2027" },
@@ -330,7 +330,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 5,
     titre: "APL et loyers impayés : l'aide est maintenue, un impayé est constaté à partir de 450 € ou après 3 mois",
     texte:
-      "À partir du 1er janvier 2027, une nouvelle procédure s'applique aux locataires qui touchent une aide au logement et ne paient plus tout leur loyer (décret n° 2026-84 du 12 février 2026, publié au Journal officiel du 13 février 2026). L'impayé est constitué dès que la dette de loyer et de charges atteint 450 €, ou trois mois après un premier défaut de paiement, quel que soit son montant (aujourd'hui, le seuil est de deux mois de loyer et de charges). Le principe devient le maintien de l'aide, y compris si le bail est résilié par le juge ; elle peut être versée directement au propriétaire. La suspension devient l'exception : elle passe par une décision de la commission de prévention des expulsions (CCAPEX), sauf mauvaise foi. Les aides suspendues avant 2027 sont rétablies au 1er janvier 2027, sans effet rétroactif. Le montant de l'APL ne change pas.",
+      "Depuis le 1er janvier 2027, une nouvelle procédure s'applique aux locataires qui touchent une aide au logement et ne paient plus tout leur loyer (décret n° 2026-84 du 12 février 2026, publié au Journal officiel du 13 février 2026). L'impayé est constitué dès que la dette de loyer et de charges atteint 450 €, ou trois mois après un premier défaut de paiement, quel que soit son montant (jusqu'au 31 décembre 2026, le seuil était de deux mois de loyer et de charges). Le principe est le maintien de l'aide, y compris si le bail est résilié par le juge ; elle peut être versée directement au propriétaire. La suspension est l'exception : elle passe par une décision de la commission de prévention des expulsions (CCAPEX), sauf mauvaise foi. Les aides suspendues avant 2027 sont rétablies au 1er janvier 2027, sans effet rétroactif. Le montant de l'APL ne change pas.",
     statut: "officiel",
     liens: [{ libelle: "Simulateur d'APL", url: "/pages/apl" }],
     sources: [
@@ -370,7 +370,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 9,
     titre: "Cumul emploi-retraite : pension réduite au-delà de 7 000 € de revenus par an avant 67 ans",
     texte:
-      "Pour les personnes qui touchent pour la première fois une pension de retraite à partir du 1er janvier 2027, les règles du cumul emploi-retraite changent (décrets n° 2026-1016 et n° 2026-1017 du 2 novembre 2026, publiés au Journal officiel du 3 novembre 2026, pris en application de la loi de financement de la Sécurité sociale pour 2026). Avant l'âge légal de départ, les revenus d'activité sont déduits de la pension. Entre l'âge légal et 67 ans, le cumul reste possible tant que les revenus ne dépassent pas 7 000 € brut par an (seuil revalorisé chaque 1er janvier) ; au-delà, la pension est réduite de la moitié du dépassement. À partir de 67 ans, le cumul est libre et le travail ouvre de nouveaux droits à retraite. Les personnes déjà à la retraite avant 2027 gardent les anciennes règles.",
+      "Pour les personnes qui touchent pour la première fois une pension de retraite depuis le 1er janvier 2027, les règles du cumul emploi-retraite ont changé (décrets n° 2026-1016 et n° 2026-1017 du 2 novembre 2026, publiés au Journal officiel du 3 novembre 2026, pris en application de la loi de financement de la Sécurité sociale pour 2026). Avant l'âge légal de départ, les revenus d'activité sont déduits de la pension. Entre l'âge légal et 67 ans, le cumul reste possible tant que les revenus ne dépassent pas 7 000 € brut par an (seuil revalorisé chaque 1er janvier) ; au-delà, la pension est réduite de la moitié du dépassement. À partir de 67 ans, le cumul est libre et le travail ouvre de nouveaux droits à retraite. Les personnes déjà à la retraite avant 2027 gardent les anciennes règles.",
     statut: "officiel",
     liens: [{ libelle: "Simulateur de retraite", url: "/pages/retraite" }],
     sources: [
@@ -461,6 +461,36 @@ export const CHANGEMENTS: Changement[] = [
 
 /** Fil des changements, du plus récent au plus ancien */
 export const FIL: EntreeFil[] = [
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : le plafond de la Sécurité sociale est de 48 900 € par an, soit 4 075 € par mois.",
+    lien: { libelle: "Calculer un salaire net", url: "/pages/salaire-brut-net-calcul-2026" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_PLAFOND, type: "officiel", date: "2026-12-02" },
+  },
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : la part de la mutuelle et de la prévoyance payée par l'employeur compte dans les revenus retenus pour la prime d'activité et le RSA, pour les revenus perçus à partir de ce jour.",
+    lien: { libelle: "Simulateur de prime d'activité", url: "/pages/prime-activite" },
+    source: { libelle: "Légifrance", url: LEGIFRANCE_DECRET_MUTUELLE, type: "officiel", date: "2026-12-05" },
+  },
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : pour les locataires qui touchent une aide au logement, un impayé est constaté dès 450 € de dette ou après trois mois, et l'aide est en principe maintenue.",
+    lien: { libelle: "Simulateur d'APL", url: "/pages/apl" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_APL_IMPAYES, type: "officiel", date: "2026-12-08" },
+  },
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : nouvelles règles du cumul emploi-retraite pour les pensions qui commencent à partir de ce jour, avec un seuil de 7 000 € brut par an entre l'âge légal et 67 ans.",
+    lien: { libelle: "Simulateur de retraite", url: "/pages/retraite" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_CUMUL_EMPLOI_RETRAITE, type: "officiel", date: "2026-11-10" },
+  },
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : les DPE et audits énergétiques établis à partir de ce jour retiennent un facteur de conversion de l'électricité de 1,7 au lieu de 1,9.",
+    lien: { libelle: "DPE et location", url: "/pages/dpe-location" },
+    source: { libelle: "Service-public.gouv.fr", url: SP_DPE, type: "officiel", date: "2026-09-01" },
+  },
   {
     date: "2026-12-30",
     texte: "Le Conseil constitutionnel rend sa décision sur la loi de finances pour 2027 : il valide l'essentiel du texte, juge conformes le plafond de 1 000 € pour l'abattement des retraités et l'imposition des indemnités de rupture au-delà du plafond de la Sécu, et ne censure pas le barème de l'impôt relevé de 2,2 %. Il censure l'alinéa qui aurait permis de rétablir par décret la revalorisation de la prime d'activité et des APL en 2027. La loi doit encore être publiée au Journal officiel.",
