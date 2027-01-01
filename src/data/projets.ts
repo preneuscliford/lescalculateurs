@@ -101,17 +101,29 @@ export const PROJETS: Projet[] = [
     id: "ir-bareme-2027",
     slug: "projets/bareme-impot-2027",
     theme: "Impôt sur le revenu",
-    titre: "Barème de l'impôt 2027 (projet, non en vigueur) : simulez la hausse des tranches",
+    titre: "Barème de l'impôt 2027 (loi publiée) : simulez la hausse des tranches sur vos revenus de 2026",
     titreCourt: "Barème de l'impôt sur le revenu 2027 (+ 2,2 %)",
     resume:
-      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026 (texte retenu par le gouvernement avec l'article 49.3), relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le texte de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas. Le Conseil constitutionnel, saisi le 21 décembre 2026, a rendu sa décision le 30 décembre 2026 : il ne censure pas le relèvement du barème. Les nouveaux montants ne seront définitifs qu'à la publication de la loi au Journal officiel.",
+      "La loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, publiée au Journal officiel du 31 décembre 2026, relève de 2,2 % les tranches du barème de l'impôt sur le revenu et les plafonds du quotient familial (2,1 % dans le projet de départ). La décote est relevée de 2 %. Les taux (0, 11, 30, 41 et 45 %) ne changent pas. Le Conseil constitutionnel, dans sa décision du 30 décembre 2026, n'a pas censuré ce relèvement. Le nouveau barème sert au calcul de l'impôt payé en 2027 sur les revenus de 2026, déclarés au printemps 2027 : notre simulateur d'impôt applique encore le barème de l'an dernier (revenus de 2025).",
     calculateur: "/pages/impot",
     libelleCalculateur: "Simulateur d'impôt sur le revenu",
-    stade: "vote",
+    stade: "publie",
     dateEffetPrevue: "2027-01-01",
-    application: "impôt payé en 2027 sur les revenus de 2026, une fois la loi de finances publiée au Journal officiel",
-    maj: "2026-12-31",
+    application: "impôt payé en 2027 sur les revenus de 2026 (déclaration au printemps 2027)",
+    maj: "2027-01-01",
     sources: [
+      {
+        libelle: "Sénat, dossier législatif : loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, parue au Journal officiel n° 305 du 31 décembre 2026",
+        url: "https://www.senat.fr/dossier-legislatif/pjlf2027.html",
+        type: "officiel",
+        date: "2027-01-01",
+      },
+      {
+        libelle: "Economie.gouv.fr, particuliers : ce qui change au 1er janvier 2027 (barème de l'impôt sur les revenus de 2026)",
+        url: "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/particuliers-ce-qui-change-au-1er-janvier-2027",
+        type: "officiel",
+        date: "2026-12-30",
+      },
       {
         libelle: "Conseil constitutionnel, décision n° 2026-919 DC du 30 décembre 2026 sur la loi de finances pour 2027",
         url: "https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm",
@@ -151,12 +163,6 @@ export const PROJETS: Projet[] = [
         date: "2026-11-19",
       },
       {
-        libelle: "Sénat, dossier législatif du projet de loi de finances pour 2027",
-        url: "https://www.senat.fr/dossier-legislatif/pjlf2027.html",
-        type: "officiel",
-        date: "2026-12-11",
-      },
-      {
         libelle: "Assemblée nationale, projet de loi de finances pour 2027 en nouvelle lecture (texte n° 3609)",
         url: "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609_projet-loi",
         type: "officiel",
@@ -172,7 +178,9 @@ export const PROJETS: Projet[] = [
       { date: "2026-12-16", libelle: "Texte rejeté par le Sénat en nouvelle lecture ; article 49.3 engagé en lecture définitive à l'Assemblée nationale" },
       { date: "2026-12-18", libelle: "Motions de censure rejetées : le texte est considéré comme adopté en lecture définitive (texte adopté n° 413), en attente de publication au Journal officiel" },
       { date: "2026-12-21", libelle: "Saisine du Conseil constitutionnel (affaire n° 2026-919 DC) : la loi ne peut être publiée qu'après sa décision" },
-      { date: "2026-12-30", libelle: "Décision n° 2026-919 DC du Conseil constitutionnel : la loi est validée pour l'essentiel, le relèvement du barème n'est pas censuré ; reste la publication au Journal officiel" },
+      { date: "2026-12-30", libelle: "Décision n° 2026-919 DC du Conseil constitutionnel : la loi est validée pour l'essentiel, le relèvement du barème n'est pas censuré" },
+      { date: "2026-12-31", libelle: "Publication au Journal officiel de la loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027" },
+      { date: "2027-01-01", libelle: "Entrée en vigueur de la loi : le nouveau barème s'applique à l'impôt calculé en 2027 sur les revenus de 2026" },
     ],
     parametres: {
       simulateur: "ir",
@@ -255,17 +263,23 @@ export const PROJETS: Projet[] = [
     id: "ptz-ancien-moins-35-ans-2027",
     slug: "projets/ptz-ancien-moins-35-ans-2027",
     theme: "Immobilier",
-    titre: "PTZ 2027 dans l'ancien : toutes les zones pour les moins de 35 ans (projet, non en vigueur)",
+    titre: "PTZ 2027 dans l'ancien : toutes les zones pour les moins de 35 ans (loi publiée, non en vigueur)",
     titreCourt: "PTZ dans l'ancien ouvert à toutes les zones pour les moins de 35 ans (avril 2027)",
     resume:
-      "La loi de finances pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026, supprime la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date de l'offre de prêt. Aujourd'hui, ce PTZ est réservé aux communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027. Le Conseil constitutionnel, saisi le 21 décembre 2026, a rendu sa décision le 30 décembre 2026 sans censurer cette mesure. Elle ne sera définitive qu'à la publication de la loi au Journal officiel.",
+      "La loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, publiée au Journal officiel du 31 décembre 2026, supprime la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date de l'offre de prêt. Jusqu'au 31 mars 2027, ce PTZ reste réservé aux communes des zones B2 et C. La nouvelle règle vise les offres de prêt émises à partir du 1er avril 2027. Le Conseil constitutionnel ne l'a pas censurée dans sa décision du 30 décembre 2026.",
     calculateur: "/pages/ptz",
     libelleCalculateur: "Simulateur d'éligibilité au PTZ",
-    stade: "vote",
+    stade: "publie",
     dateEffetPrevue: "2027-04-01",
-    application: "offres de prêt émises à partir du 1er avril 2027, une fois la loi de finances publiée au Journal officiel",
-    maj: "2026-12-31",
+    application: "offres de prêt émises à partir du 1er avril 2027",
+    maj: "2027-01-01",
     sources: [
+      {
+        libelle: "Sénat, dossier législatif : loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, parue au Journal officiel n° 305 du 31 décembre 2026",
+        url: "https://www.senat.fr/dossier-legislatif/pjlf2027.html",
+        type: "officiel",
+        date: "2027-01-01",
+      },
       {
         libelle:
           "Assemblée nationale, projet de loi de finances pour 2027 en nouvelle lecture : texte sur lequel le gouvernement engage sa responsabilité, article 7 quater (article L. 31-10-2 du code de la construction et de l'habitation)",
@@ -317,7 +331,8 @@ export const PROJETS: Projet[] = [
       { date: "2026-12-16", libelle: "Texte du 49.3 considéré comme adopté en nouvelle lecture ; article 49.3 engagé en lecture définitive" },
       { date: "2026-12-18", libelle: "Motions de censure rejetées : la loi de finances est considérée comme adoptée en lecture définitive, en attente de publication" },
       { date: "2026-12-21", libelle: "Saisine du Conseil constitutionnel (affaire n° 2026-919 DC) : la loi ne peut être publiée qu'après sa décision" },
-      { date: "2026-12-30", libelle: "Décision n° 2026-919 DC du Conseil constitutionnel : la loi est validée pour l'essentiel, la mesure sur le PTZ n'est pas censurée ; reste la publication au Journal officiel" },
+      { date: "2026-12-30", libelle: "Décision n° 2026-919 DC du Conseil constitutionnel : la loi est validée pour l'essentiel, la mesure sur le PTZ n'est pas censurée" },
+      { date: "2026-12-31", libelle: "Publication au Journal officiel de la loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027" },
       { date: "2027-04-01", libelle: "Application prévue aux offres de prêt émises à partir de cette date" },
     ],
     parametres: {

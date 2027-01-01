@@ -73,12 +73,6 @@ const AN_MOTIONS =
 const CC_SAISINE_PLF = "https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinesen_1.pdf";
 const AN_PLFSS = "https://www.assemblee-nationale.fr/dyn/17/dossiers/PLFSS_2027";
 const AN_PLFSS_TEXTE_DEF = "https://www.assemblee-nationale.fr/dyn/static/17/pdf/txtsgvt/plfss2027-lecturedef-txtgvt.pdf";
-const SOURCE_CC_PLF = {
-  libelle: "Conseil constitutionnel, affaire n° 2026-919 DC : saisine de plus de soixante sénateurs sur la loi de finances pour 2027",
-  url: CC_SAISINE_PLF,
-  type: "officiel" as const,
-  date: "2026-12-21",
-};
 const SOURCE_AN_PLFSS = {
   libelle: "Assemblée nationale, dossier législatif du projet de loi de financement de la sécurité sociale pour 2027",
   url: AN_PLFSS,
@@ -100,6 +94,34 @@ const SOURCE_CC_DECISION_LF = {
 };
 const AN_ADOPTION =
   "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/adoption-du-plf-2027-apres-le-rejet-de-deux-motions-de-censure-deposees-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-en-lec";
+
+const SENAT_LF_PUBLIEE = "https://www.senat.fr/dossier-legislatif/pjlf2027.html";
+const SOURCE_LF_PUBLIEE = {
+  libelle: "Sénat, dossier législatif : loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027, parue au Journal officiel n° 305 du 31 décembre 2026",
+  url: SENAT_LF_PUBLIEE,
+  type: "officiel" as const,
+  date: "2027-01-01",
+};
+const SENAT_LFSS_PUBLIEE = "https://www.senat.fr/dossier-legislatif/plfss2027.html";
+const SOURCE_LFSS_PUBLIEE = {
+  libelle:
+    "Sénat, dossier législatif : loi n° 2026-1331 du 30 décembre 2026 de financement de la sécurité sociale pour 2027, parue au Journal officiel n° 305 du 31 décembre 2026 (décision n° 2026-918 DC, partiellement conforme)",
+  url: SENAT_LFSS_PUBLIEE,
+  type: "officiel" as const,
+  date: "2027-01-01",
+};
+const ECO_CE_QUI_CHANGE = "https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/particuliers-ce-qui-change-au-1er-janvier-2027";
+const SOURCE_ECO_CE_QUI_CHANGE = {
+  libelle: "Economie.gouv.fr, particuliers : ce qui change au 1er janvier 2027",
+  url: ECO_CE_QUI_CHANGE,
+  type: "officiel" as const,
+  date: "2026-12-30",
+};
+const SP_SMIC_DECEMBRE = "https://www.service-public.gouv.fr/particuliers/actualites/A17008";
+const LEGIFRANCE_DECRET_SMIC = "https://www.legifrance.gouv.fr/eli/decret/2026/11/25/TRSX2630843D/jo/texte";
+const LEGIFRANCE_DECRET_SMIC_MAYOTTE = "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279332";
+const ASSURANCE_RETRAITE_2027 =
+  "https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/retraite/2026/votre-retraite-en-2027-revaloris.html";
 
 export const CHANGEMENTS: Changement[] = [
   {
@@ -177,17 +199,18 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Impôt sur le revenu",
     motCle: "impôt",
     ordreTitre: 2,
-    titre: "Barème de l'impôt sur le revenu : tranches relevées de 2,2 % (voté, en attente de publication)",
+    titre: "Barème de l'impôt sur le revenu : tranches relevées de 2,2 %",
     texte:
-      "La loi de finances pour 2027 relève les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation. Le texte retenu par le gouvernement avec l'article 49.3 porte la hausse à 2,2 % (2,1 % dans le texte de départ) : la tranche à 0 % irait jusqu'à 11 855 € par part et la tranche à 45 % commencerait au-delà de 185 919 €. Le plafond de l'avantage par demi-part passerait de 1 807 € à 1 847 €. Le 18 décembre 2026, les deux motions de censure ont été rejetées : le texte est considéré comme adopté en lecture définitive par l'Assemblée nationale. Saisi le 21 décembre 2026, le Conseil constitutionnel a rendu sa décision le 30 décembre 2026 : il valide l'essentiel de la loi et ne censure pas le relèvement du barème. Les montants ne seront certains qu'à la publication de la loi au Journal officiel.",
-    statut: "en_attente",
+      "La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre 2026) relève de 2,2 % les tranches du barème de l'impôt sur le revenu pour tenir compte de l'inflation. Pour l'impôt payé en 2027 sur les revenus de 2026, la tranche à 0 % va jusqu'à 11 855 € par part, la tranche à 11 % jusqu'à 30 230 €, celle à 30 % jusqu'à 86 438 €, celle à 41 % jusqu'à 185 919 €, et la tranche à 45 % commence au-delà. Le plafond de l'avantage par demi-part passe de 1 807 € à 1 847 €. Les taux ne changent pas. Le Conseil constitutionnel n'a pas censuré ce relèvement (décision du 30 décembre 2026). Ces montants serviront à la déclaration du printemps 2027 : notre simulateur applique encore le barème de l'an dernier, la simulation ci-dessous donne le calcul avec le nouveau barème.",
+    statut: "officiel",
     liens: [
       { libelle: "Simuler le barème 2027", url: "/pages/projets/bareme-impot-2027" },
       { libelle: "Simulateur d'impôt sur le revenu", url: "/pages/impot" },
     ],
     sources: [
+      SOURCE_LF_PUBLIEE,
+      SOURCE_ECO_CE_QUI_CHANGE,
       SOURCE_CC_DECISION_LF,
-      SOURCE_CC_PLF,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       {
         libelle: "Assemblée nationale, projet de loi de finances pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en nouvelle lecture, article 2",
@@ -196,9 +219,8 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-12-12",
       },
       { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-20" },
-      { libelle: "Assemblée nationale, motions de censure sur le projet de loi de finances pour 2027 en lecture définitive", url: AN_MOTIONS, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-31",
+    maj: "2027-01-01",
   },
   {
     id: "smic-janvier-2027",
@@ -206,13 +228,18 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Salaires et cotisations",
     motCle: "SMIC",
     ordreTitre: 1,
-    titre: "SMIC : 12,51 € brut de l'heure depuis le 1er décembre 2026",
+    titre: "SMIC : pas de nouvelle hausse au 1er janvier 2027, il reste à 12,51 € brut de l'heure",
     texte:
-      "Le SMIC a été revalorisé par anticipation le 1er décembre 2026 : 12,51 € brut de l'heure, soit 1 897,35 € brut par mois pour 35 heures (décret n° 2026-1082 du 25 novembre 2026). À la date de vérification, aucun texte officiel ne fixe de nouveau montant au 1er janvier 2027. Cette page sera mise à jour dès la publication d'un décret.",
-    statut: "en_attente",
+      "La revalorisation annuelle du SMIC, d'habitude au 1er janvier, a été avancée au 1er décembre 2026 (décret n° 2026-1082 du 25 novembre 2026) : + 1,6 %, soit 12,51 € brut de l'heure et 1 897,35 € brut par mois pour 35 heures (environ 1 501,94 € net). Il n'y a donc pas de nouvelle hausse au 1er janvier 2027 en métropole et dans les autres outre-mer. Seul Mayotte, où le SMIC est plus bas, voit son taux relevé au 1er janvier 2027, à 10,03 € brut de l'heure (décret n° 2026-1196 du 17 décembre 2026, publié au Journal officiel du 18 décembre 2026).",
+    statut: "officiel",
     liens: [{ libelle: "Calculer un salaire net", url: "/pages/salaire-brut-net-calcul-2026" }],
-    sources: [{ libelle: "Service-public.gouv.fr, Smic (fiche F2300)", url: SP_SMIC, type: "officiel", date: "2026-12-11" }],
-    maj: "2026-12-30",
+    sources: [
+      { libelle: "Service-public.gouv.fr, quelle revalorisation pour le Smic à compter du 1er décembre ?", url: SP_SMIC_DECEMBRE, type: "officiel", date: "2026-11-26" },
+      { libelle: "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance (Légifrance)", url: LEGIFRANCE_DECRET_SMIC, type: "officiel", date: "2026-11-26" },
+      { libelle: "Décret n° 2026-1196 du 17 décembre 2026 portant relèvement du salaire minimum de croissance à Mayotte (Légifrance)", url: LEGIFRANCE_DECRET_SMIC_MAYOTTE, type: "officiel", date: "2026-12-18" },
+      { libelle: "Service-public.gouv.fr, Smic (fiche F2300)", url: SP_SMIC, type: "officiel", date: "2026-12-11" },
+    ],
+    maj: "2027-01-01",
   },
   {
     id: "abattement-pensions-retraites-2027",
@@ -220,17 +247,18 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Impôt sur le revenu",
     motCle: "retraités",
     ordreTitre: 7,
-    titre: "Retraités : l'abattement de 10 % sur les pensions plafonné à 1 000 € (voté, en attente de publication)",
+    titre: "Retraités : l'abattement de 10 % sur les pensions plafonné à 1 000 €",
     texte:
-      "Le projet de loi de finances pour 2027 abaisse fortement le plafond de l'abattement de 10 % appliqué aux pensions de retraite pour le calcul de l'impôt : 1 000 € par foyer fiscal. Le changement s'appliquerait dès l'impôt payé en 2027 sur les pensions de 2026. Le texte retenu avec l'article 49.3 garde l'ancienne règle, pour les revenus de 2026, pour les foyers dont l'impôt de 2025 était inférieur au seuil de mise en recouvrement, et demande au gouvernement un rapport sur un retour en arrière possible avant le 31 janvier 2027. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026. Dans sa décision du 30 décembre 2026, le Conseil constitutionnel a jugé conforme à la Constitution ce plafond de 1 000 € (article 7 de la loi). La mesure ne s'appliquera qu'une fois la loi publiée au Journal officiel.",
-    statut: "en_attente",
+      "La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre 2026) abaisse fortement le plafond de l'abattement de 10 % appliqué aux pensions de retraite pour le calcul de l'impôt : 1 000 € par foyer fiscal, contre 4 439 € pour les revenus de 2025. Le changement s'applique dès l'impôt payé en 2027 sur les pensions de 2026. D'après le texte retenu avec l'article 49.3, l'ancienne règle reste applicable, pour les revenus de 2026, aux foyers dont l'impôt de 2025 était inférieur au seuil de mise en recouvrement, et le gouvernement doit remettre avant le 31 janvier 2027 un rapport sur un retour en arrière possible. Dans sa décision du 30 décembre 2026, le Conseil constitutionnel a jugé conforme à la Constitution ce plafond de 1 000 € (article 7 de la loi).",
+    statut: "officiel",
     liens: [
       { libelle: "Simulateur d'impôt sur le revenu", url: "/pages/impot" },
       { libelle: "Simulateur de retraite", url: "/pages/retraite" },
     ],
     sources: [
+      SOURCE_LF_PUBLIEE,
+      SOURCE_ECO_CE_QUI_CHANGE,
       SOURCE_CC_DECISION_LF,
-      SOURCE_CC_PLF,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       {
         libelle: "Assemblée nationale, projet de loi de finances pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en nouvelle lecture, article 3",
@@ -240,7 +268,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-31",
+    maj: "2027-01-01",
   },
   {
     id: "indemnites-rupture-impot-2027",
@@ -248,17 +276,19 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Emploi",
     motCle: "indemnités de licenciement",
     ordreTitre: 8,
-    titre: "Indemnités de licenciement et de rupture conventionnelle : exonération d'impôt limitée au plafond de la Sécu (voté, en attente de publication)",
+    titre: "Indemnités de licenciement et de rupture conventionnelle : exonération d'impôt limitée au plafond de la Sécu",
     texte:
-      "Le projet de loi de finances pour 2027 change l'imposition des indemnités de rupture du contrat de travail (licenciement, rupture conventionnelle, plan social). Seule la part qui dépasse le plafond annuel de la Sécurité sociale en vigueur à la date du versement (48 060 € en 2026) deviendrait imposable ; aujourd'hui, l'exonération va beaucoup plus loin selon le type de rupture. D'après le Sénat, le texte retenu par le gouvernement vise aussi des ruptures intervenues avant le dépôt du budget : des indemnités versées en 2026, à déclarer au printemps 2027, pourraient donc être concernées. Un régime de transition est prévu pour les départs liés à une limite d'âge. Côté cotisations, le budget de la Sécurité sociale pour 2027 (article 8), lui aussi considéré comme adopté le 18 décembre 2026, limite l'exonération de CSG et de cotisations sociales à un plafond annuel de la Sécurité sociale pour les ruptures prenant effet à partir du 1er janvier 2027 ; au-delà de 10 plafonds, toute l'indemnité est soumise. Les ruptures de 2027 prévues par un plan social validé ou homologué avant le 31 décembre 2026 gardent les règles actuelles. Le montant de l'indemnité versée par l'employeur ne change pas. Le Conseil constitutionnel, saisi des deux lois le 21 décembre 2026, a rendu ses décisions le 30 décembre 2026. Pour l'impôt, il a jugé conforme à la Constitution la règle limitant l'exonération au plafond de la Sécurité sociale (article 2 de la loi de finances) et a estimé qu'elle ne remet pas en cause des situations légalement acquises. Rien n'est définitif avant la publication des lois au Journal officiel.",
-    statut: "en_attente",
+      "La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre 2026) change l'imposition des indemnités de rupture du contrat de travail (licenciement, rupture conventionnelle, plan social). Seule la part qui dépasse le plafond annuel de la Sécurité sociale en vigueur à la date du versement devient imposable (48 060 € pour 2026, 48 900 € pour 2027) ; jusque-là, l'exonération allait beaucoup plus loin selon le type de rupture. D'après le Sénat, la règle vise aussi des ruptures intervenues avant le dépôt du budget : des indemnités versées en 2026, à déclarer au printemps 2027, peuvent donc être concernées. Un régime de transition est prévu pour les départs liés à une limite d'âge. Le Conseil constitutionnel a jugé cette règle conforme à la Constitution (article 2 de la loi, décision du 30 décembre 2026) et a estimé qu'elle ne remet pas en cause des situations légalement acquises. Côté cotisations, la loi de financement de la Sécurité sociale pour 2027 (loi n° 2026-1331 du 30 décembre 2026), publiée le même jour, prévoit à son article 8 dans le texte adopté de limiter l'exonération de CSG et de cotisations à un plafond annuel de la Sécurité sociale pour les ruptures prenant effet à partir du 1er janvier 2027, toute l'indemnité étant soumise au-delà de 10 plafonds ; les ruptures prévues par un plan social validé ou homologué avant le 31 décembre 2026 gardent les anciennes règles. Le montant de l'indemnité versée par l'employeur ne change pas.",
+    statut: "officiel",
     liens: [
       { libelle: "Calculer une indemnité de licenciement", url: "/pages/indemnite-licenciement" },
       { libelle: "Calculer une indemnité de rupture conventionnelle", url: "/pages/rupture-conventionnelle" },
     ],
     sources: [
+      SOURCE_LF_PUBLIEE,
+      SOURCE_LFSS_PUBLIEE,
+      SOURCE_ECO_CE_QUI_CHANGE,
       SOURCE_CC_DECISION_LF,
-      SOURCE_CC_PLF,
       {
         libelle: "Assemblée nationale, projet de loi de financement de la sécurité sociale pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en lecture définitive, article 8",
         url: AN_PLFSS_TEXTE_DEF,
@@ -275,7 +305,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Sénat, synthèse du rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture", url: SENAT_SYNTHESE_NL, type: "officiel", date: "2026-12-16" },
     ],
-    maj: "2026-12-31",
+    maj: "2027-01-01",
   },
   {
     id: "csg-allocations-chomage-2027",
@@ -283,9 +313,9 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Emploi",
     motCle: "chômage",
     ordreTitre: 6,
-    titre: "Allocation chômage : la CSG alignée sur celle des salaires, 9,2 % au lieu de 6,2 % (voté, en attente de publication)",
+    titre: "Allocation chômage : la CSG alignée sur celle des salaires, 9,2 % au lieu de 6,2 % (loi publiée, taux à confirmer)",
     texte:
-      "Le budget de la Sécurité sociale pour 2027 (article 20), considéré comme adopté en lecture définitive le 18 décembre 2026, supprime le taux de CSG particulier de 6,2 % appliqué aux allocations chômage, pour les allocations versées à partir du 1er janvier 2027. D'après l'annexe du texte, ces allocations seraient alignées sur le taux de CSG des revenus d'activité, soit 9,2 %. Pour un allocataire qui paie la CSG, l'allocation nette baisserait d'environ 3 % ; l'allocation brute ne change pas. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : rien n'est définitif avant sa décision et la publication de la loi au Journal officiel. Le simulateur applique encore le taux en vigueur (6,2 %).",
+      "Le texte adopté du budget de la Sécurité sociale pour 2027 (article 20) supprime le taux de CSG particulier de 6,2 % appliqué aux allocations chômage, pour les allocations versées à partir du 1er janvier 2027. D'après l'annexe du texte, ces allocations seraient alignées sur le taux de CSG des revenus d'activité, soit 9,2 %. Pour un allocataire qui paie la CSG, l'allocation nette baisserait d'environ 3 % ; l'allocation brute ne change pas. La loi (n° 2026-1331 du 30 décembre 2026) a été publiée au Journal officiel du 31 décembre 2026, après une décision du Conseil constitutionnel qui la déclare partiellement conforme. Cette mesure sera indiquée comme confirmée une fois le nouveau taux vérifié sur le texte publié. D'ici là, le simulateur applique le taux de 6,2 %.",
     statut: "en_attente",
     liens: [{ libelle: "Simulateur d'allocation chômage (ARE)", url: "/pages/are" }],
     sources: [
@@ -295,9 +325,10 @@ export const CHANGEMENTS: Changement[] = [
         type: "officiel",
         date: "2026-12-16",
       },
+      SOURCE_LFSS_PUBLIEE,
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-30",
+    maj: "2027-01-01",
   },
   {
     id: "fin-cumul-aah-ass-2027",
@@ -320,7 +351,7 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-12-18",
       },
     ],
-    maj: "2026-12-30",
+    maj: "2027-01-01",
   },
   {
     id: "apl-impayes-loyer-2027",
@@ -346,12 +377,14 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Retraite",
     motCle: "pensions de retraite",
     ordreTitre: 3,
-    titre: "Pensions de retraite de base : revalorisation selon l'inflation, 1,8 % prévu (en attente de publication)",
+    titre: "Pensions de retraite de base : + 1,8 % au 1er janvier 2027",
     texte:
-      "Les pensions de retraite de base sont revalorisées chaque 1er janvier selon l'inflation (article L. 161-25 du code de la sécurité sociale). Le projet de budget de la Sécurité sociale pour 2027 prévoyait au départ de limiter cette hausse ; le texte considéré comme adopté en lecture définitive le 18 décembre 2026 ne contient plus cette mesure (articles 34 et 35 supprimés). L'annexe de ce texte prévoit une revalorisation des pensions de 1,8 % en 2027. Le taux exact doit encore être confirmé officiellement, et le Conseil constitutionnel a été saisi de la loi le 21 décembre 2026 : rien n'est définitif avant sa décision et la publication de la loi au Journal officiel. Les retraites complémentaires (Agirc-Arrco) ne sont pas concernées.",
-    statut: "en_attente",
+      "Les pensions de retraite de base sont revalorisées chaque 1er janvier selon l'inflation (article L. 161-25 du code de la sécurité sociale). Le projet de budget de la Sécurité sociale pour 2027 prévoyait au départ de limiter cette hausse, mais la loi adoptée ne contient plus cette mesure (articles 34 et 35 supprimés) ; elle a été publiée au Journal officiel du 31 décembre 2026 (loi n° 2026-1331 du 30 décembre 2026). L'Assurance retraite confirme une revalorisation de 1,8 % au 1er janvier 2027 (0,9 % en 2026). La hausse apparaît sur la pension de janvier, versée début février 2027. Les retraites complémentaires (Agirc-Arrco) ne sont pas concernées.",
+    statut: "officiel",
     liens: [{ libelle: "Simulateur de retraite", url: "/pages/retraite" }],
     sources: [
+      { libelle: "L'Assurance retraite, votre retraite en 2027 : revalorisation et prélèvements sociaux", url: ASSURANCE_RETRAITE_2027, type: "officiel", date: "2026-12-29" },
+      SOURCE_LFSS_PUBLIEE,
       {
         libelle: "Assemblée nationale, loi de financement de la sécurité sociale pour 2027, texte adopté n° 412 (lecture définitive) : articles 34 et 35 supprimés, annexe (revalorisation des pensions en 2027)",
         url: AN_LFSS_TA412,
@@ -360,7 +393,7 @@ export const CHANGEMENTS: Changement[] = [
       },
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-30",
+    maj: "2027-01-01",
   },
   {
     id: "cumul-emploi-retraite-2027",
@@ -385,22 +418,22 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Aides sociales",
     motCle: "prime d'activité",
     ordreTitre: 1,
-    titre: "Prime d'activité et APL : pas de revalorisation en 2027 (voté, en attente de publication)",
+    titre: "Prime d'activité et APL : pas de revalorisation en 2027",
     texte:
-      "Le projet de loi de finances pour 2027 (article 74, « maîtrise de l'évolution des aides personnelles au logement et de la prime d'activité ») prévoit de ne pas revaloriser en 2027 la prime d'activité, dont le montant forfaitaire est habituellement relevé chaque 1er avril, ni les barèmes des aides au logement (APL). Dans sa décision du 30 décembre 2026, le Conseil constitutionnel a jugé conforme à la Constitution cette absence de revalorisation en 2027 (premier alinéa de l'article 147 de la loi). Il a en revanche censuré l'alinéa qui permettait au gouvernement de rétablir ces revalorisations par décret, faute de critère fixé par la loi pour encadrer ce choix. La mesure ne s'appliquera qu'une fois la loi publiée au Journal officiel.",
-    statut: "en_attente",
+      "La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre 2026) reporte la revalorisation de la prime d'activité, dont le montant forfaitaire est habituellement relevé chaque 1er avril, et celle des barèmes des aides au logement (APL) : ni l'une ni l'autre n'est revalorisée en 2027. Le Conseil constitutionnel a jugé conforme à la Constitution ce report (premier alinéa de l'article 147 de la loi, décision du 30 décembre 2026). Il a en revanche censuré l'alinéa qui aurait permis au gouvernement de rétablir ces revalorisations par décret, faute de critère fixé par la loi : le gel ne peut donc pas être levé par un simple décret. Les montants actuels des simulateurs restent valables au 1er avril 2027.",
+    statut: "officiel",
     liens: [
       { libelle: "Simulateur de prime d'activité", url: "/pages/prime-activite" },
       { libelle: "Simulateur d'APL", url: "/pages/apl" },
     ],
     sources: [
+      SOURCE_LF_PUBLIEE,
       SOURCE_CC_DECISION_LF,
-      SOURCE_CC_PLF,
+      SOURCE_ECO_CE_QUI_CHANGE,
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       { libelle: "Sénat, rapport n° 284 sur le projet de loi de finances pour 2027 en nouvelle lecture, article 74", url: SENAT_RAPPORT_NL, type: "officiel", date: "2026-12-16" },
-      { libelle: "Assemblée nationale, dossier législatif du projet de loi de finances pour 2027", url: AN_PLF, type: "officiel", date: "2026-12-18" },
     ],
-    maj: "2026-12-31",
+    maj: "2027-01-01",
   },
   {
     id: "allocations-familiales-avril-2027",
@@ -410,7 +443,7 @@ export const CHANGEMENTS: Changement[] = [
     ordreTitre: 2,
     titre: "Allocations familiales : pas de revalorisation prévue au 1er avril 2027 (en attente d'un texte)",
     texte:
-      "Les prestations familiales, dont les allocations familiales, sont habituellement revalorisées chaque 1er avril. Le rapport annexé à la loi de financement de la Sécurité sociale pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026, prévoit au contraire de les laisser à leur niveau de 2026 au 1er avril 2027 (« stabilisation du barème des prestations familiales »), puis de les revaloriser de nouveau à partir de 2028. Ce rapport n'a pas de valeur obligatoire et aucun article de la loi ne fixe lui-même ce gel : à la date de vérification, aucun texte officiel ne donne encore les montants applicables au 1er avril 2027. Le Conseil constitutionnel a été saisi de la loi le 21 décembre 2026. En attendant, les montants actuels restent ceux du simulateur.",
+      "Les prestations familiales, dont les allocations familiales, sont habituellement revalorisées chaque 1er avril. Le rapport annexé à la loi de financement de la Sécurité sociale pour 2027, considérée comme adoptée en lecture définitive le 18 décembre 2026, prévoit au contraire de les laisser à leur niveau de 2026 au 1er avril 2027 (« stabilisation du barème des prestations familiales »), puis de les revaloriser de nouveau à partir de 2028. Ce rapport n'a pas de valeur obligatoire et aucun article de la loi ne fixe lui-même ce gel. La loi a été publiée au Journal officiel du 31 décembre 2026 (loi n° 2026-1331 du 30 décembre 2026), mais à la date de vérification, aucun texte officiel ne donne encore les montants applicables au 1er avril 2027. En attendant, les montants actuels restent ceux du simulateur.",
     statut: "en_attente",
     liens: [{ libelle: "Simulateur d'allocations familiales", url: "/pages/allocation-familiale" }],
     sources: [
@@ -420,9 +453,10 @@ export const CHANGEMENTS: Changement[] = [
         type: "officiel",
         date: "2026-12-18",
       },
+      SOURCE_LFSS_PUBLIEE,
       SOURCE_AN_PLFSS,
     ],
-    maj: "2026-12-30",
+    maj: "2027-01-01",
   },
   {
     id: "ptz-ancien-moins-35-ans-2027",
@@ -430,15 +464,16 @@ export const CHANGEMENTS: Changement[] = [
     theme: "Immobilier",
     motCle: "PTZ",
     ordreTitre: 3,
-    titre: "PTZ dans l'ancien : toutes les zones pour les moins de 35 ans (voté, en attente de publication)",
+    titre: "PTZ dans l'ancien : toutes les zones pour les moins de 35 ans",
     texte:
-      "La loi de finances pour 2027 (article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Aujourd'hui, ce PTZ n'est possible que dans les communes des zones B2 et C. La mesure viserait les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le budget est considéré comme adopté en lecture définitive depuis le 18 décembre 2026. Le Conseil constitutionnel, saisi le 21 décembre 2026, a rendu sa décision le 30 décembre 2026 sans censurer cette mesure. Rien n'est définitif avant la publication de la loi au Journal officiel.",
-    statut: "en_attente",
+      "La loi de finances pour 2027 (loi n° 2026-1330 du 30 décembre 2026, publiée au Journal officiel du 31 décembre 2026 ; article 7 quater du texte retenu avec l'article 49.3) lève la condition de zone du prêt à taux zéro pour l'achat d'un logement ancien avec travaux lorsque chacun des emprunteurs a moins de 35 ans à la date d'émission de l'offre de prêt. Jusqu'au 31 mars 2027, ce PTZ n'est possible que dans les communes des zones B2 et C. La nouvelle règle vise les offres de prêt émises à partir du 1er avril 2027 ; les travaux (au moins 25 % du coût total) et les plafonds de ressources ne changent pas. Le Conseil constitutionnel ne l'a pas censurée dans sa décision du 30 décembre 2026.",
+    statut: "officiel",
     liens: [
       { libelle: "Simuler la règle de 2027", url: "/pages/projets/ptz-ancien-moins-35-ans-2027" },
       { libelle: "Simulateur d'éligibilité au PTZ", url: "/pages/ptz" },
     ],
     sources: [
+      SOURCE_LF_PUBLIEE,
       {
         libelle: "Assemblée nationale, projet de loi de finances pour 2027 : texte sur lequel le gouvernement engage sa responsabilité en nouvelle lecture, article 7 quater",
         url: "https://www.assemblee-nationale.fr/dyn/docs/DECLANR5L17B3609-N1.raw",
@@ -447,7 +482,6 @@ export const CHANGEMENTS: Changement[] = [
       },
       { libelle: "Assemblée nationale, adoption du projet de loi de finances pour 2027 en lecture définitive", url: AN_ADOPTION, type: "officiel", date: "2026-12-18" },
       SOURCE_CC_DECISION_LF,
-      SOURCE_CC_PLF,
       {
         libelle: "Service-public.gouv.fr, Prêt à taux zéro : achat d'un logement ancien (règles en vigueur)",
         url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34966/1?idFicheParent=F10871",
@@ -455,12 +489,24 @@ export const CHANGEMENTS: Changement[] = [
         date: "2026-09-15",
       },
     ],
-    maj: "2026-12-31",
+    maj: "2027-01-01",
   },
 ];
 
 /** Fil des changements, du plus récent au plus ancien */
 export const FIL: EntreeFil[] = [
+  {
+    date: "2027-01-01",
+    texte: "Entrée en vigueur : les pensions de retraite de base sont revalorisées de 1,8 %, une hausse visible sur la pension de janvier versée en février.",
+    lien: { libelle: "Simulateur de retraite", url: "/pages/retraite" },
+    source: { libelle: "L'Assurance retraite", url: ASSURANCE_RETRAITE_2027, type: "officiel", date: "2026-12-29" },
+  },
+  {
+    date: "2027-01-01",
+    texte: "Pas de nouvelle hausse du SMIC ce 1er janvier : la revalorisation annuelle a été avancée au 1er décembre 2026 (12,51 € brut de l'heure). Seul Mayotte passe à 10,03 € brut de l'heure.",
+    lien: { libelle: "Calculer un salaire net", url: "/pages/salaire-brut-net-calcul-2026" },
+    source: { libelle: "Légifrance", url: LEGIFRANCE_DECRET_SMIC_MAYOTTE, type: "officiel", date: "2026-12-18" },
+  },
   {
     date: "2027-01-01",
     texte: "Entrée en vigueur : le plafond de la Sécurité sociale est de 48 900 € par an, soit 4 075 € par mois.",
@@ -492,8 +538,20 @@ export const FIL: EntreeFil[] = [
     source: { libelle: "Service-public.gouv.fr", url: SP_DPE, type: "officiel", date: "2026-09-01" },
   },
   {
+    date: "2026-12-31",
+    texte: "La loi de finances pour 2027 est publiée au Journal officiel (loi n° 2026-1330 du 30 décembre 2026) : barème de l'impôt relevé de 2,2 %, abattement des retraités plafonné à 1 000 €, indemnités de rupture imposables au-delà du plafond de la Sécu, pas de revalorisation de la prime d'activité et des APL en 2027, PTZ ancien ouvert à toutes les zones pour les moins de 35 ans à partir du 1er avril 2027.",
+    lien: { libelle: "Barème de l'impôt 2027", url: "/pages/projets/bareme-impot-2027" },
+    source: { libelle: "Sénat", url: SENAT_LF_PUBLIEE, type: "officiel", date: "2027-01-01" },
+  },
+  {
+    date: "2026-12-31",
+    texte: "La loi de financement de la Sécurité sociale pour 2027 est publiée au Journal officiel (loi n° 2026-1331 du 30 décembre 2026), après la décision n° 2026-918 DC du Conseil constitutionnel qui la déclare partiellement conforme.",
+    lien: { libelle: "Simulateur de retraite", url: "/pages/retraite" },
+    source: { libelle: "Sénat", url: SENAT_LFSS_PUBLIEE, type: "officiel", date: "2027-01-01" },
+  },
+  {
     date: "2026-12-30",
-    texte: "Le Conseil constitutionnel rend sa décision sur la loi de finances pour 2027 : il valide l'essentiel du texte, juge conformes le plafond de 1 000 € pour l'abattement des retraités et l'imposition des indemnités de rupture au-delà du plafond de la Sécu, et ne censure pas le barème de l'impôt relevé de 2,2 %. Il censure l'alinéa qui aurait permis de rétablir par décret la revalorisation de la prime d'activité et des APL en 2027. La loi doit encore être publiée au Journal officiel.",
+    texte: "Le Conseil constitutionnel rend sa décision sur la loi de finances pour 2027 : il valide l'essentiel du texte, juge conformes le plafond de 1 000 € pour l'abattement des retraités et l'imposition des indemnités de rupture au-delà du plafond de la Sécu, et ne censure pas le barème de l'impôt relevé de 2,2 %. Il censure l'alinéa qui aurait permis de rétablir par décret la revalorisation de la prime d'activité et des APL en 2027.",
     lien: { libelle: "Simulateur de prime d'activité", url: "/pages/prime-activite" },
     source: { libelle: "Conseil constitutionnel", url: CC_DECISION_LF, type: "officiel", date: "2026-12-30" },
   },
